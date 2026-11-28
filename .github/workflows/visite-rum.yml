@@ -33,6 +33,8 @@ jobs:
       - name: Legge la KV del worker e scrive feed/visite-rum.json
         env:
           REGIA_KEY: ${{ secrets.REGIA_KEY }}
+          # 28/11/2026 — serve per mandare il DETTAGLIO tecnico su R2 (privato): nel feed pubblico restano solo stato ed età
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node scripts/visite-rum-feed.js
       - name: Committa il feed
         run: |
