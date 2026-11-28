@@ -32,6 +32,21 @@ const FILE = path.join(process.cwd(), 'feed', 'visite-rum.json');
 
 // 28/11/2026 — stato esplicito della raccolta: se la forzatura non è autorizzata, il fermo si legge QUI.
 const STATO_FILE = path.join(process.cwd(), 'feed', 'visite-rum-stato.json');
+async function scriviStatoInterno(s) {
+  // 28/11/2026 — il DETTAGLIO tecnico non sta nel feed pubblico: va su R2 (bucket care-stato, non servito
+  // da www). Se il token Cloudflare non c'è, resta solo nei log del runner.
+  try {
+    const tk = process.env.CLOUDFLARE_API_TOKEN;
+    if (!tk) { console.log('::notice title=visite-rum::CLOUDFLARE_API_TOKEN assente: dettaglio solo nei log'); return; }
+    const mod = await import('./stato-pubblica.mjs');
+    const out = path.join(process.cwd(), '.visite-rum-stato-interno.json');
+    fs.writeFileSync(out, JSON.stringify(s, null, 1) + '\n');
+    await mod.pubblicaStato(out, { chiave: 'visite-rum/stato.json' });
+    fs.unlinkSync(out);
+    console.log('dettaglio pubblicato su R2: stato/visite-rum/stato.json');
+  } catch (e) { console.log('::warning title=visite-rum::dettaglio non pubblicato su R2: ' + e.message); }
+}
+
 async function scriviStato(s) {
   try {
     if (!fs.existsSync(path.dirname(STATO_FILE))) fs.mkdirSync(path.dirname(STATO_FILE), { recursive: true });
