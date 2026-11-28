@@ -125,7 +125,11 @@ async function main() {
       // e il fermo della raccolta si legge in feed/visite-rum-stato.json invece che dal rumore delle mail.
       const perche = String(b.testo || '').slice(0, 300);
       console.log('::warning title=visite-rum::raccolta forzata NON autorizzata — pubblico la KV ferma al ' + d.aggiornato + ' · ' + perche);
-      await scriviStato({ aggiornato: d.aggiornato, etaMinuti: etaMin, stato: 'raccolta_non_autorizzata', errore: perche, quando: new Date().toISOString() });
+      // 28/11/2026 — il file in feed/ è PUBLICO (serve www.careauctions.co/feed/): niente testo dell'errore,
+      // niente dettagli dell'API GraphQL. Nel pubblico restano solo stato, età del dato e quando.
+      // Il dettaglio tecnico va su R2 (privato) se il token c'è, altrimenti solo nei log del runner.
+      await scriviStato({ aggiornato: d.aggiornato, etaMinuti: etaMin, stato: 'raccolta_non_autorizzata', quando: new Date().toISOString() });
+      await scriviStatoInterno({ aggiornato: d.aggiornato, etaMinuti: etaMin, stato: 'raccolta_non_autorizzata', errore: perche, quando: new Date().toISOString() });
     } else {
     a = await chiama('visite-rum');
     if (a.http !== 200 || !a.j || a.j.ok !== true) {
