@@ -1,43 +1,43 @@
 {
-  "generato": "2026-11-28T21:35:11.807Z",
+  "generato": "2026-11-28T21:38:48.272Z",
   "esito": "TUTTO OK",
   "sintesi": "30 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 1 non verificabili",
   "sito": "main.03c951c7.js",
   "origine": "main.03c951c7.js",
-  "qaRun": "46192002722",
+  "qaRun": "46192398048",
   "controlli": [
     {
       "nome": "sito /",
       "ok": true,
-      "dettaglio": "HTTP 200 · 1106 ms",
+      "dettaglio": "HTTP 200 · 520 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /idati",
       "ok": true,
-      "dettaglio": "HTTP 200 · 585 ms",
+      "dettaglio": "HTTP 200 · 553 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /osservatorio",
       "ok": true,
-      "dettaglio": "HTTP 200 · 193 ms",
+      "dettaglio": "HTTP 200 · 159 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /aggiudicazioni",
       "ok": true,
-      "dettaglio": "HTTP 200 · 248 ms",
+      "dettaglio": "HTTP 200 · 146 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /ilive",
       "ok": true,
-      "dettaglio": "HTTP 200 · 175 ms",
+      "dettaglio": "HTTP 200 · 155 ms",
       "gravita": "alta",
       "skip": false
     },
@@ -51,7 +51,7 @@
     {
       "nome": "qa/stato.json",
       "ok": true,
-      "dettaglio": "run 46192002722 · 0 h fa · 0C/0A",
+      "dettaglio": "run 46192398048 · 0 h fa · 0C/0A",
       "gravita": "alta",
       "skip": false
     },
@@ -79,7 +79,7 @@
     {
       "nome": "feed statistiche",
       "ok": true,
-      "dettaglio": "320239 lotti · 0.1 h fa",
+      "dettaglio": "320239 lotti · 0.2 h fa",
       "gravita": "alta",
       "skip": false
     },
@@ -107,21 +107,21 @@
     {
       "nome": "AI/SEO /llms.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 118 ms",
+      "dettaglio": "HTTP 200 · 87 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /robots.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 25 ms",
+      "dettaglio": "HTTP 200 · 49 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /sitemap.xml",
       "ok": true,
-      "dettaglio": "HTTP 200 · 147 ms",
+      "dettaglio": "HTTP 200 · 79 ms",
       "gravita": "media",
       "skip": false
     },
@@ -170,14 +170,14 @@
     {
       "nome": "posta: ultima scansione (<6 h)",
       "ok": true,
-      "dettaglio": "0.5 h · 13 allarmi",
+      "dettaglio": "0.1 h · 13 allarmi",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "run QA cloud",
       "ok": true,
-      "dettaglio": "success · 2026-11-28T21:31:16Z",
+      "dettaglio": "success · 2026-11-28T21:35:49Z",
       "gravita": "bassa",
       "skip": false
     },
