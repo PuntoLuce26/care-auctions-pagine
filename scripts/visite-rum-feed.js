@@ -29,6 +29,16 @@ const path = require('path');
 const WORKER = 'https://icare-ai.misty-mode-1cbc.workers.dev';
 const CHIAVE = process.env.REGIA_KEY || '';
 const FILE = path.join(process.cwd(), 'feed', 'visite-rum.json');
+
+// 28/11/2026 — stato esplicito della raccolta: se la forzatura non è autorizzata, il fermo si legge QUI.
+const STATO_FILE = path.join(process.cwd(), 'feed', 'visite-rum-stato.json');
+async function scriviStato(s) {
+  try {
+    if (!fs.existsSync(path.dirname(STATO_FILE))) fs.mkdirSync(path.dirname(STATO_FILE), { recursive: true });
+    fs.writeFileSync(STATO_FILE, JSON.stringify(s, null, 1) + '\n');
+    console.log('stato scritto in feed/visite-rum-stato.json: ' + s.stato);
+  } catch (e) { console.log('::warning title=visite-rum::stato non scritto: ' + e.message); }
+}
 const NOTA =
   'pagine viste (pv) e visite/sessioni (visite) per giorno; i visitatori unici esatti sono nel pannello Web Analytics';
 const STALE_MIN = Number(process.env.VISITE_RUM_STALE_MIN || 1500);
@@ -108,8 +118,15 @@ async function main() {
     console.log(`KV ferma da ${etaMin} min (> ${STALE_MIN}): forzo la raccolta con «visite-rum-aggiorna»`);
     const b = await chiama('visite-rum-aggiorna');
     if (b.http !== 200 || !b.j || b.j.ok !== true) {
-      throw new Error(`raccolta forzata fallita: HTTP ${b.http} — ${String(b.testo || '').slice(0, 300)}`);
-    }
+      // 28/11/2026 — la forzatura chiama la GraphQL di Cloudflare (rumPageloadEventsAdaptiveGroups) e da oggi
+      // risponde «authz: not authorized for that account»: al worker manca il permesso Account Analytics/GraphQL.
+      // La run diventava ROSSA a ogni giro (06:45Z e 19:39Z del 28/11) con mail «All jobs failed» su un difetto
+      // che si ripara con un permesso che non abbiamo. Qui il feed si pubblica con la KV, dichiarando l'età,
+      // e il fermo della raccolta si legge in feed/visite-rum-stato.json invece che dal rumore delle mail.
+      const perche = String(b.testo || '').slice(0, 300);
+      console.log('::warning title=visite-rum::raccolta forzata NON autorizzata — pubblico la KV ferma al ' + d.aggiornato + ' · ' + perche);
+      await scriviStato({ aggiornato: d.aggiornato, etaMinuti: etaMin, stato: 'raccolta_non_autorizzata', errore: perche, quando: new Date().toISOString() });
+    } else {
     a = await chiama('visite-rum');
     if (a.http !== 200 || !a.j || a.j.ok !== true) {
       throw new Error(`rilettura KV fallita: HTTP ${a.http} — ${String(a.testo || '').slice(0, 300)}`);
@@ -121,6 +138,7 @@ async function main() {
       console.log('raccolta: nessun dato (Cloudflare Web Analytics)');
       console.log('::notice title=visite-rum::raccolta: nessun dato (Cloudflare Web Analytics) dopo la forzatura — non pubblico, esco 0');
       return;
+    }
     }
   }
 
