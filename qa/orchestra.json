@@ -1,64 +1,64 @@
 {
-  "generato": "2026-11-28T15:50:09.829Z",
+  "generato": "2026-11-28T19:38:33.909Z",
   "esito": "TUTTO OK",
-  "sintesi": "30 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 1 non verificabili",
-  "sito": "main.1e536cbb.js",
-  "origine": "main.1e536cbb.js",
-  "qaRun": "46159385093",
+  "sintesi": "29 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 2 non verificabili",
+  "sito": "main.03c951c7.js",
+  "origine": "main.03c951c7.js",
+  "qaRun": "46182015849",
   "controlli": [
     {
       "nome": "sito /",
       "ok": true,
-      "dettaglio": "HTTP 200 · 531 ms",
+      "dettaglio": "HTTP 200 · 609 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /idati",
       "ok": true,
-      "dettaglio": "HTTP 200 · 374 ms",
+      "dettaglio": "HTTP 200 · 263 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /osservatorio",
       "ok": true,
-      "dettaglio": "HTTP 200 · 124 ms",
+      "dettaglio": "HTTP 200 · 106 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /aggiudicazioni",
       "ok": true,
-      "dettaglio": "HTTP 200 · 137 ms",
+      "dettaglio": "HTTP 200 · 184 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /ilive",
       "ok": true,
-      "dettaglio": "HTTP 200 · 175 ms",
+      "dettaglio": "HTTP 200 · 128 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "build sito = origine",
       "ok": true,
-      "dettaglio": "main.1e536cbb.js / main.1e536cbb.js",
+      "dettaglio": "main.03c951c7.js / main.03c951c7.js",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "qa/stato.json",
       "ok": true,
-      "dettaglio": "run 46159385093 · 0.5 h fa · 0C/0A",
+      "dettaglio": "run 46182015849 · 0 h fa · 0C/0A",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "QA recente (<8 h)",
       "ok": true,
-      "dettaglio": "0.5 h",
+      "dettaglio": "0 h",
       "gravita": "media",
       "skip": false
     },
@@ -72,14 +72,14 @@
     {
       "nome": "registrazione QA (audit interno)",
       "ok": true,
-      "dettaglio": "non verificabile · run 46137105354 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-11-28T09:40:14Z)",
+      "dettaglio": "non verificabile · run 46179368185 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-11-28T19:00:13Z)",
       "gravita": "media",
       "skip": true
     },
     {
       "nome": "feed statistiche",
       "ok": true,
-      "dettaglio": "320235 lotti · 0.1 h fa",
+      "dettaglio": "320238 lotti · 0.2 h fa",
       "gravita": "alta",
       "skip": false
     },
@@ -107,21 +107,21 @@
     {
       "nome": "AI/SEO /llms.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 105 ms",
+      "dettaglio": "HTTP 200 · 156 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /robots.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 49 ms",
+      "dettaglio": "HTTP 200 · 32 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /sitemap.xml",
       "ok": true,
-      "dettaglio": "HTTP 200 · 175 ms",
+      "dettaglio": "HTTP 200 · 168 ms",
       "gravita": "media",
       "skip": false
     },
@@ -170,23 +170,23 @@
     {
       "nome": "posta: ultima scansione (<6 h)",
       "ok": true,
-      "dettaglio": "0.5 h · 8 allarmi",
+      "dettaglio": "0 h · 13 allarmi",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "run QA cloud",
       "ok": true,
-      "dettaglio": "success · 2026-11-28T15:20:51Z",
+      "dettaglio": "success · 2026-11-28T19:35:58Z",
       "gravita": "bassa",
       "skip": false
     },
     {
       "nome": "run feed-sync",
-      "ok": true,
-      "dettaglio": "success · 2026-11-28T15:44:35Z",
+      "ok": false,
+      "dettaglio": "in corso · 2026-11-28T19:37:38Z",
       "gravita": "bassa",
-      "skip": false
+      "skip": true
     },
     {
       "nome": "run traduzioni",
@@ -205,14 +205,14 @@
     {
       "nome": "run esiti-sync",
       "ok": true,
-      "dettaglio": "success · 2026-11-28T11:35:17Z",
+      "dettaglio": "success · 2026-11-28T17:35:17Z",
       "gravita": "bassa",
       "skip": false
     },
     {
       "nome": "app Emergent /idati",
       "ok": true,
-      "dettaglio": "HTTP 200 · main.1e536cbb.js",
+      "dettaglio": "HTTP 200 · main.03c951c7.js",
       "gravita": "alta",
       "skip": false
     },
