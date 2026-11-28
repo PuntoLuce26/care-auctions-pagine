@@ -96,6 +96,18 @@ export async function pubblicaStato(file, opts = {}) {
   const rotto = validaJson(buf, file, !!opts.forza);
   if (rotto) throw new Error(`${file}: ${rotto} — non pubblico uno stato corrotto (usa --forza solo se è voluto)`);
 
+  // 28/11/2026 — UN GIRO SALTATO NON DEVE CANCELLARE IL VERDETTO (misurato: stato/qa/stato.json alle 21:38
+  // conteneva skipped:true, motivoSkip «build già verificata», 0 controlli: il giro saltato aveva sovrascritto
+  // l'ultimo esito vero e da quel file non si leggeva più se il sito era sano). Se il JSON dichiara skipped:true
+  // non si pubblica nulla, salvo --forza esplicito. Il verdetto resta quello dell'ultimo giro che ha misurato.
+  try {
+    const j0 = JSON.parse(buf.toString('utf8'));
+    if (j0 && j0.skipped === true && !opts.forza) {
+      console.log(`${file}: giro SALTATO (skipped:true, ${j0.motivoSkip || j0.motivo || 'motivo non dichiarato'}) — non pubblico: il verdetto resta quello dell'ultimo giro vero`);
+      return { ok: true, saltato: true, chiave: opts.chiave || file };
+    }
+  } catch (e) { /* se non è JSON lo valida validaJson sopra */ }
+
   const key = opts.chiave ? chiaveDi(opts.chiave, prefisso(opts)) : chiaveDi(file, prefisso(opts));
   const ct = opts.contentType || (/\.json$/i.test(file) ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8');
 
