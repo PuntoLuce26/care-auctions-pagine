@@ -40,7 +40,7 @@ jobs:
           git config user.email "cloud@careauctions.co"
           # 18/11/2026 — se la raccolta è vuota lo script non scrive: nessun file, nessun commit
           if [ ! -f feed/visite-rum.json ]; then echo "nessun feed scritto (raccolta senza dati)"; exit 0; fi
-          git add feed/visite-rum.json
+          git add feed/visite-rum.json feed/visite-rum-stato.json
           git diff --cached --quiet && echo "nessuna variazione" && exit 0
           git commit -m "visite-rum: feed dalla KV $(date -u +%FT%TZ)"
           for i in 1 2 3 4 5; do
