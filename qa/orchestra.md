@@ -1,37 +1,37 @@
-# QA Orchestra — 2026-11-29T10:19:15.310Z
+# QA Orchestra — 2026-11-29T11:30:57.521Z
 
-**Esito: TUTTO OK** · 30 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 1 non verificabili
+**Esito: TUTTO OK** · 29 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 2 non verificabili
 
 | Controllo | Esito | Dettaglio |
 |---|---|---|
-| sito / | ok | HTTP 200 · 479 ms |
-| sito /idati | ok | HTTP 200 · 542 ms |
-| sito /osservatorio | ok | HTTP 200 · 131 ms |
-| sito /aggiudicazioni | ok | HTTP 200 · 122 ms |
-| sito /ilive | ok | HTTP 200 · 130 ms |
-| build sito = origine | ok | main.265b7e44.js / main.265b7e44.js |
-| qa/stato.json | ok | run 46249743743 · 0.3 h fa · 0C/0A |
-| QA recente (<8 h) | ok | 0.3 h |
+| sito / | ok | HTTP 200 · 620 ms |
+| sito /idati | ok | HTTP 200 · 643 ms |
+| sito /osservatorio | ok | HTTP 200 · 94 ms |
+| sito /aggiudicazioni | ok | HTTP 200 · 169 ms |
+| sito /ilive | ok | HTTP 200 · 85 ms |
+| build sito = origine | ok | main.06b7b7e3.js / main.06b7b7e3.js |
+| qa/stato.json | ok | run 46256785668 · 0 h fa · 0C/2A |
+| QA recente (<8 h) | ok | 0 h |
 | QA senza critici | ok | 0 critici |
-| registrazione QA (audit interno) | n/v | non verificabile · run 46207560681 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-11-28T21:38:22Z) |
-| feed statistiche | ok | 320129 lotti · 0.1 h fa |
+| registrazione QA (audit interno) | n/v | non verificabile · run 46249743743 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-11-29T07:55:17Z) |
+| feed statistiche | ok | 320129 lotti · 0 h fa |
 | feed aggiudicazioni | ok | 20466 record |
 | esiti prezzi | ok | 6333 prezzi · [object Object] |
 | AI education | ok | 18 controlli · 18 ok |
-| AI/SEO /llms.txt | ok | HTTP 200 · 28 ms |
-| AI/SEO /robots.txt | ok | HTTP 200 · 11 ms |
-| AI/SEO /sitemap.xml | ok | HTTP 200 · 92 ms |
-| traduzioni stato | ok | lingue 89 · 2026-11-28T10:43:24.952Z |
+| AI/SEO /llms.txt | ok | HTTP 200 · 132 ms |
+| AI/SEO /robots.txt | ok | HTTP 200 · 36 ms |
+| AI/SEO /sitemap.xml | ok | HTTP 200 · 120 ms |
+| traduzioni stato | ok | lingue 89 · 2026-11-29T10:46:31.754Z |
 | i18n fr | ok | 4201 chiavi |
 | PVP documenti | ok | 2 allegati |
 | iCARe chat | ok | HTTP 200 · 729 caratteri · listino 7.300 |
 | iCAReWall | ok | HTTP 200 · 4 messaggi |
 | voce TTS | ok | HTTP 200 |
-| posta: ultima scansione (<6 h) | ok | 0.5 h · 10 allarmi |
-| run QA cloud | ok | success · 2026-11-29T10:15:54Z |
-| run feed-sync | ok | success · 2026-11-29T10:12:35Z |
-| run traduzioni | ok | success · 2026-11-28T10:42:09Z |
+| posta: ultima scansione (<6 h) | ok | 0.2 h · 9 allarmi |
+| run QA cloud | ok | success · 2026-11-29T11:27:59Z |
+| run feed-sync | ok | success · 2026-11-29T11:29:36Z |
+| run traduzioni | ok | success · 2026-11-29T10:45:24Z |
 | run AI education | ok | success · 2026-11-28T12:55:31Z |
-| run esiti-sync | ok | success · 2026-11-29T05:40:15Z |
-| app Emergent /idati | ok | HTTP 200 · main.265b7e44.js |
+| run esiti-sync | n/v | in corso · 2026-11-29T11:25:49Z |
+| app Emergent /idati | ok | HTTP 200 · main.06b7b7e3.js |
 | Pages serve i feed | ok | HTTP 200 |
