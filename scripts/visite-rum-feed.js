@@ -177,6 +177,12 @@ async function main() {
   }
 
   fs.writeFileSync(FILE, JSON.stringify(out, null, 1) + '\n');
+  // 29/11/2026 — se la raccolta è fresca lo stato PUBBLICO torna «ok» (prima restava
+  // «raccolta_non_autorizzata» anche dopo che il permesso era stato dato: lo stato non si autocorreggeva).
+  {
+    const etaOra = Math.round((Date.now() - Date.parse(d.aggiornato)) / 60000);
+    if (etaOra <= STALE_MIN) await scriviStato({ aggiornato: d.aggiornato, etaMinuti: etaOra, stato: 'ok', quando: new Date().toISOString() });
+  }
   const primaTxt = prima ? `${prima.aggiornato} · ${prima.totale && prima.totale.giorni} giorni` : 'assente';
   console.log(`scritto feed/visite-rum.json (prima: ${primaTxt})`);
   console.log(`::notice title=visite-rum::aggiornato ${out.aggiornato} · ${v.giorni} giorni · ${v.visite} visite · ${v.pv} pv`);
