@@ -15,7 +15,10 @@ const OUT = 'qa/iscritti.json';
 // qa/RUN.md lo scrive run-riassunto.yml: finché ci scriveva anche questo script, le due run
 // si accavallavano e il pull --rebase finiva in «CONFLICT (content): Merge conflict in qa/RUN.md»
 // (3 run rossi su 8 il 29/11). Da qui in avanti il log degli iscritti vive nel SUO file.
-const RUN_MD = 'qa/iscritti-log.md';
+// 30/11/2026 — ORDINE DI GIANLUCA (via Claude): iscritti committa SOLO qa/iscritti.json.
+// Il log leggibile non si scrive più in un file tracciato (qa/RUN.md ha un solo scrittore: run-riassunto).
+// I numeri restano tutti dentro qa/iscritti.json, che è l'artefatto che conta.
+const RUN_MD = process.env.ISCRITTI_LOG ? 'qa/iscritti-log.md' : null;
 
 const rome = () => new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome', hour12: false });
 
@@ -81,5 +84,5 @@ fs.mkdirSync('qa', { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
 
 const riga = `\n## Iscritti (${out.ora_roma})\n\n- pionieri iCARe **${pIcare.numero ?? 'n/d'}** (obiettivo ${pIcare.obiettivo ?? 'n/d'}) · iPartner **${pPartner.numero ?? 'n/d'}** · chat iCARE **${chat24 ?? 'n/d'}** nelle 24 h · **${chat7}** negli ultimi giorni con dato · allarmi attivi **${out.voci.allarmi_attivi.numero ?? 'n/d'}**\n- non leggibili da qui (database dell'app): utenti registrati, professionisti iCARePro, accettazioni Termini Pro, iPartner, abbonamenti per piano\n- file completo: \`qa/iscritti.json\`\n`;
-try { fs.appendFileSync(RUN_MD, riga); } catch { fs.writeFileSync(RUN_MD, '# Run GitHub — riassunto redatto\n' + riga); }
+if (RUN_MD) { try { fs.appendFileSync(RUN_MD, riga); } catch { fs.writeFileSync(RUN_MD, '# Run GitHub — riassunto redatto\n' + riga); } }
 console.log(JSON.stringify({ ok: true, generato: out.generato, pionieri: pIcare.numero, chat24, chat7, allarmi: out.voci.allarmi_attivi.numero }));
