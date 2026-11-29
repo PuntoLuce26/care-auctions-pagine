@@ -25,16 +25,27 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node scripts/iscritti.mjs
       - name: Commit
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           git config user.name "careauctions-bot"
           git config user.email "info@puntoluce26.com"
-          git add qa/iscritti.json qa/RUN.md
-          git diff --staged --quiet || git commit -m "iscritti: numeri redatti $(date -u +%FT%TZ)"
-          # 28/11/2026 — il remoto si muove ogni pochi minuti (feed-sync): pull --rebase e 5 tentativi,
-          # altrimenti il push viene rifiutato con "fetch first" e il file non entra (run rossi del 27/11).
+          # 29/11/2026 — il passo falliva 3 volte su 8. CAUSA MISURATA nel log (run 46317893282):
+          # "CONFLICT (content): Merge conflict in qa/RUN.md" durante il pull --rebase, quindi push
+          # rifiutato "non-fast-forward". qa/RUN.md è scritto ANCHE da run-riassunto.yml: due scrittori
+          # sullo stesso file = conflitto garantito quando le due run si accavallano.
+          # CURA: invece di ritentare pull --rebase (che ritrova lo stesso conflitto), a ogni tentativo si
+          # BUTTA il commit locale, si riparte dal remoto fresco, si RIGENERA il file e si ricommita con
+          # il contenuto aggiornato. Nessun rebase, quindi nessun conflitto possibile.
           for i in 1 2 3 4 5; do
-            git pull -q --rebase --autostash origin main || git rebase --abort || true
-            git push -q origin HEAD:main && exit 0
-            sleep 5
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            node scripts/iscritti.mjs
+            git add qa/iscritti.json qa/RUN.md
+            if git diff --staged --quiet; then echo "nessuna variazione: niente da committare"; exit 0; fi
+            git commit -q -m "iscritti: numeri redatti $(date -u +%FT%TZ)"
+            if git push -q origin HEAD:main; then echo "committato e pushato al tentativo $i"; exit 0; fi
+            echo "tentativo $i: push rifiutato, riparto dal remoto fresco"
+            sleep $((i * 4))
           done
           echo "::error::push rifiutato cinque volte: il file resta nel runner"; exit 1
