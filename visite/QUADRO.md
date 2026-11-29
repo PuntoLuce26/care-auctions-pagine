@@ -1,10 +1,10 @@
-CARe — rapporto visite · 28/11/2026, 17:39:41
+CARe — rapporto visite · 29/11/2026, 02:03:43
 
-VISITE (Cloudflare RUM, 41 giorni misurati)
-- Ultimo giorno (2026-11-26): 350 pagine viste · 350 visite
-- Doppia percentuale: vs giorno prima +45,8% · vs report precedente 0%
-- Totale cumulato: 20.230 pagine viste · 19.620 visite
-- Media ultimi 7 giorni: 333 pagine viste/giorno
+VISITE (Cloudflare RUM, 43 giorni misurati)
+- Ultimo giorno (2026-11-28): 190 pagine viste · 190 visite
+- Doppia percentuale: vs giorno prima -36,7% · vs report precedente -45,7%
+- Totale cumulato: 20.300 pagine viste · 19.410 visite
+- Media ultimi 7 giorni: 306 pagine viste/giorno
 
 VALORE
 - Costruito (costo di ricostruzione): 81.000 EUR
