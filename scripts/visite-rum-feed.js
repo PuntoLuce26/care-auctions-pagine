@@ -169,6 +169,13 @@ async function main() {
     giorni: d.giorni,
   };
 
+  // 29/11/2026 — lo stato pubblico si aggiorna SEMPRE, prima dell'uscita «nessuna scrittura»:
+  // altrimenti, se il feed era già allineato, lo stato restava «raccolta_non_autorizzata» per sempre.
+  {
+    const etaOra = Math.round((Date.now() - Date.parse(d.aggiornato)) / 60000);
+    if (etaOra <= STALE_MIN) await scriviStato({ aggiornato: d.aggiornato, etaMinuti: etaOra, stato: 'ok', quando: new Date().toISOString() });
+  }
+
   const prima = leggiPubblicato();
   const uguale = prima && JSON.stringify(prima) === JSON.stringify(out);
   if (uguale) {
