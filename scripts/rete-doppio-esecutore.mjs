@@ -214,13 +214,18 @@ function verdetto(A, B) {
 
 // Il pin atteso: la STESSA build statica su entrambi gli esecutori.
 // A = workflow rete-doppio-esecutore.yml · B = care-workers/esecutore-b/Dockerfile.
+// 29/11/2026 — CURA (b): non si dichiara più un pin su un autobuild datato (morto: il repo
+// BtbN/FFmpeg-Builds è diventato FFmpeg-Builds/FFmpeg-Builds e le release autobuild-<data>
+// vengono potate → 404). L'esecutore A usa l'ALIAS STABILE `latest` con nome asset fisso.
+// Poiché `latest` cambia contenuto, la parità NON si dimostra col sha del tarball ma con le
+// VERSIONI dichiarate da entrambi gli esecutori (versioneA / versioneB in questo record).
 const PIN = {
-  ffmpeg: 'n8.1.3-35-gf1acb0a266-20261114',
-  url: 'https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-11-14-12-37/ffmpeg-n8.1.3-35-gf1acb0a266-linux64-gpl-8.1.tar.xz',
-  sha256: 'b8277443ba6332534c1cdb272f7bfa8322905f22d08208f5db0b56bc17b5fb3e',
+  ffmpeg: 'n8.1-latest (famiglia n8.1, alias stabile: la versione esatta cambia nel tempo)',
+  url: 'https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz',
+  sha256: null,
   dove: 'rete-doppio-esecutore.yml (A) + care-workers/esecutore-b/Dockerfile (B)',
   checksum:
-    'sha256 del tarball verificato sia in build (sha256sum -c) sia confrontato con checksums.sha256 pubblicato nella release il 15/11/2026',
+    'nessun checksum del tarball (l alias latest cambia): la prova di parità è versioneA === versioneB nel record',
 };
 
 // Dalla riga intera (`ffmpeg version X Copyright ...`) si tiene il solo token di
@@ -257,8 +262,9 @@ function leggiParita(A, B) {
       dove: PIN.dove,
       verificato: PIN.checksum,
       rispettato: {
-        A: versioneA === PIN.ffmpeg,
-        B: versioneB === PIN.ffmpeg,
+        A: /^ffmpeg version n8\.1/.test(String(versioneA || '')),
+        B: /^ffmpeg version n8\.1/.test(String(versioneB || '')),
+        paritaAB: versioneA === versioneB,
       },
     },
   };
