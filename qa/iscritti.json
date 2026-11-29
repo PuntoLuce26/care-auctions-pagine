@@ -1,6 +1,6 @@
 {
- "generato": "2026-11-29T07:50:23.978Z",
- "ora_roma": "29/11/2026, 08:50:23",
+ "generato": "2026-11-29T09:23:15.252Z",
+ "ora_roma": "29/11/2026, 10:23:15",
  "nota": "Solo numeri. Nessun dato personale, nessun token. Rigenerato a ogni attività e almeno ogni 30 minuti.",
  "voci": {
   "pionieri_icare": {
@@ -10,7 +10,7 @@
    "misurato": true
   },
   "pionieri_ipartner": {
-   "numero": 0,
+   "numero": 10,
    "obiettivo": 1000,
    "fonte": "worker icare-ai · azione pionieri · tabella Supabase pionieri",
    "misurato": true
@@ -41,21 +41,21 @@
    "stato": "non leggibile da qui"
   },
   "allarmi_attivi": {
-   "numero": 11,
+   "numero": 10,
    "fonte": "R2 care-stato · stato/mail/stato.json",
    "misurato": true,
-   "ultimoControllo": "2026-11-29T07:20:55.276Z"
+   "ultimoControllo": "2026-11-29T09:20:55.060Z"
   },
   "chat_icare_24h": {
-   "numero": null,
+   "numero": 1,
    "fonte": "KV TRAFFICO · icare:ai:<data>",
-   "misurato": false
+   "misurato": true
   },
   "chat_icare_7g": {
-   "numero": 33,
+   "numero": 34,
    "fonte": "KV TRAFFICO · icare:ai:<data>",
    "misurato": true,
-   "giorni_con_dato": 1
+   "giorni_con_dato": 2
   }
  },
  "fonti_non_leggibili": [
