@@ -20,7 +20,7 @@ const ts = () => Math.floor(Date.now() / 1000);
 const iso = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
 const etaMin = (t) => { const d = new Date(t); return isNaN(d) ? null : Math.round((Date.now() - d.getTime()) / 60000); };
 
-async function http(url, opt = {}) {
+async function httpUna(url, opt = {}) {
   const ctl = new AbortController();
   const to = setTimeout(() => ctl.abort(), opt.timeout || 20000);
   try {
@@ -38,6 +38,25 @@ async function http(url, opt = {}) {
   } catch (e) {
     return { status: 0, errore: String((e && e.message) || e).slice(0, 120) };
   } finally { clearTimeout(to); }
+}
+
+// 29/11/2026 — UN 500 O UN TIMEOUT ISOLATO NON È UN GUASTO (lezione della ronda delle 21:26).
+// La pagina /osservatorio aveva fatto gridare «500 su /api/indice/partecipazione», ma lo stesso
+// endpoint rispondeva 200 a sei prelievi su sei, a 20 richieste in parallelo e a due giri a freddo
+// con 13 chiamate tutte 200. Quindi, prima di dichiarare KO, si RIPETE UNA VOLTA (dopo 1,5 s), e si
+// ripete SOLO sui casi transitori: errore di rete/TLS (status 0) o 5xx. I 4xx non si ripetono
+// (sono una risposta del server, non un capriccio) e i 2xx-3xx nemmeno.
+async function http(url, opt = {}) {
+  const tentativi = opt.tentativi === undefined ? 2 : opt.tentativi;
+  let ultimo = null;
+  for (let k = 0; k < tentativi; k++) {
+    ultimo = await httpUna(url, opt);
+    const transitorio = ultimo.status === 0 || ultimo.status >= 500;
+    if (!transitorio) { if (k > 0) ultimo.ripetuto = k + 1; return ultimo; }
+    if (k + 1 < tentativi) await new Promise((r) => setTimeout(r, 1500));
+  }
+  if (ultimo) { ultimo.ripetuto = tentativi; ultimo.transitorio = true; }
+  return ultimo;
 }
 
 /* 12/11/2026 — lo STATO INTERNO (qa/, mail/, perf/) vive su Cloudflare R2, non più nel repo
@@ -120,7 +139,7 @@ function add(nome, livello, dettaglio) { C.push({ nome, livello, ok: livello ===
   const rotteKO = esitiRotte.filter((x) => !(x.r.status >= 200 && x.r.status < 400));
   add('sito: ' + (ROTTE.length - rotteKO.length) + '/' + ROTTE.length + ' rotte ok (2xx-3xx, 1 redirect)',
     rotteKO.length ? 'problemi' : 'ok',
-    rotteKO.length ? rotteKO.map((x) => x.p + '→' + (x.r.status || 'errore')).join(', ') : 'tutte ok');
+    rotteKO.length ? rotteKO.map((x) => x.p + '→' + (x.r.status || 'errore') + (x.r.ripetuto ? ' (dopo ' + x.r.ripetuto + ' tentativi)' : '')).join(', ') : 'tutte ok');
 
   // ── 2. Feed vivo e non svuotato ─────────────────────────────────────────────
   const st = await json('/feed/statistiche.json');
