@@ -66,32 +66,37 @@ jobs:
         with:
           node-version: '22'
 
-      - name: ffmpeg PINNATO dell'esecutore A (stessa build statica di B)
+      - name: ffmpeg dell'esecutore A (alias stabile, versione registrata)
         run: |
           set -euo pipefail
-          # UNA SOLA VERSIONE PER I DUE ESECUTORI (15/11/2026).
-          # Questo è lo STESSO tarball, con lo STESSO sha256, che il Dockerfile di
-          # `esecutore-b` (repo care-workers) installa nel container: la parità non è
-          # dichiarata, è lo stesso binario su entrambi i lati.
-          # Release con tag immutabile per data + `checksums.sha256` pubblicato nella
-          # release. Variante GPL perché il lavoro usa l'encoder libx264 (l'LGPL non ce l'ha).
-          FFMPEG_URL="https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-11-14-12-37/ffmpeg-n8.1.3-35-gf1acb0a266-linux64-gpl-8.1.tar.xz"
-          FFMPEG_SHA256="b8277443ba6332534c1cdb272f7bfa8322905f22d08208f5db0b56bc17b5fb3e"
-          FFMPEG_VERSIONE_ATTESA="n8.1.3-35-gf1acb0a266-20261114"
+          # 29/11/2026 — CURA (b): il pin su un autobuild datato È MORTO.
+          # Il repo BtbN/FFmpeg-Builds è diventato FFmpeg-Builds/FFmpeg-Builds (301) e le
+          # release `autobuild-<data>` vengono POTATE: l'URL del 14/11 risponde 404 (curl 22)
+          # e il giro delle 13:06Z del 29/11 è morto sul primo passo.
+          # Ora si usa l'ALIAS STABILE `latest` con nome asset FISSO: non muore mai.
+          # Poiché il contenuto di `latest` cambia nel tempo, NON si verifica il sha256 del
+          # tarball: si REGISTRA la versione di ffmpeg e il record dichiara versioneA e
+          # versioneB, così la parità (o la divergenza) è provata sui due esecutori.
+          FFMPEG_URL="https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz"
           curl -fsSL --retry 3 --retry-delay 2 "$FFMPEG_URL" -o /tmp/ffmpeg-pin.tar.xz
-          echo "$FFMPEG_SHA256  /tmp/ffmpeg-pin.tar.xz" | sha256sum -c -
           mkdir -p "$HOME/ffmpeg-pin"
           tar -xJf /tmp/ffmpeg-pin.tar.xz -C "$HOME/ffmpeg-pin" --strip-components=1
-          # PATH in testa: se il runner avesse un ffmpeg di sistema, vince comunque il pin.
+          # PATH in testa: se il runner avesse un ffmpeg di sistema, vince comunque l'alias.
           echo "$HOME/ffmpeg-pin/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/ffmpeg-pin/bin:$PATH"
           echo "ffmpeg in uso: $(which ffmpeg)"
-          ffmpeg -version > /tmp/ff-a.txt 2>&1
-          head -n 1 /tmp/ff-a.txt
-          # Se il binario non è quello pinnato, il giro non vale: si ferma qui.
-          if ! head -n 1 /tmp/ff-a.txt | grep -q "$FFMPEG_VERSIONE_ATTESA"; then
-            echo "KO: l'esecutore A non ha la versione pinnata ($FFMPEG_VERSIONE_ATTESA)"
-            exit 1
+          ffmpeg -version | head -n 1 | tee /tmp/ff-a.txt
+          echo "FFMPEG_A_VERSION=$(head -n 1 /tmp/ff-a.txt)" >> "$GITHUB_ENV"
+          {
+            echo "### ffmpeg — esecutore A"
+            echo '```'
+            head -n 1 /tmp/ff-a.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # La build deve essere la famiglia n8.1 GPL (serve libx264): si controlla la
+          # FAMIGLIA, non la data — la data è ciò che è stato potato.
+          if ! head -n 1 /tmp/ff-a.txt | grep -q 'n8\.1'; then
+            echo "KO: l'esecutore A non è la build n8.1 GPL attesa"; exit 1
           fi
           node --check scripts/rete-doppio-esecutore.mjs
           # Presenza della chiave di regia (il valore non si stampa mai).
