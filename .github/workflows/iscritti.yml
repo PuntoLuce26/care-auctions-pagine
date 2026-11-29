@@ -41,7 +41,7 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             node scripts/iscritti.mjs
-            git add qa/iscritti.json qa/iscritti-log.md
+            git add qa/iscritti.json
             if git diff --staged --quiet; then echo "nessuna variazione: niente da committare"; exit 0; fi
             git commit -q -m "iscritti: numeri redatti $(date -u +%FT%TZ)"
             if git push -q origin HEAD:main; then echo "committato e pushato al tentativo $i"; exit 0; fi
