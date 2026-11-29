@@ -44,12 +44,32 @@ async function http(url, opt = {}) {
  * pubblico: la fonte vera è l'oggetto su R2. Il ripiego sulla raw resta solo per quando il token
  * non c'è (sessione locale) o R2 è irraggiungibile: così l'automazione non resta mai cieca. */
 const STATO_SU_R2 = ['/qa/stato.json', '/mail/stato.json', '/perf/stato.json', '/qa/ronda-notturna.json'];
+
+/* 29/11/2026 — ASSENZE VOLUTE (dalla mail della ronda delle 22:48: 3 falsi allarmi su 5).
+ * Certe cose NON devono esistere, e la ronda non deve chiamarle «guasto»:
+ *  · /qa/stato.json sul sito risponde 410 DI PROPOSITO (lo stato QA vive su R2 dal 12/11);
+ *  · qa/ronda-notturna.json NON è più nel repo pubblico (migrato su R2 il 12/11).
+ * Se in futuro una di queste torna raggiungibile va vista come ANOMALIA (l'oscuramento è caduto),
+ * quindi il confronto è a doppio senso: assente = voluto, presente = attenzione. */
+const ASSENZE_VOLUTE = {
+  '/qa/stato.json': { atteso: 410, motivo: 'lo stato QA vive su R2 dal 12/11 (rotta pubblica chiusa di proposito)' },
+  'qa/ronda-notturna.json': { atteso: 'assente dal repo', motivo: 'lo stato della ronda vive su R2 dal 12/11' }
+};
 let _statoMod = null;
 async function daR2(percorso) {
+  // 29/11/2026 — il «key not found» visto nei log veniva dal percorso con le barre non codificate:
+  // si prova la chiave così com'è e, se non c'è, si riprova con i segmenti codificati (difesa in profondità).
+  const nudo = String(percorso).replace(/^\//, '');
   try {
     if (!_statoMod) _statoMod = await import('./stato-pubblica.mjs');
-    const l = await _statoMod.leggiStato(String(percorso).replace(/^\//, ''));
-    return l.ok ? l.json : null;
+    const l = await _statoMod.leggiStato(nudo);
+    if (l.ok) return l.json;
+    const cod = nudo.split('/').map(encodeURIComponent).join('/');
+    if (cod !== nudo) {
+      const l2 = await _statoMod.leggiStato(cod);
+      if (l2.ok) return l2.json;
+    }
+    return null;
   } catch (e) { return null; }
 }
 async function json(t) {
@@ -118,8 +138,12 @@ function add(nome, livello, dettaglio) { C.push({ nome, livello, ok: livello ===
   // prima da R2, e la rotta pubblica resta solo come ripiego se R2 non risponde.
   const qa = (await daR2('/qa/stato.json')) || (await json('/qa/stato.json'));
   const etaQa = qa && qa.generatedAt ? etaMin(qa.generatedAt) : null;
-  add('QA cloud', etaQa == null ? 'problemi' : (etaQa > 360 ? 'problemi' : (etaQa > 120 ? 'attenzione' : 'ok')),
-    qa ? ('run ' + (qa.runId || '?') + ' · ' + etaQa + ' min fa · ' + JSON.stringify(qa.summary || {})) : 'irraggiungibile');
+  // 29/11/2026 — un giro SALTATO (skipped:true) non è un guasto: è un giro che non ha misurato.
+  // Dopo la cura del 28/11 (stato-pubblica non pubblica più gli skip) non dovrebbe capitare,
+  // ma se capita si dichiara «attenzione» col motivo, non «problemi».
+  const qaSkip = !!(qa && qa.skipped === true);
+  add('QA cloud', etaQa == null ? 'problemi' : (qaSkip ? 'attenzione' : (etaQa > 360 ? 'problemi' : (etaQa > 120 ? 'attenzione' : 'ok'))),
+    qa ? ('run ' + (qa.runId || '?') + ' · ' + etaQa + ' min fa' + (qaSkip ? ' · SALTATO: ' + (qa.motivoSkip || 'non ha misurato') : ' · ' + JSON.stringify(qa.summary || {}))) : 'irraggiungibile');
 
   const orch = await json('/qa/orchestra.json');
   const etaOrch = orch && orch.generato ? etaMin(orch.generato) : null;
