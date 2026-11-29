@@ -1,6 +1,6 @@
 # Stato CAReAuctions — ROSSO
 
-> 2026-11-29T14:55:55.080Z · 18 ok · 1 gialli · 5 rossi · 0 non verificabili
+> 2026-11-29T17:41:02.139Z · 18 ok · 1 gialli · 5 rossi · 0 non verificabili
 
 ## rotte
 
@@ -18,19 +18,19 @@
 
 ## feed
 
-- · **statistiche** — 19 min · 320130 lotti
-- X **world** — 24092 min · 33 paesi
+- · **statistiche** — 14 min · 320131 lotti
+- X **world** — 24257 min · 33 paesi
 - X **ricevute** — 410
-- X **san-pasquale-foto** — 24330 min · 37 foto
+- X **san-pasquale-foto** — 24495 min · 37 foto
 
 ## build
 
-- · **sito vs origine** — main.06b7b7e3.js / main.06b7b7e3.js
+- · **sito vs origine** — main.e6dbcee2.js / main.e6dbcee2.js
 
 ## prerender
 
-- · **snapshot vs vivo** — main.06b7b7e3.js / main.06b7b7e3.js
-- · **bot allineato** — main.06b7b7e3.js
+- · **snapshot vs vivo** — main.e6dbcee2.js / main.e6dbcee2.js
+- · **bot allineato** — main.e6dbcee2.js
 
 ## worker
 
@@ -39,15 +39,15 @@
 
 ## qa
 
-- · **critici** — 0 · 4 controlli
+- · **critici** — 0 · 8 controlli
 
 ## mail
 
-- ! **allarmi** — 7 · 2026-11-29T14:40:53.397Z
+- ! **allarmi** — 8 · 2026-11-29T17:40:53.415Z
 
 ## sentinella
 
-- · **ok** — nessuna anomalia vera
+- · **ok** — nessuna anomalia vera · 1 note dichiarate, ignorate
 
 ## perf
 
@@ -55,7 +55,7 @@
 
 ## github
 
-- · **run rossi (2h)** — 1 isolati · Iscritti - solo numeri (redatto) (una volta sola: race nota)
+- · **run rossi (2h)** — 0 isolati
 
 
 _Generato da scripts/stato-unico.mjs. Un solo stato, un solo posto: se una sonda non risponde la dichiara non verificabile, mai rotta._
