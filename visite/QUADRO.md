@@ -1,8 +1,8 @@
-CARe — rapporto visite · 29/11/2026, 02:03:43
+CARe — rapporto visite · 29/11/2026, 17:45:35
 
 VISITE (Cloudflare RUM, 43 giorni misurati)
 - Ultimo giorno (2026-11-28): 190 pagine viste · 190 visite
-- Doppia percentuale: vs giorno prima -36,7% · vs report precedente -45,7%
+- Doppia percentuale: vs giorno prima -36,7% · vs report precedente 0%
 - Totale cumulato: 20.300 pagine viste · 19.410 visite
 - Media ultimi 7 giorni: 306 pagine viste/giorno
 
