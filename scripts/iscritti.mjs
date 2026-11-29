@@ -11,7 +11,11 @@ const ACC = process.env.CF_ACCOUNT || 'd5d20864ee7f83c32c9eeb5fcbda6edb';
 const KV = process.env.CF_KV || '432827253eed4b6a97eef2977f096ce9';
 const WORKER = 'https://icare-ai.misty-mode-1cbc.workers.dev';
 const OUT = 'qa/iscritti.json';
-const RUN_MD = 'qa/RUN.md';
+// 29/11/2026 — UN SOLO SCRITTORE PER qa/RUN.md (ordine di Gianluca via Claude).
+// qa/RUN.md lo scrive run-riassunto.yml: finché ci scriveva anche questo script, le due run
+// si accavallavano e il pull --rebase finiva in «CONFLICT (content): Merge conflict in qa/RUN.md»
+// (3 run rossi su 8 il 29/11). Da qui in avanti il log degli iscritti vive nel SUO file.
+const RUN_MD = 'qa/iscritti-log.md';
 
 const rome = () => new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome', hour12: false });
 
