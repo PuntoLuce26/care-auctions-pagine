@@ -1,6 +1,6 @@
 # Stato CAReAuctions — ROSSO
 
-> 2026-11-29T12:11:08.836Z · 18 ok · 1 gialli · 5 rossi · 0 non verificabili
+> 2026-11-29T14:55:55.080Z · 18 ok · 1 gialli · 5 rossi · 0 non verificabili
 
 ## rotte
 
@@ -18,10 +18,10 @@
 
 ## feed
 
-- · **statistiche** — 10 min · 320129 lotti
-- X **world** — 23927 min · 33 paesi
+- · **statistiche** — 19 min · 320130 lotti
+- X **world** — 24092 min · 33 paesi
 - X **ricevute** — 410
-- X **san-pasquale-foto** — 24165 min · 37 foto
+- X **san-pasquale-foto** — 24330 min · 37 foto
 
 ## build
 
@@ -39,15 +39,15 @@
 
 ## qa
 
-- · **critici** — 0 · 6 controlli
+- · **critici** — 0 · 4 controlli
 
 ## mail
 
-- ! **allarmi** — 8 · 2026-11-29T11:50:58.447Z
+- ! **allarmi** — 7 · 2026-11-29T14:40:53.397Z
 
 ## sentinella
 
-- · **ok** — nessuna anomalia vera · 1 note dichiarate, ignorate
+- · **ok** — nessuna anomalia vera
 
 ## perf
 
@@ -55,7 +55,7 @@
 
 ## github
 
-- · **run rossi (2h)** — 0 isolati
+- · **run rossi (2h)** — 1 isolati · Iscritti - solo numeri (redatto) (una volta sola: race nota)
 
 
 _Generato da scripts/stato-unico.mjs. Un solo stato, un solo posto: se una sonda non risponde la dichiara non verificabile, mai rotta._
