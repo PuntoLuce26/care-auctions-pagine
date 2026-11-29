@@ -1,6 +1,6 @@
 # Run GitHub — riassunto redatto
 
-> generato 2026-11-29T22:28:05.828Z · nessun segreto: filtro su token, email, IBAN, hash, percorsi.
+> generato 2026-11-29T23:03:23.556Z · nessun segreto: filtro su token, email, IBAN, hash, percorsi.
 
 ## care-auctions-pagine
 
@@ -12,7 +12,7 @@
 
 ## care-workers
 
-- run nelle ultime 36 h: **6** · falliti: **0**
+- run nelle ultime 36 h: **5** · falliti: **0**
 
 ## second-brain
 
@@ -21,9 +21,3 @@
 ## numeri.json
 
 - percorso giusto: `https://careauctions.co/numeri.json` (200)
-
-## Iscritti (29/11/2026, 23:45:58)
-
-- pionieri iCARe **10** (obiettivo 1000) · iPartner **10** · chat iCARE **2** nelle 24 h · **2** negli ultimi giorni con dato · allarmi attivi **6**
-- non leggibili da qui (database dell'app): utenti registrati, professionisti iCARePro, accettazioni Termini Pro, iPartner, abbonamenti per piano
-- file completo: `qa/iscritti.json`
