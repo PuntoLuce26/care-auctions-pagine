@@ -1,0 +1,52 @@
+name: categorie-shard
+# 30/11/2026 — SHARD PER CATEGORIA (strada b): la ricerca per sola categoria deve essere COMPLETA
+# su tutta Italia. Legge tutti i file regionali immobiliari dall'indice, calcola il gruppo dal campo
+# strutturato «cat» e scrive feed/categorie.json (totali per gruppo, conteggio, scarto dichiarato)
+# più feed/cat-<gruppo>-<n>.json. Formato leggero (soli id) per non appesantire il repo:
+# i dettagli restano chiedibili all'API per id. Con workflow_dispatch input completo=true si
+# generano anche i campi di lista (pesa ~53 MB, sconsigliato).
+on:
+  schedule:
+    - cron: '20 3 * * *'
+  workflow_dispatch:
+    inputs:
+      completo:
+        description: 'genera anche i campi di lista (~53 MB)'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: categorie-shard
+  cancel-in-progress: false
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Genera categorie e shard
+        run: |
+          mkdir -p scripts
+          cp categorie-shard.mjs scripts/categorie-shard.mjs || true
+          if [ "${{ inputs.completo }}" = "true" ]; then node scripts/categorie-shard.mjs --completo; else node scripts/categorie-shard.mjs; fi
+          cp /tmp/catshards/*.json feed/
+      - name: Commit
+        run: |
+          git config user.name "careauctions-bot"
+          git config user.email "info@puntoluce26.com"
+          git add feed/categorie.json feed/cat-*.json
+          git diff --staged --quiet || git commit -m "categorie: conteggio per gruppo e shard $(date -u +%FT%TZ)"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            git add feed/categorie.json feed/cat-*.json 2>/dev/null || true
+            git diff --staged --quiet && exit 0
+            git commit -q -m "categorie: conteggio per gruppo e shard $(date -u +%FT%TZ)" 2>/dev/null || true
+            if git push -q origin HEAD:main; then echo "pushato al tentativo $i"; exit 0; fi
+            sleep $((i*4))
+          done
+          echo "::error::push rifiutato"; exit 1
