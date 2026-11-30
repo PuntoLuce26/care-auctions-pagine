@@ -3,18 +3,18 @@
   "canary": "care-canary-d2c32afaa5d5",
   "canaryNota": "valore di riconoscimento della copia dei dati",
   "titolo": "NPL's — crediti in sofferenza e crediti in procedura (dati veri dal PVP)",
-  "generatoIl": "2026-11-29T13:34:27.480Z",
-  "aggiornato": "2026-11-29",
+  "generatoIl": "2026-11-30T15:45:56.956Z",
+  "aggiornato": "2026-11-30",
   "fonte": "PVP — Portale delle Vendite Pubbliche, Ministero della Giustizia (pvp.giustizia.it)",
   "query": "tipoLotto=VALORI-CREDITI",
   "licenza": "Dati pubblici del PVP (Portale delle Vendite Pubbliche, Ministero della Giustizia). Riuso consentito per finalità informative con citazione della fonte; nessun dato personale oltre a quanto già pubblico nel bando.",
   "metodo": "Classificazione conservativa dal testo pubblico del bando: NPL/sofferenza solo se dichiarati; crediti fiscali e titoli/quote esclusi (classi diverse, non NPL). Valore nominale solo se scritto nel bando.",
   "totale": 260,
-  "dichiaratoPVP": 1106,
+  "dichiaratoPVP": 1105,
   "esclusi": {
-   "credito-fiscale": 388,
+   "credito-fiscale": 389,
    "non-credito": 22,
-   "titoli-e-quote": 436
+   "titoli-e-quote": 434
   },
   "copertura": {
    "importo": {
@@ -51,18 +51,18 @@
    "50k-250k": 5
   },
   "fascePrezzoBase": {
-   "10k-50k": 84,
+   "10k-50k": 85,
    "fino-10k": 69,
-   "50k-250k": 34,
+   "50k-250k": 33,
    "250k-1M": 29,
    "oltre-1M": 23
   },
   "regioni": 16,
   "province": 40,
-  "sommaPrezzoBase": 377612055,
+  "sommaPrezzoBase": 377468016,
   "freschezza": {
-   "ultimaRaccolta": "2026-11-29",
-   "dataLottoPiuRecente": "2027-01-14",
+   "ultimaRaccolta": "2026-11-30",
+   "dataLottoPiuRecente": "2027-02-25",
    "dataLottoPiuVecchio": "2024-01-12"
   },
   "nota": "Nessun numero inventato: i campi mancanti restano null e non vanno mostrati. Prezzo base = base d'asta del bando, NON il valore nominale del credito."
