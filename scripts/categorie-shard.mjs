@@ -101,8 +101,11 @@ function scrivi(dest, gruppi, extra) {
       const nome = `cat-${g}-${i + 1}.json`;
       const contenuto = JSON.stringify({ gruppo: g, parte: i + 1, parti: n, totale: lista.length, record: parte });
       fs.writeFileSync(path.join(dest, nome), contenuto);
-      byte += contenuto.length;
-      files[nome] = contenuto.length;
+      // byte REALI, non lunghezza della stringa: i caratteri accentati e l'euro valgono 2 byte
+      // in UTF-8 e 1 in una stringa JS (il primo manifesto dichiarava 2.554.340 B contro 2.572.706 reali)
+      const nByte = Buffer.byteLength(contenuto, 'utf8');
+      byte += nByte;
+      files[nome] = nByte;
     }
     shardMap[g] = { file: n, record: lista.length };
   }
@@ -124,7 +127,7 @@ function scrivi(dest, gruppi, extra) {
     byteTotali: byte
   }, extra.campi);
   fs.writeFileSync(path.join(dest, 'categorie.json'), JSON.stringify(manifest, null, 2));
-  return { manifest, file: Object.keys(files).length, byte: byte + JSON.stringify(manifest, null, 2).length, record };
+  return { manifest, file: Object.keys(files).length, byte: byte + Buffer.byteLength(JSON.stringify(manifest, null, 2), 'utf8'), record };
 }
 
 const a = scrivi(OUT_DEF, aperte, {
