@@ -1,7 +1,7 @@
 {
- "generato": "2026-11-30T19:27:21.711Z",
- "esito": "ok",
- "fallimentiConsecutivi": 0,
+ "generato": "2026-11-30T19:47:01.409Z",
+ "esito": "guasto",
+ "fallimentiConsecutivi": 1,
  "rollback": false,
  "rotte": [
   {
@@ -16,33 +16,33 @@
    "rotta": "/api/battito",
    "metodo": "GET",
    "atteso": 200,
-   "codice": 200,
-   "ok": true,
-   "corpo": "{\"messaggi\":[{\"id\":\"B1795534214504\",\"nome\":\"iCARe\",\"nazione\":\"IT\",\"citta\":\"\",\"da"
+   "codice": 403,
+   "ok": false,
+   "corpo": "{\"detail\":\"Forbidden\"}"
   },
   {
    "rotta": "/api/aste/item/1822566",
    "metodo": "GET",
    "atteso": 200,
-   "codice": 200,
-   "ok": true,
-   "corpo": "{\"id\":\"1822566\",\"titolo\":\"Abitazione Tipo Sign · Itri (Latina)\",\"prezzoBase\":108"
+   "codice": 403,
+   "ok": false,
+   "corpo": "{\"detail\":\"Forbidden\"}"
   },
   {
    "rotta": "/api/payments/config",
    "metodo": "GET",
    "atteso": 200,
-   "codice": 200,
-   "ok": true,
+   "codice": 403,
+   "ok": false,
    "corpo": "[corpo non conservato]"
   },
   {
    "rotta": "/api/pulse/w",
    "metodo": "POST",
    "atteso": 400,
-   "codice": 400,
-   "ok": true,
-   "corpo": "{\"errore\":\"azione non consentita\"}"
+   "codice": 403,
+   "ok": false,
+   "corpo": "{\"detail\":\"Forbidden\"}"
   }
  ]
 }
