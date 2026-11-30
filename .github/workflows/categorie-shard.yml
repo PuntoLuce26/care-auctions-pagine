@@ -32,9 +32,15 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             mkdir -p feed/archivio
+            # 30/11/2026 — PRIMA SI CANCELLANO I VECCHI SHARD: il primo giro ha lasciato in feed/ i 57
+            # file del set completo (38 MB) accanto ai 5 nuovi del set «solo aperte», e in più un
+            # cat-terreno-1.json vecchio con 3.846 record contro i 2.418 dichiarati dal manifesto.
+            # I file generati si ricopiano subito dopo, quindi la cancellazione è sicura.
+            rm -f feed/cat-*.json
+            rm -f feed/archivio/cat-*.json
             cp /tmp/catshards/*.json feed/
             cp /tmp/catarchivio/*.json feed/archivio/
-            git add feed/categorie.json feed/cat-*.json feed/archivio
+            git add -A feed/categorie.json feed/cat-*.json feed/archivio
             if git diff --staged --quiet; then echo "nessuna variazione: niente da committare"; exit 0; fi
             git commit -q -m "categorie: default solo aste da svolgere + archivio completo $(date -u +%FT%TZ)"
             if git push -q origin HEAD:main; then echo "pushato al tentativo $i"; exit 0; fi
