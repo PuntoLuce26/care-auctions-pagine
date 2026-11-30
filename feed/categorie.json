@@ -1,178 +1,45 @@
 {
- "generato": "2026-11-30T08:07:43.283Z",
- "fonte": "https://raw.githubusercontent.com/PuntoLuce26/care-auctions-pagine/main/feed/indice.json",
- "dichiaratoImmobiliari": 270685,
- "contati": 270685,
- "scarto": 0,
- "gruppi": {
-  "residenziale": 137287,
-  "commerciale": 61792,
-  "terreno": 25579,
-  "altro": 46027
- },
- "categorieDistinte": 5418,
- "top": [
-  [
-   "ABITAZIONE_TIPO_CIV",
-   41731
-  ],
-  [
-   "APPARTAMENTO",
-   34339
-  ],
-  [
-   "ABITAZIONE_TIPO_ECO",
-   26254
-  ],
-  [
-   "TERRENO",
-   25579
-  ],
-  [
-   "ABITAZIONE_TIPO_POP",
-   11387
-  ],
-  [
-   "POSTO_AUTO",
-   9293
-  ],
-  [
-   "FABBRICATI_COMMERCIALI",
-   8420
-  ],
-  [
-   "GARAGE_AUTORIMESSA",
-   8332
-  ],
-  [
-   "STALLE_SCUDERIE_RIMESSE",
-   6479
-  ],
-  [
-   "MAGAZZINI_E_DEPOSITO",
-   6478
-  ],
-  [
-   "ABITAZIONE_IN_VILLINI",
-   6052
-  ],
-  [
-   "NEGOZI_BOTTEGHE",
-   5687
-  ],
-  [
-   "FABBRICATI_COSTRUITI_PER_ESIGENZE_IND",
-   4995
-  ],
-  [
-   "NEGOZIO",
-   4561
-  ],
-  [
-   "FABBRICATO",
-   4386
-  ],
-  [
-   "UFFICIO",
-   3377
-  ],
-  [
-   "MAGAZZINO",
-   2718
-  ],
-  [
-   "UFFICI_E_STUDI",
-   2466
-  ],
-  [
-   "LOTTO_EDIFICABILE",
-   2422
-  ],
-  [
-   "CANTINA",
-   2418
-  ],
-  [
-   "DEPOSITO",
-   2303
-  ],
-  [
-   "ABITAZIONE_TIPO_CIV|STALLE_SCUDERIE_RIMESSE",
-   2136
-  ],
-  [
-   "OPIFICI",
-   2095
-  ],
-  [
-   "LABORATORIO_ARTIGIANO",
-   1944
-  ],
-  [
-   "FABBRICATO_IN_COSTR",
-   1831
-  ]
- ],
- "shard": {
-  "cat-residenziale-1.json": 742751,
-  "cat-residenziale-2.json": 700327,
-  "cat-residenziale-3.json": 738347,
-  "cat-residenziale-4.json": 734572,
-  "cat-residenziale-5.json": 731081,
-  "cat-residenziale-6.json": 724015,
-  "cat-residenziale-7.json": 663517,
-  "cat-residenziale-8.json": 714743,
-  "cat-residenziale-9.json": 724609,
-  "cat-residenziale-10.json": 724985,
-  "cat-residenziale-11.json": 719808,
-  "cat-residenziale-12.json": 722875,
-  "cat-residenziale-13.json": 723103,
-  "cat-residenziale-14.json": 728315,
-  "cat-residenziale-15.json": 751645,
-  "cat-residenziale-16.json": 767103,
-  "cat-residenziale-17.json": 751126,
-  "cat-residenziale-18.json": 709652,
-  "cat-residenziale-19.json": 722853,
-  "cat-residenziale-20.json": 730324,
-  "cat-residenziale-21.json": 727940,
-  "cat-residenziale-22.json": 738632,
-  "cat-residenziale-23.json": 751473,
-  "cat-residenziale-24.json": 744279,
-  "cat-residenziale-25.json": 742965,
-  "cat-residenziale-26.json": 751558,
-  "cat-residenziale-27.json": 776246,
-  "cat-residenziale-28.json": 326702,
-  "cat-commerciale-1.json": 737706,
-  "cat-commerciale-2.json": 720928,
-  "cat-commerciale-3.json": 697410,
-  "cat-commerciale-4.json": 663811,
-  "cat-commerciale-5.json": 706895,
-  "cat-commerciale-6.json": 701825,
-  "cat-commerciale-7.json": 732393,
-  "cat-commerciale-8.json": 738402,
-  "cat-commerciale-9.json": 705472,
-  "cat-commerciale-10.json": 711319,
-  "cat-commerciale-11.json": 730941,
-  "cat-commerciale-12.json": 735712,
-  "cat-commerciale-13.json": 261176,
-  "cat-terreno-1.json": 633399,
-  "cat-terreno-2.json": 595634,
-  "cat-terreno-3.json": 619432,
-  "cat-terreno-4.json": 622144,
-  "cat-terreno-5.json": 625397,
-  "cat-terreno-6.json": 71560,
-  "cat-altro-1.json": 782067,
-  "cat-altro-2.json": 749361,
-  "cat-altro-3.json": 720460,
-  "cat-altro-4.json": 735162,
-  "cat-altro-5.json": 732178,
-  "cat-altro-6.json": 768554,
-  "cat-altro-7.json": 768226,
-  "cat-altro-8.json": 756421,
-  "cat-altro-9.json": 765815,
-  "cat-altro-10.json": 151823
- },
- "fotoInMappa": 6071,
- "formato": "record completi con foto dove disponibili",
- "nota": "conteggio uguale all indice"
+  "generato": "2026-11-30T15:45:40.636Z",
+  "fonte": "feed del sito (indice.json → file regionali immobiliari)",
+  "modalita": "solo-aste-da-svolgere",
+  "nota": "Solo le aste con data >= 2026-11-30: è il set che l'app carica di default per la ricerca per categoria senza luogo. Il set completo è in feed/archivio/ (si carica solo su richiesta dell'utente).",
+  "contati": 270679,
+  "scarto": 0,
+  "dichiaratoImmobiliari": 270679,
+  "record": 17593,
+  "gruppi": {
+    "residenziale": 8846,
+    "commerciale": 3007,
+    "terreno": 2418,
+    "altro": 3322
+  },
+  "categorieDistinte": 5417,
+  "fotoInMappa": 6071,
+  "recordConFoto": 1368,
+  "shard": {
+    "cat-residenziale-1.json": 735195,
+    "cat-residenziale-2.json": 566105,
+    "cat-commerciale-1.json": 434193,
+    "cat-terreno-1.json": 316348,
+    "cat-altro-1.json": 502499
+  },
+  "mappa": {
+    "residenziale": {
+      "file": 2,
+      "record": 8846
+    },
+    "commerciale": {
+      "file": 1,
+      "record": 3007
+    },
+    "terreno": {
+      "file": 1,
+      "record": 2418
+    },
+    "altro": {
+      "file": 1,
+      "record": 3322
+    }
+  },
+  "byteTotali": 2554340
 }
