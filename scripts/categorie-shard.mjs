@@ -69,7 +69,7 @@ const top = Object.entries(perCat).sort((a, b) => b[1] - a[1]).slice(0, 25);
 const indiceCat = { generato: new Date().toISOString(), fonte: RAW + '/indice.json',
   dichiaratoImmobiliari: idx.immobiliari || null, contati: totale, scarto,
   gruppi: perGruppo, categorieDistinte: Object.keys(perCat).length, top,
-  shard: files, nota: scarto === 0 ? 'conteggio uguale all indice' : `scarto di ${scarto} fra indice (${idx.immobiliari}) e record letti (${totale})` };
+  shard: files, formato: COMPLETO ? (FOTO_N === 0 ? 'record completi, foto non disponibili (mappa foto-procedure con id non combacianti)' : 'record completi con foto dove disponibili') : 'soli id', nota: scarto === 0 ? 'conteggio uguale all indice' : `scarto di ${scarto} fra indice (${idx.immobiliari}) e record letti (${totale})` };
 await writeFile('/tmp/catshards/categorie.json', JSON.stringify(indiceCat, null, 1));
 console.log(JSON.stringify({ letti: totale, gruppi: perGruppo, scarto, errori: errori.length, shard: Object.keys(files).length,
   byteShard: Object.values(files).reduce((a, b) => a + b, 0) }, null, 1));
