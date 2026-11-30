@@ -12,7 +12,10 @@ const XAI = process.env.XAI_API_KEY || '';
 const TETTO_MESE = Number(process.env.RADAR_TETTO_USD_MESE || 3);      // tetto deciso da Gianluca
 const MAX_POST = Number(process.env.RADAR_MAX_POST || 24);
 const MODELLO = process.env.RADAR_MODELLO || 'grok-4.20-0309-non-reasoning';
-const CERCA = ['aste giudiziarie', 'esecuzione immobiliare', 'aste immobiliari tribunale'];
+// 30/11/2026 — «ok parole radar» (ordine di Gianluca): frasi da COMPRATORE e città,
+// non parole da addetti ai lavori. Le ricerche generiche portavano cronaca giudiziaria.
+const CERCA = ['cerco casa all\'asta Milano', 'vendo casa all\'asta Roma', 'asta casa Torino',
+  'comprare casa all\'asta Napoli', 'casa all\'asta Firenze', 'investire aste immobiliari Lombardia'];
 const OGGI = new Date().toISOString().slice(0, 10);
 
 if (!APIFY || !XAI) { console.error('radar: APIFY_TOKEN o XAI_API_KEY mancante'); process.exit(1); }
