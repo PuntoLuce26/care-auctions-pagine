@@ -1,0 +1,62 @@
+name: radar-x
+# 30/11/2026 — RADAR SOCIAL su X (ordine di Gianluca: «ok radar»).
+# Apify raccoglie i post PAGINE PUBBLICHE (sola lettura), Grok li giudica (occasione sì/no).
+# NIENTE viene pubblicato, commentato, messo like o seguito: è un lavoro di lettura.
+# Costo misurato: ~0,019 $ al giorno (Apify 0,0044 + Grok 0,014) → ~0,55 $/mese; tetto mensile
+# RADAR_TETTO_USD_MESE=3 nel codice: raggiunto il tetto il giro si ferma da solo e lo dichiara.
+on:
+  schedule:
+    # 09:30 ora di Roma in inverno (CET = UTC+1). In estate (CEST) slitta alle 10:30: il cron di
+    # GitHub è in UTC e non conosce l'ora legale — se serve precisione si aggiunge un secondo cron.
+    - cron: '30 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: radar-x
+  cancel-in-progress: false
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Raccolta e giudizio (sola lettura)
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          RADAR_OUT: /tmp/radar
+          RADAR_TETTO_USD_MESE: '3'
+          RADAR_MAX_POST: '24'
+        run: |
+          mkdir -p /tmp/radar
+          # la spesa del mese si porta dietro dal repo (così il tetto vale anche fra un giro e l'altro)
+          cp radar/_spesa.json /tmp/radar/_spesa.json 2>/dev/null || true
+          node scripts/radar-x.mjs
+          cat /tmp/radar/radar-stato.json
+      - name: Commit (solo se cambia)
+        run: |
+          git config user.name "careauctions-bot"
+          git config user.email "info@puntoluce26.com"
+          mkdir -p radar
+          # reset --hard e ricopiatura: i file generati stanno in /tmp, fuori dal repo, quindi
+          # il push non confligge con i commit continui di feed-sync
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            mkdir -p radar
+            cp /tmp/radar/x-*.json /tmp/radar/ULTIMO.md /tmp/radar/radar-stato.json /tmp/radar/_spesa.json radar/ 2>/dev/null || true
+            git add radar
+            if git diff --staged --quiet; then echo "nessuna variazione"; exit 0; fi
+            git commit -q -m "radar: X $(date -u +%F) — $(node -e "try{const s=require('/tmp/radar/radar-stato.json');console.log(s.post+' post, '+s.occasioni+' occasioni, '+s.costoGiorno+' dollari')}catch(e){console.log('rapporto')}")"
+            if git push -q origin HEAD:main; then echo "pushato al tentativo $i"; exit 0; fi
+            sleep $((i*3))
+          done
+          echo "::error::push rifiutato"; exit 1
+      - name: Rapporto per il canale
+        run: |
+          echo "=== RAPPORTO ==="
+          head -20 /tmp/radar/ULTIMO.md
