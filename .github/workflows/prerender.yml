@@ -36,7 +36,7 @@ jobs:
             ['/icommunity','icommunity'], ['/mappa-prezzi','mappa-prezzi'], ['/indice','indice'],
             ['/aste-aziende','aste-aziende'], ['/idati','idati'], ['/icarewall','icarewall'], ['/aggiudicazioni','aggiudicazioni'], ['/simulatore','simulatore'], ['/aste-private','aste-private'], ['/ihouse','ihouse'], ['/chi-siamo','chi-siamo'], ['/contatti','contatti'], ['/sconto-reale-certificato','sconto-reale-certificato'],
             ['/patto-semplice','patto-semplice'], ['/api-dati','api-dati'], ['/capitali','capitali'],
-            ['/case-modulari','case-modulari'], ['/catalunya','catalunya'], ['/pratica-ca-re','pratica-ca-re'], ['/fondatore','fondatore']];
+            ['/case-modulari','case-modulari'], ['/catalunya','catalunya'], ['/pratica-ca-re','pratica-ca-re'], ['/fondatore','fondatore'], ['/aggiudicazione','aggiudicazione']];
           (async () => {
             const b = await chromium.launch({ headless: true });
             let ok = 0;
@@ -60,6 +60,43 @@ jobs:
               } catch (e) { console.log(slug, 'errore', String(e.message).slice(0, 60)); }
               await ctx.close();
             }
+            // 30/11/2026 — TITOLI PROPRI (ordine di Gianluca/Claude): /aggiudicazione e i lotti nuovi
+            // erano serviti con il titolo generico della home. Qui:
+            //  a) /aggiudicazione riceve il suo titolo;
+            //  b) si catturano i 3 lotti con l'asta più vicina e ognuno riceve il titolo del lotto.
+            try {
+              const fp = 'prerender/aggiudicazione.html';
+              if (fs.existsSync(fp)) {
+                let h = fs.readFileSync(fp, 'utf8');
+                h = h.replace(/<title>[^<]*<\/title>/i, '<title>Prezzi di aggiudicazione delle aste: quanto si aggiudica davvero | CAReAuctions\u2122</title>');
+                fs.writeFileSync(fp, h);
+                console.log('aggiudicazione: titolo proprio applicato');
+              }
+            } catch (eT) { console.log('aggiudicazione titolo:', String(eT.message).slice(0, 60)); }
+            try {
+              const risposta = await fetch('https://careauctions.co/api/aste/imminenti', { headers: { 'User-Agent': 'care-prerender/1.0' } });
+              const j = await risposta.json();
+              const lotti = (j.aste || []).slice(0, 3);
+              for (const a of lotti) {
+                const ctx2 = await b.newContext({ viewport: { width: 1440, height: 900 }, locale: 'it-IT' });
+                const p2 = await ctx2.newPage();
+                try {
+                  await p2.goto('https://careauctions.co/aste/' + a.id, { waitUntil: 'load', timeout: 45000 });
+                  await p2.waitForTimeout(5000);
+                  let h2 = await p2.evaluate(() => '<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+                  const titolo = String(a.titolo || 'Immobile').replace(/</g, '');
+                  const data = String(a.dataAsta || a.data || '');
+                  const nome = titolo + (data ? ' \u2014 asta ' + data.split('-').reverse().join('/') : '') + ' | CAReAuctions\u2122';
+                  h2 = h2.replace(/<title>[^<]*<\/title>/i, '<title>' + nome + '</title>');
+                  if (h2.length > 8000) {
+                    fs.writeFileSync('prerender/aste-' + a.id + '.html', h2);
+                    console.log('lotto', a.id, 'ok', h2.length, 'byte, titolo:', nome.slice(0, 60));
+                    ok++;
+                  }
+                } catch (e2) { console.log('lotto', a.id, 'errore', String(e2.message).slice(0, 50)); }
+                await ctx2.close();
+              }
+            } catch (eL) { console.log('lotti nuovi:', String(eL.message).slice(0, 60)); }
             await b.close();
             fs.writeFileSync('prerender/_ok', String(ok));
             if (ok < 6) process.exit(1);
