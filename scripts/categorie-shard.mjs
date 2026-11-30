@@ -6,14 +6,25 @@ const COMPLETO = process.argv.includes('--completo');
 // 30/11/2026 — STADERA 3 (ordine di Gianluca): shard con id+titolo+prezzo+città+data+URL FOTO.
 // Le foto NON stanno nei file regionali (campo foto vuoto): vivono in feed/foto-procedure.json
 // e coprono ~1,8% dei lotti. Si caricano una volta e si agganciano per id.
+// 30/11/2026 (strada a, ordine di Gianluca): le foto ricavate dalle perizie stanno in
+// feed/foto-ricavate.json e in feed/foto-procedure.json con id di tipo SLUG; il suffisso numerico
+// finale corrisponde all'id del lotto nel feed. Si aggancia PER SUFFISSO: copertura misurata
+// ~4,4% dei lotti (710 su 16.000 nel campione). Se il suffisso non corrisponde, la foto resta null.
 let FOTO = {};
+let FOTO_N = 0;
 if (COMPLETO) {
-  try {
-    const fp = await (await fetch(RAW + '/foto-procedure.json')).json();
-    for (const x of (Array.isArray(fp) ? fp : [])) {
-      if (x && Array.isArray(x.foto) && x.foto.length) FOTO[String(x.id)] = x.foto[0];
-    }
-  } catch (e) { /* senza mappa si pubblica senza foto, dichiarandolo */ }
+  for (const nome of ['foto-ricavate.json', 'foto-procedure.json']) {
+    try {
+      const fp = await (await fetch(RAW + '/' + nome)).json();
+      for (const x of (Array.isArray(fp) ? fp : [])) {
+        const url = Array.isArray(x.foto) && x.foto.length ? x.foto[0] : null;
+        if (!url) continue;
+        const m = /(\d{6,})$/.exec(String(x.id));
+        if (!m) continue;
+        if (!FOTO[m[1]]) { FOTO[m[1]] = url; FOTO_N++; }
+      }
+    } catch (e) { /* senza mappa si pubblica senza foto, dichiarandolo */ }
+  }
 }
 const GRUPPI = {
   residenziale: ['APPARTAMENTO','ABITAZIONE','VILLA','VILLINO','CASA','CASALE','RUDERE','LOFT','ATTICO','MONOLOCALE','BILOCALE','TRILOCALE','QUADRILOCALE','CONDOMINIO','PALAZZO'],
@@ -45,7 +56,7 @@ for (const [regione, meta] of Object.entries(idx.regioni || {})) {
       // leggero (default): solo id — i dettagli si chiedono all'API per id.
       // con --completo: anche i campi che servono a disegnare la lista (pesa ~53 MB in totale).
       out[g].push(COMPLETO
-        ? { i: String(a.id), t: String(a.titolo || '').slice(0, 90), p: a.prezzoBase ?? null, ci: a.citta || '', d: a.dataAsta || null, f: FOTO[String(a.id)] || null, c: cat }
+        ? { i: String(a.id), t: String(a.titolo || '').slice(0, 90), p: a.prezzoBase ?? null, ci: a.citta || '', d: a.dataAsta || null, f: FOTO[String(a.id)] || FOTO[String(a.id).replace(/^0+/,'')] || null, c: cat }
         : String(a.id));
     }
   }
@@ -69,7 +80,7 @@ const top = Object.entries(perCat).sort((a, b) => b[1] - a[1]).slice(0, 25);
 const indiceCat = { generato: new Date().toISOString(), fonte: RAW + '/indice.json',
   dichiaratoImmobiliari: idx.immobiliari || null, contati: totale, scarto,
   gruppi: perGruppo, categorieDistinte: Object.keys(perCat).length, top,
-  shard: files, formato: COMPLETO ? (FOTO_N === 0 ? 'record completi, foto non disponibili (mappa foto-procedure con id non combacianti)' : 'record completi con foto dove disponibili') : 'soli id', nota: scarto === 0 ? 'conteggio uguale all indice' : `scarto di ${scarto} fra indice (${idx.immobiliari}) e record letti (${totale})` };
+  shard: files, fotoInMappa: FOTO_N, formato: COMPLETO ? (FOTO_N === 0 ? 'record completi, foto non disponibili (mappa foto-procedure con id non combacianti)' : 'record completi con foto dove disponibili') : 'soli id', nota: scarto === 0 ? 'conteggio uguale all indice' : `scarto di ${scarto} fra indice (${idx.immobiliari}) e record letti (${totale})` };
 await writeFile('/tmp/catshards/categorie.json', JSON.stringify(indiceCat, null, 1));
 console.log(JSON.stringify({ letti: totale, gruppi: perGruppo, scarto, errori: errori.length, shard: Object.keys(files).length,
   byteShard: Object.values(files).reduce((a, b) => a + b, 0) }, null, 1));
