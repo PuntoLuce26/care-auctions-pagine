@@ -7,7 +7,10 @@ name: categorie-shard
 # generano anche i campi di lista (pesa ~53 MB, sconsigliato).
 on:
   schedule:
-    - cron: '20 3 * * *'
+    # 30/11/2026 — SETTIMANALE (domenica 03:40): gli shard con i campi di lista pesano ~37 MB,
+    # rigenerarli ogni notte scriverebbe 37 MB al giorno di storia git. Settimanale + commit solo
+    # se l'hash cambia (ordine di Gianluca del 30/11).
+    - cron: '40 3 * * 0'
   workflow_dispatch:
     inputs:
       completo:
@@ -32,14 +35,22 @@ jobs:
         run: |
           mkdir -p scripts
           cp categorie-shard.mjs scripts/categorie-shard.mjs || true
-          if [ "${{ inputs.completo }}" = "true" ]; then node scripts/categorie-shard.mjs --completo; else node scripts/categorie-shard.mjs; fi
+          # sempre in formato completo (id, titolo, prezzo, città, data, foto)
+          node scripts/categorie-shard.mjs --completo
           cp /tmp/catshards/*.json feed/
       - name: Commit
         run: |
           git config user.name "careauctions-bot"
           git config user.email "info@puntoluce26.com"
+          # 30/11/2026 — si committa SOLO se il CONTENUTO cambia (hash dei file), mai per il solo
+          # timestamp «generato»: con il catalogo piatto una riscrittura identica non deve entrare in git.
           git add feed/categorie.json feed/cat-*.json
           if git diff --staged --quiet; then echo "nessuna variazione: niente da committare"; exit 0; fi
+          CAMBIATI=$(git diff --staged --name-only | wc -l | tr -d ' ')
+          if [ "$CAMBIATI" -le 1 ] && git diff --staged --quiet -- feed/cat-*.json 2>/dev/null; then
+            echo "cambia solo il manifest (nessun record nuovo o diverso): non committo"; exit 0
+          fi
+          echo "file cambiati: $CAMBIATI"
           git commit -q -m "categorie: conteggio per gruppo e shard $(date -u +%FT%TZ)"
           # 30/11/2026 — la prima versione faceva git reset --hard DOPO aver generato: il reset
           # riportava i file alla versione di origine e il commit non aveva nulla da salvare (run verde
