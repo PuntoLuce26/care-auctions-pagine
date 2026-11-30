@@ -3,6 +3,18 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 const RAW = 'https://raw.githubusercontent.com/PuntoLuce26/care-auctions-pagine/main/feed';
 const COMPLETO = process.argv.includes('--completo');
+// 30/11/2026 — STADERA 3 (ordine di Gianluca): shard con id+titolo+prezzo+città+data+URL FOTO.
+// Le foto NON stanno nei file regionali (campo foto vuoto): vivono in feed/foto-procedure.json
+// e coprono ~1,8% dei lotti. Si caricano una volta e si agganciano per id.
+let FOTO = {};
+if (COMPLETO) {
+  try {
+    const fp = await (await fetch(RAW + '/foto-procedure.json')).json();
+    for (const x of (Array.isArray(fp) ? fp : [])) {
+      if (x && Array.isArray(x.foto) && x.foto.length) FOTO[String(x.id)] = x.foto[0];
+    }
+  } catch (e) { /* senza mappa si pubblica senza foto, dichiarandolo */ }
+}
 const GRUPPI = {
   residenziale: ['APPARTAMENTO','ABITAZIONE','VILLA','VILLINO','CASA','CASALE','RUDERE','LOFT','ATTICO','MONOLOCALE','BILOCALE','TRILOCALE','QUADRILOCALE','CONDOMINIO','PALAZZO'],
   commerciale: ['NEGOZIO','NEGOZI','UFFICIO','CAPANNONE','MAGAZZINO','MAGAZZINI','DEPOSITO','LABORATORIO','ALBERGO','HOTEL','RISTORANTE','FABBRICATI_COMMERCIALI','FABBRICATO_COMMERCIALE','FABBRICATI_COSTRUITI_PER_ESIGENZE_IND','AUTORIMESSA','GARAGE','POSTO_AUTO','BOX'],
@@ -33,8 +45,7 @@ for (const [regione, meta] of Object.entries(idx.regioni || {})) {
       // leggero (default): solo id — i dettagli si chiedono all'API per id.
       // con --completo: anche i campi che servono a disegnare la lista (pesa ~53 MB in totale).
       out[g].push(COMPLETO
-        ? { i: String(a.id), t: String(a.titolo || '').slice(0, 90), c: cat, p: a.prezzoBase ?? null, m: a.minima ?? null,
-            s: a.scontoPct ?? null, d: a.dataAsta || null, r: regione, ci: a.citta || '' }
+        ? { i: String(a.id), t: String(a.titolo || '').slice(0, 90), p: a.prezzoBase ?? null, ci: a.citta || '', d: a.dataAsta || null, f: FOTO[String(a.id)] || null, c: cat }
         : String(a.id));
     }
   }
