@@ -1,22 +1,13 @@
 name: categorie-shard
-# 30/11/2026 — SHARD PER CATEGORIA (strada b): la ricerca per sola categoria deve essere COMPLETA
-# su tutta Italia. Legge tutti i file regionali immobiliari dall'indice, calcola il gruppo dal campo
-# strutturato «cat» e scrive feed/categorie.json (totali per gruppo, conteggio, scarto dichiarato)
-# più feed/cat-<gruppo>-<n>.json. Formato leggero (soli id) per non appesantire il repo:
-# i dettagli restano chiedibili all'API per id. Con workflow_dispatch input completo=true si
-# generano anche i campi di lista (pesa ~53 MB, sconsigliato).
+# 30/11/2026 — DUE SET (ordine di Gianluca 16:31: «solo le aperte» di default).
+#  SET PRINCIPALE  feed/categorie.json + feed/cat-*.json      → solo le aste da svolgere (~2,5 MB)
+#  ARCHIVIO        feed/archivio/categorie-completo.json + …  → tutte le schede (~38,7 MB), MAI caricato
+#                  da solo: l'app lo chiede solo su richiesta esplicita dell'utente.
+# Settimanale (domenica 03:40): i file grandi si riscrivono solo se il CONTENUTO cambia.
 on:
   schedule:
-    # 30/11/2026 — SETTIMANALE (domenica 03:40): gli shard con i campi di lista pesano ~37 MB,
-    # rigenerarli ogni notte scriverebbe 37 MB al giorno di storia git. Settimanale + commit solo
-    # se l'hash cambia (ordine di Gianluca del 30/11).
     - cron: '40 3 * * 0'
   workflow_dispatch:
-    inputs:
-      completo:
-        description: 'genera anche i campi di lista (~53 MB)'
-        type: boolean
-        default: false
 permissions:
   contents: write
 concurrency:
@@ -25,36 +16,32 @@ concurrency:
 jobs:
   shard:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Genera categorie e shard
-        run: |
-          mkdir -p scripts
-          cp categorie-shard.mjs scripts/categorie-shard.mjs || true
-          # sempre in formato completo (id, titolo, prezzo, città, data, foto)
-          node scripts/categorie-shard.mjs --completo
-          cp /tmp/catshards/*.json feed/
-      - name: Commit
+      - name: Genera i due set
+        run: node scripts/categorie-shard.mjs
+      - name: Commit (reset --hard + ricopiatura; i file generati stanno in /tmp, fuori dal repo)
         run: |
           git config user.name "careauctions-bot"
           git config user.email "info@puntoluce26.com"
-          # 30/11/2026 — PRIMO TENTATIVO FALLITO: faceva commit e poi `git rebase origin/main`, che
-          # confliggeva con i commit continui di feed-sync sugli altri file di feed/ (run 46378424387,
-          # «error: could not apply … categorie: conteggio per gruppo e shard»). I file generati vivono
-          # in /tmp/catshards, FUORI dal repo: quindi si può riallineare il repo (reset --hard) e poi
-          # ricopiarli, senza rebase e senza conflitti.
-          for i in 1 2 3 4 5 6; do
+          for i in 1 2 3 4 5; do
             git fetch -q origin main
             git reset -q --hard origin/main
+            mkdir -p feed/archivio
             cp /tmp/catshards/*.json feed/
-            git add feed/categorie.json feed/cat-*.json
+            cp /tmp/catarchivio/*.json feed/archivio/
+            git add feed/categorie.json feed/cat-*.json feed/archivio
             if git diff --staged --quiet; then echo "nessuna variazione: niente da committare"; exit 0; fi
-            git commit -q -m "categorie: conteggio per gruppo, shard completi e foto $(date -u +%FT%TZ)"
+            git commit -q -m "categorie: default solo aste da svolgere + archivio completo $(date -u +%FT%TZ)"
             if git push -q origin HEAD:main; then echo "pushato al tentativo $i"; exit 0; fi
             sleep $((i*3))
           done
-          echo "::error::push rifiutato dopo 6 tentativi"; exit 1
+          echo "::error::push rifiutato"; exit 1
+      - name: Riepilogo
+        run: |
+          echo "--- default (solo aperte)"; cat /tmp/catshards/categorie.json | head -40
+          echo "--- archivio (complete)";  cat /tmp/catarchivio/categorie.json | head -40
