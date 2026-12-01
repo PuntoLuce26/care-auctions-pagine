@@ -1,8 +1,8 @@
 {
   "ok": false,
-  "aggiornato": "2026-12-01T12:49:58.410Z",
+  "aggiornato": "2026-12-01T12:51:28.236Z",
   "base": "https://careauctions.co",
-  "run": "46649909932",
+  "run": "46650137617",
   "checks": [
     {
       "id": "icare_success_fee",
@@ -86,8 +86,8 @@
     },
     {
       "id": "qa_workflow",
-      "ok": true,
-      "det": "HTTP 200 · in_progress"
+      "ok": false,
+      "det": "HTTP 200 · pending"
     }
   ],
   "anomalie": [
@@ -95,6 +95,11 @@
       "componente": "ai",
       "gravita": "high",
       "oggetto": "qa_stato: R2 · 0C/2A · 0.3h"
+    },
+    {
+      "componente": "ai",
+      "gravita": "high",
+      "oggetto": "qa_workflow: HTTP 200 · pending"
     }
   ]
 }
