@@ -1,21 +1,21 @@
 {
- "versione": "CAReIndex 2026-W48",
+ "versione": "CAReIndex 2026-W49",
  "mese": "2026-11",
  "etichetta": "novembre 2026",
- "dataRiferimento": "2026-11-27",
- "generato": "2026-11-30T02:59:41.952Z",
+ "dataRiferimento": "2026-11-30",
+ "generato": "2026-12-01T02:08:45.093Z",
  "fonte": "PVP — Portale delle Vendite Pubbliche (Ministero della Giustizia) · Agenzia delle Entrate — OMI",
  "metodo": "Aggiudicazioni: solo vendite aggiudicate con prezzo finale pubblicato, sommate per data di vendita; nessun prezzo ricostruito. Sconto: mediana del ribasso tra prezzo base e offerta minima pubblicati sul medesimo lotto. Esiti: stati dichiarati dal PVP.",
  "stimato": "nulla: ogni numero è un conteggio o un rapporto tra dati pubblicati",
  "copertura": {
-  "esitiNelMese": 3007,
+  "esitiNelMese": 3008,
   "tribunaliNelMese": 100,
-  "giorniConEsiti": 24,
+  "giorniConEsiti": 25,
   "tribunaliTotaliArchivio": 107,
   "coperturaArchivio": {
    "dal": "2026-09-29",
-   "al": "2026-11-27",
-   "giorni": 55
+   "al": "2026-11-30",
+   "giorni": 56
   },
   "esclusi": {
    "prezzoBase": 546,
@@ -23,30 +23,31 @@
    "senzaPrezzo": 0,
    "altreFonti": 13639
   },
-  "lottiAttivi": 320141,
+  "lottiAttivi": 320134,
   "esitiMercato": {
    "aggiudicate": 1888,
-   "deserte": 28536,
-   "sospese": 723,
-   "nonPubblicato": 293394
+   "deserte": 28431,
+   "sospese": 713,
+   "nonPubblicato": 293296
   },
   "scartoBaseMinimaNazionale": {
    "medio": 20.2,
    "mediano": 25,
-   "lotti": 300472
+   "lotti": 300482
   }
  },
  "kpi": {
-  "aggiudicazioni": 3007,
-  "incasso": 33376266,
-  "prezzoMedio": 11100,
+  "aggiudicazioni": 3008,
+  "incasso": 33436266,
+  "prezzoMedio": 11116,
   "tribunali": 100
  },
  "settimane": {
   "2026-W45": 742,
   "2026-W46": 738,
   "2026-W47": 684,
-  "2026-W48": 843
+  "2026-W48": 843,
+  "2026-W49": 1
  },
  "topTribunali": [
   {
@@ -206,6 +207,10 @@
   {
    "giorno": "2026-11-27",
    "esiti": 241
+  },
+  {
+   "giorno": "2026-11-30",
+   "esiti": 1
   }
  ]
 }
