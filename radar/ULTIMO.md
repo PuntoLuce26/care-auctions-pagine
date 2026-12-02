@@ -1,25 +1,25 @@
-# Radar X — 2026-11-30
+# Radar X — 2026-12-02
 > sola lettura · 23 post · 0 occasioni · costo 0.037 $ (Apify 0.009 + Grok 0.028)
 
 - **@AnsaToscana** · no · Notizia di cronaca su dipinto rubato
   Ritrovato dipinto rubato nel 1985 a Firenze, stava per essere venduto all'asta. Trafugato da chiesa S.Ambrogio, sequestrato in casa d'aste a Prato, du
   https://x.com/AnsaToscana/status/2125965843154547172
-- **@AD_italia** · no · Villa di lusso USA, asta immobiliare estera
+- **@AD_italia** · no · Villa di lusso negli USA, non Italia
   Attualmente quotata 160 milioni di dollari, Villa Firenze, la casa più costosa ed esclusiva di Beverly Hills, sarà messa all’asta il 26 di gennaio. ht
   https://x.com/AD_italia/status/1621478692613492737
-- **@AD_italia** · no · Villa di lusso USA, asta immobiliare estera
+- **@AD_italia** · no · Villa di lusso negli USA, non Italia
   Attualmente quotata 160 milioni di dollari, Villa Firenze, la casa più costosa ed esclusiva di Beverly Hills, sarà messa all’asta il 26 di gennaio. ht
   https://x.com/AD_italia/status/1530555397584592897
 - **@Agenzia_Ansa** · no · Asta di bacchetta da direttore d’orchestra
   Una bacchetta da direttore d'orchestra in ebano, madreperla e avorio con placche d'argento, appartenuta a Gioachino Rossini sarà messa all'asta online
   https://x.com/Agenzia_Ansa/status/1382585748726104064
-- **@Daniele_Manca** · no · Record d’asta di quadro di Botticelli
+- **@Daniele_Manca** · no · Asta di quadro Botticelli da record
   Botticelli record da 80 milioni di dollari, la casa d’aste Sotheby’s annuncia che nel gennaio 2021 va all’asta un ritratto di Alessandro di Mariano di
   https://x.com/Daniele_Manca/status/1310457402756653057
 - **@baccoperbaccoit** · no · Asta di bottiglie di vino a Londra
   📷 All'asta 2500 bottiglie di Pinchiorri. Il patron Giorgio: “Le ho baciate e ho pianto” #Firenze #EnotecaPinchiorri Una straordinaria asta di vini pr
   https://x.com/baccoperbaccoit/status/1298510241701781505
-- **@rep_firenze** · no · Cronaca tragica su donna a Siena
+- **@rep_firenze** · no · Cronaca tragica su tentato suicidio
   Casa all'asta, donna si taglia le vene in tribunale a Siena https://t.co/OZvmpYjuQL
   https://x.com/rep_firenze/status/938033357824311298
 - **@rep_firenze** · no · Cronaca su benefattore che compra casa
@@ -34,6 +34,6 @@
 - **@qnazionale** · no · Articolo politico su SalvaBanche
   Il #SalvaBanche consente agli istituti di credito di mettere all’asta la casa del debitore in tempi brevi https://t.co/xvvJRzabLG
   https://x.com/qnazionale/status/851440391106818049
-- **@it_immobiliare** · no · Annuncio generico asta comunale
+- **@it_immobiliare** · no · Annuncio generico di asta comunale
   Comune di Firenze: all’asta il complesso immobiliare in via Lorenzini... #casa #vendere #affittare https://t.co/X76xBI85HM
   https://x.com/it_immobiliare/status/850660284729622528
