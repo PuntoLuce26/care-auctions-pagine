@@ -1,76 +1,77 @@
 {
-  "generato": "2026-11-22T19:33:47.261Z",
+  "generato": "2026-12-02T03:47:05.643Z",
   "metodo": "Playwright + axe-core, WCAG 2.1 AA (tag wcag2a, wcag2aa, wcag21a, wcag21aa)",
   "pagine": 20,
   "totali": {
-    "critical": 1,
-    "serious": 5,
+    "critical": 0,
+    "serious": 3,
     "moderate": 0,
     "minor": 0,
-    "violazioni": 6
+    "violazioni": 3
   },
   "perPagina": [
     {
       "nome": "home",
       "path": "/",
       "stato": 200,
-      "titolo": "CAReAuctions™ — aste giudiziarie immobiliari in Italia | CAReAuctions™",
-      "violazioni": [],
+      "titolo": "Aste giudiziarie immobiliari in Italia | CAReAuctions™",
+      "violazioni": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": "wcag2aa,wcag143",
+          "nodi": 2,
+          "esempio": "#pr > .grain.min-h-screen.bg-\\[\\#F4F1EA\\] > main > div > .pb-12.lg\\:pb-10.lg\\:pt-\\[114px\\] > .lg\\:items-start.lg\\:gap-12"
+        }
+      ],
       "critical": 0,
-      "serious": 0,
+      "serious": 1,
       "moderate": 0,
       "minor": 0,
-      "totale": 0,
+      "totale": 1,
       "errore": null
     },
     {
       "nome": "aste",
       "path": "/aste",
       "stato": 200,
-      "titolo": "Aste immobiliari in tutta Italia · CAReAuctions (careauctions.co) · iCARe · Care House, Ca",
-      "violazioni": [
-        {
-          "id": "aria-input-field-name",
-          "impact": "serious",
-          "help": "ARIA input fields must have an accessible name",
-          "wcag": "wcag2a,wcag412",
-          "nodi": 25,
-          "esempio": "div[aria-valuetext=\"1° · 42.000 €\"]"
-        },
-        {
-          "id": "definition-list",
-          "impact": "serious",
-          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
-          "wcag": "wcag2a,wcag131",
-          "nodi": 1,
-          "esempio": ".gap-y-4"
-        }
-      ],
-      "critical": 0,
-      "serious": 2,
-      "moderate": 0,
-      "minor": 0,
-      "totale": 2,
-      "errore": null
-    },
-    {
-      "nome": "lotto",
-      "path": "/aste/1822566",
-      "stato": 0,
-      "titolo": "",
+      "titolo": "Aste immobiliari in tutta Italia | CAReAuctions™",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
       "moderate": 0,
       "minor": 0,
       "totale": 0,
-      "errore": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://careauctions.co/aste/1822566\", waiting until \"networkidle\"\n"
+      "errore": null
+    },
+    {
+      "nome": "lotto",
+      "path": "/aste/1822566",
+      "stato": 200,
+      "titolo": "Abitazione Tipo Sign · Itri (Latina) — Itri | CAReAuctions™",
+      "violazioni": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": "wcag2aa,wcag143",
+          "nodi": 3,
+          "esempio": "#care-doc-pvp > p:nth-child(3) > span"
+        }
+      ],
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0,
+      "totale": 1,
+      "errore": null
     },
     {
       "nome": "idati",
       "path": "/idati",
       "stato": 200,
-      "titolo": "iDati · i dati delle aste immobiliari dal vivo, con fonte e data · CAReAuctions (careaucti",
+      "titolo": "iDati · i dati delle aste immobiliari dal vivo, con fonte e data | CAReAuctions™",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
@@ -83,29 +84,20 @@
       "nome": "osservatorio",
       "path": "/osservatorio",
       "stato": 200,
-      "titolo": "CAReOS · osservatorio delle aste immobiliari per tribunale · CAReAuctions (careauctions.co",
-      "violazioni": [
-        {
-          "id": "definition-list",
-          "impact": "serious",
-          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
-          "wcag": "wcag2a,wcag131",
-          "nodi": 1,
-          "esempio": "dl"
-        }
-      ],
+      "titolo": "CAReOS · osservatorio delle aste immobiliari per tribunale | CAReAuctions™",
+      "violazioni": [],
       "critical": 0,
-      "serious": 1,
+      "serious": 0,
       "moderate": 0,
       "minor": 0,
-      "totale": 1,
+      "totale": 0,
       "errore": null
     },
     {
       "nome": "aggiudicazioni",
       "path": "/aggiudicazioni",
       "stato": 200,
-      "titolo": "Prezzi di aggiudicazione delle aste immobiliari · CAReAuctions (careauctions.co) · iCARe ·",
+      "titolo": "Prezzi di aggiudicazione delle aste immobiliari | CAReAuctions™",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
@@ -118,37 +110,20 @@
       "nome": "buynow",
       "path": "/buynow",
       "stato": 200,
-      "titolo": "Case da comprare subito, fuori dalle aste immobiliari · CAReAuctions (careauctions.co) · i",
-      "violazioni": [
-        {
-          "id": "aria-input-field-name",
-          "impact": "serious",
-          "help": "ARIA input fields must have an accessible name",
-          "wcag": "wcag2a,wcag412",
-          "nodi": 25,
-          "esempio": "div[aria-valuetext=\"1° · 42.000 €\"]"
-        },
-        {
-          "id": "select-name",
-          "impact": "critical",
-          "help": "Select element must have an accessible name",
-          "wcag": "wcag2a,wcag412",
-          "nodi": 1,
-          "esempio": "select[data-testid=\"buynow-filter-tipo\"]"
-        }
-      ],
-      "critical": 1,
-      "serious": 1,
+      "titolo": "Case da comprare subito, fuori dalle aste immobiliari | CAReAuctions™",
+      "violazioni": [],
+      "critical": 0,
+      "serious": 0,
       "moderate": 0,
       "minor": 0,
-      "totale": 2,
+      "totale": 0,
       "errore": null
     },
     {
       "nome": "san-pasquale",
       "path": "/buynow/san-pasquale",
       "stato": 200,
-      "titolo": "Santa Teresa Gallura, San Pasquale — 259.000 € in BuyNow · CAReAuctions",
+      "titolo": "Santa Teresa Gallura, San Pasquale — 259.000 € in BuyNow · CAReAuctions™",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
@@ -174,7 +149,7 @@
       "nome": "ishop",
       "path": "/ishop",
       "stato": 200,
-      "titolo": "iShop per la casa · CAReAuctions (careauctions.co) · iCARe · Care House, Care Home",
+      "titolo": "iShop per la casa | CAReAuctions™",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
@@ -187,7 +162,7 @@
       "nome": "ipartner",
       "path": "/ipartner",
       "stato": 200,
-      "titolo": "iPartner per le aste immobiliari · CAReAuctions (careauctions.co) · iCARe · Care House, Ca",
+      "titolo": "iPartner per le aste immobiliari | CAReAuctions™",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
@@ -200,7 +175,7 @@
       "nome": "piani",
       "path": "/piani",
       "stato": 200,
-      "titolo": "Piani per le aste immobiliari · CAReAuctions (careauctions.co) · iCARe · Care House, Care ",
+      "titolo": "Piani per le aste immobiliari | CAReAuctions™",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
@@ -213,7 +188,7 @@
       "nome": "termini",
       "path": "/termini",
       "stato": 200,
-      "titolo": "Termini e condizioni — CAReAuctions™ | CAReAuctions™",
+      "titolo": "Termini e condizioni — CAReAuctions™",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
@@ -226,7 +201,7 @@
       "nome": "privacy",
       "path": "/privacy",
       "stato": 200,
-      "titolo": "Informativa privacy — CAReAuctions™ | CAReAuctions™",
+      "titolo": "Informativa privacy — CAReAuctions™",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
@@ -239,7 +214,7 @@
       "nome": "cookie",
       "path": "/cookie",
       "stato": 200,
-      "titolo": "Cookie policy — CAReAuctions™ | CAReAuctions™",
+      "titolo": "Cookie policy — CAReAuctions™",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
@@ -265,7 +240,7 @@
       "nome": "chi-siamo",
       "path": "/chi-siamo",
       "stato": 200,
-      "titolo": "Chi siamo · CAReAuctions, aste immobiliari",
+      "titolo": "Chi siamo · CAReAuctions™, aste immobiliari",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
@@ -278,7 +253,7 @@
       "nome": "fondatore",
       "path": "/fondatore",
       "stato": 200,
-      "titolo": "Gianluca Genco · CAReAuctions (careauctions.co) · iCARe · Care House, Care Home",
+      "titolo": "Gianluca Genco | CAReAuctions™",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
@@ -291,7 +266,7 @@
       "nome": "metodo",
       "path": "/metodo",
       "stato": 200,
-      "titolo": "Metodo e copertura — CAReAuctions™ | CAReAuctions™",
+      "titolo": "Metodo e copertura — CAReAuctions™",
       "violazioni": [
         {
           "id": "color-contrast",
@@ -313,7 +288,7 @@
       "nome": "contatti",
       "path": "/contatti",
       "stato": 200,
-      "titolo": "Contatti · CAReAuctions, aste immobiliari",
+      "titolo": "Contatti · CAReAuctions™, aste immobiliari",
       "violazioni": [],
       "critical": 0,
       "serious": 0,
