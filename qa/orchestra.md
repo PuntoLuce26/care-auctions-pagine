@@ -1,26 +1,26 @@
-# QA Orchestra — 2026-12-03T12:14:04.853Z
+# QA Orchestra — 2026-12-03T14:44:02.815Z
 
 **Esito: OK CON AVVISI** · 29 controlli eseguiti · 1 non passati (0 gravi, 1 avvisi) · 2 non verificabili
 
 | Controllo | Esito | Dettaglio |
 |---|---|---|
-| sito / | ok | HTTP 200 · 605 ms |
-| sito /idati | ok | HTTP 200 · 664 ms |
-| sito /osservatorio | ok | HTTP 200 · 156 ms |
-| sito /aggiudicazioni | ok | HTTP 200 · 139 ms |
-| sito /ilive | ok | HTTP 200 · 150 ms |
+| sito / | ok | HTTP 200 · 570 ms |
+| sito /idati | ok | HTTP 200 · 713 ms |
+| sito /osservatorio | ok | HTTP 200 · 137 ms |
+| sito /aggiudicazioni | ok | HTTP 200 · 110 ms |
+| sito /ilive | ok | HTTP 200 · 160 ms |
 | build sito = origine | ok | main.022d2336.js / main.022d2336.js |
-| qa/stato.json | ok | run 47076102428 · 2.7 h fa · 0C/4A |
-| QA recente (<8 h) | ok | 2.7 h |
+| qa/stato.json | ok | run 47106051000 · 2.1 h fa · 0C/2A |
+| QA recente (<8 h) | ok | 2.1 h |
 | QA senza critici | ok | 0 critici |
 | registrazione QA (audit interno) | n/v | non verificabile · run 46999837240 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-12-02T21:40:14Z) |
-| feed statistiche | ok | 320717 lotti · 0.2 h fa |
+| feed statistiche | ok | 320788 lotti · 0 h fa |
 | feed aggiudicazioni | ok | 20809 record |
 | esiti prezzi | ok | 6641 prezzi · [object Object] |
 | AI education | ok | 18 controlli · 18 ok |
-| AI/SEO /llms.txt | ok | HTTP 200 · 107 ms |
-| AI/SEO /robots.txt | ok | HTTP 200 · 25 ms |
-| AI/SEO /sitemap.xml | ok | HTTP 200 · 73 ms |
+| AI/SEO /llms.txt | ok | HTTP 200 · 122 ms |
+| AI/SEO /robots.txt | ok | HTTP 200 · 32 ms |
+| AI/SEO /sitemap.xml | ok | HTTP 200 · 42 ms |
 | traduzioni stato | ok | lingue 89 · 2026-12-03T00:49:00.476Z |
 | i18n fr | ok | 4209 chiavi |
 | PVP documenti | ok | 2 allegati |
@@ -28,10 +28,10 @@
 | iCAReWall | **KO** | HTTP 200 · 0 messaggi |
 | voce TTS | ok | HTTP 200 |
 | posta: ultima scansione (<6 h) | ok | 0.2 h · 1 allarmi |
-| run QA cloud | n/v | in corso · 2026-12-03T12:13:12Z |
-| run feed-sync | ok | success · 2026-12-03T12:10:34Z |
+| run QA cloud | n/v | in corso · 2026-12-03T14:40:53Z |
+| run feed-sync | ok | success · 2026-12-03T14:41:37Z |
 | run traduzioni | ok | success · 2026-12-03T00:47:59Z |
 | run AI education | ok | success · 2026-12-03T03:44:29Z |
-| run esiti-sync | ok | success · 2026-12-03T06:55:20Z |
+| run esiti-sync | ok | success · 2026-12-03T13:00:16Z |
 | app Emergent /idati | ok | HTTP 200 · main.022d2336.js |
 | Pages serve i feed | ok | HTTP 200 |
