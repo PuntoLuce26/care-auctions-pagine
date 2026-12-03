@@ -1,4 +1,4 @@
-CARe — rapporto visite · 02/12/2026, 06:28:11
+CARe — rapporto visite · 03/12/2026, 10:53:25
 
 VISITE (Cloudflare RUM, 44 giorni misurati)
 - Ultimo giorno (2026-11-29): 540 pagine viste · 530 visite
