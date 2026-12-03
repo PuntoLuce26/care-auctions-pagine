@@ -1,39 +1,39 @@
-# Radar X — 2026-12-02
-> sola lettura · 23 post · 0 occasioni · costo 0.037 $ (Apify 0.009 + Grok 0.028)
+# Radar X — 2026-12-03
+> sola lettura · 22 post · 3 occasioni · costo 0.036 $ (Apify 0.009 + Grok 0.027)
 
-- **@AnsaToscana** · no · Notizia di cronaca su dipinto rubato
+- **@Paolo_Versa1** · no · Furto in casa d’aste, cronaca nera
+  In 4 minuti rubano gioielli e orologi per un milione di euro: furto alla casa d’aste Sant’Agostino I ladri sono entrati in azione intorno alle 4.20, a
+  https://x.com/Paolo_Versa1/status/2063594312684773638
+- **@MondoPrimavera** · no · Calcio, panchina Primavera Torino
+  Due suggestioni in casa Torino per la panchina della Primavera‼ https://t.co/r6BFCalbvY https://t.co/tGz5zwHJK5
+  https://x.com/MondoPrimavera/status/1533071628778852354
+- **@InterHubOff** · no · Mercato calciatori, asta metaforica
+  🇧🇷 Se arriveranno più proposte per #Bremer, il #Torino potrà scegliere la più vantaggiosa (#Milan in pole su #Inter, #Juve, #Napoli salvo club ester
+  https://x.com/InterHubOff/status/1498591216501460992
+- **@diegofornero** · no · Calcio e allenatori
+  @intino81 @MorenoLongo Beh, Scienza ha allenato la Primavera del Torino prima di Asta e dello stesso Longo. Sono tutti nomi che in casa granata si ten
+  https://x.com/diegofornero/status/1224401733641822208
+- **@StampaTorino** · no · Truffa su asta immobiliare (non acquisto)
+  Asta online, truffa di 15 mila euro per una casa mai posta in vendita https://t.co/HMSu9GjrXM @LaStampa https://t.co/kbTvd0ACR0
+  https://x.com/StampaTorino/status/1219660439379836928
+- **@StampaTorino** · no · Asta d’arte Christie’s
+  Asta di Christie’s, venduta per 460 mila sterline l’opera misteriosa di casa Savoia https://t.co/OJ7eFLEZS0 @LaStampa https://t.co/JURkLXtq7O
+  https://x.com/StampaTorino/status/1201962575027560448
+- **@longbow47** · no · Ricordo storico personale
+  @Marco_dreams @Gladys82012839 @Liazucchi006 Mica tutti! Io ho 72 anni ma a 10 anni ho esposto per la prima volta sul balcone di casa mia, il tricolore
+  https://x.com/longbow47/status/1130024948976824321
+- **@ArchivioSughi** · no · Catalogo asta d’arte
+  e' di Alberto Sughi il dipinto che fa copertina al catalogo della 149ma Asta a SantAgostino Casa d'Aste Dipinti del '900 e contemporanei Torino, luned
+  https://x.com/ArchivioSughi/status/1068148406198128640
+- **@barnebysit** · no · Asta di design
+  In occasione di “Torino Design of the City 2018” e dell'imminente #asta di #design, che include un raro pezzo di #GioPonti, @SantAgostinoAst ripercorr
+  https://x.com/barnebysit/status/1052137392302432256
+- **@ilpopulista_it** · no · Cronaca su occupazione immobile
+  ACCADE SOLO IN ITALIA! La vicenda è accaduta a Torino, in zona Barriera di Milano, e il nuovo proprietario dell'immobile ha dovuto contattare la Poliz
+  https://x.com/ilpopulista_it/status/983794338177175553
+- **@Newsinunclick** · no · Annuncio asta d’arte vecchia
+  134^ ASTA - CASA D'ASTE SANT'AGOSTINO - TORINO Giovedì 24 marzo 2016, ore 15 e ore 21 Giovedì 24 marzo 201 alle... https://t.co/IUtK115Jzt
+  https://x.com/Newsinunclick/status/712657393511960576
+- **@AnsaToscana** · no · Dipinto rubato e asta
   Ritrovato dipinto rubato nel 1985 a Firenze, stava per essere venduto all'asta. Trafugato da chiesa S.Ambrogio, sequestrato in casa d'aste a Prato, du
   https://x.com/AnsaToscana/status/2125965843154547172
-- **@AD_italia** · no · Villa di lusso negli USA, non Italia
-  Attualmente quotata 160 milioni di dollari, Villa Firenze, la casa più costosa ed esclusiva di Beverly Hills, sarà messa all’asta il 26 di gennaio. ht
-  https://x.com/AD_italia/status/1621478692613492737
-- **@AD_italia** · no · Villa di lusso negli USA, non Italia
-  Attualmente quotata 160 milioni di dollari, Villa Firenze, la casa più costosa ed esclusiva di Beverly Hills, sarà messa all’asta il 26 di gennaio. ht
-  https://x.com/AD_italia/status/1530555397584592897
-- **@Agenzia_Ansa** · no · Asta di bacchetta da direttore d’orchestra
-  Una bacchetta da direttore d'orchestra in ebano, madreperla e avorio con placche d'argento, appartenuta a Gioachino Rossini sarà messa all'asta online
-  https://x.com/Agenzia_Ansa/status/1382585748726104064
-- **@Daniele_Manca** · no · Asta di quadro Botticelli da record
-  Botticelli record da 80 milioni di dollari, la casa d’aste Sotheby’s annuncia che nel gennaio 2021 va all’asta un ritratto di Alessandro di Mariano di
-  https://x.com/Daniele_Manca/status/1310457402756653057
-- **@baccoperbaccoit** · no · Asta di bottiglie di vino a Londra
-  📷 All'asta 2500 bottiglie di Pinchiorri. Il patron Giorgio: “Le ho baciate e ho pianto” #Firenze #EnotecaPinchiorri Una straordinaria asta di vini pr
-  https://x.com/baccoperbaccoit/status/1298510241701781505
-- **@rep_firenze** · no · Cronaca tragica su tentato suicidio
-  Casa all'asta, donna si taglia le vene in tribunale a Siena https://t.co/OZvmpYjuQL
-  https://x.com/rep_firenze/status/938033357824311298
-- **@rep_firenze** · no · Cronaca su benefattore che compra casa
-  Livorno, disabile rischia di perdere la casa all'asta ma un benefattore la compra e gliela restituisce https://t.co/QOK5gQcFFT
-  https://x.com/rep_firenze/status/879406368481878016
-- **@rep_firenze** · no · Cronaca su benefattore che compra casa
-  Livorno, disabile rischia di perdere la casa all'asta ma un benefattore la compra e gliela restituisce https://t.co/HVq6XbLYjj
-  https://x.com/rep_firenze/status/879330336047382528
-- **@rep_firenze** · no · Cronaca su benefattore che compra casa
-  Livorno, disabile rischia di perdere la casa all'asta ma un benefattore la compra e gliela restituisce https://t.co/SVZE8mzO3b
-  https://x.com/rep_firenze/status/879328476544647168
-- **@qnazionale** · no · Articolo politico su SalvaBanche
-  Il #SalvaBanche consente agli istituti di credito di mettere all’asta la casa del debitore in tempi brevi https://t.co/xvvJRzabLG
-  https://x.com/qnazionale/status/851440391106818049
-- **@it_immobiliare** · no · Annuncio generico di asta comunale
-  Comune di Firenze: all’asta il complesso immobiliare in via Lorenzini... #casa #vendere #affittare https://t.co/X76xBI85HM
-  https://x.com/it_immobiliare/status/850660284729622528
