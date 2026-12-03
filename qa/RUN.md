@@ -1,11 +1,10 @@
 # Run GitHub — riassunto redatto
 
-> generato 2026-12-03T05:43:23.467Z · nessun segreto: filtro su token, email, IBAN, hash, percorsi.
+> generato 2026-12-03T06:19:40.692Z · nessun segreto: filtro su token, email, IBAN, hash, percorsi.
 
 ## care-auctions-pagine
 
-- run nelle ultime 36 h: **25** · falliti: **1**
-- **iCARe collaudo** (2026-12-03T05:27:21Z) — passi caduti: Collaudo live (visitatore + registrato + app + brain)
+- run nelle ultime 36 h: **25** · falliti: **0**
 
 ## green
 
