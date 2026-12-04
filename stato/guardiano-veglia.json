@@ -1,20 +1,20 @@
 {
- "ultimoGiro": "2026-12-04T19:02:58.473Z",
+ "ultimoGiro": "2026-12-04T21:36:00.755Z",
  "sogliaMin": 30,
- "runId": 47404060326,
+ "runId": 47430084401,
  "stato": "ok",
  "motivo": "",
  "veglia": {
   "ok": true,
-  "ultimoGiro": "2026-12-04T19:00:09.842Z",
-  "etaMin": 2.8,
+  "ultimoGiro": "2026-12-04T21:35:09.825Z",
+  "etaMin": 0.9,
   "sogliaMin": 30,
   "processi": 29,
-  "dispatchOggi": 151,
+  "dispatchOggi": 173,
   "totali": {
-   "vivi": 11,
+   "vivi": 10,
    "soloVerde": 0,
-   "stantii": 0,
+   "stantii": 1,
    "mai": 0,
    "nonMisurabili": 0,
    "riuscite": 0,
@@ -25,7 +25,7 @@
    {
     "nome": "sam-plus",
     "stato": "vivo",
-    "etaMin": 145.6,
+    "etaMin": 300.6,
     "sogliaMin": 420,
     "sveglieOggi": 1,
     "ultimoEsito": "repository_dispatch sam-plus-giro · HTTP 204"
@@ -33,7 +33,7 @@
    {
     "nome": "sam-plus-v2",
     "stato": "vivo",
-    "etaMin": 489.9,
+    "etaMin": 644.9,
     "sogliaMin": 1728,
     "sveglieOggi": 0,
     "ultimoEsito": null
@@ -41,7 +41,7 @@
    {
     "nome": "anti-bugie",
     "stato": "vivo",
-    "etaMin": 268.9,
+    "etaMin": 423.9,
     "sogliaMin": 1800,
     "sveglieOggi": 1,
     "ultimoEsito": "repository_dispatch anti-bugie-giro · HTTP 204"
@@ -49,7 +49,7 @@
    {
     "nome": "rete-vids",
     "stato": "vivo",
-    "etaMin": 258.8,
+    "etaMin": 413.8,
     "sogliaMin": 1800,
     "sveglieOggi": 1,
     "ultimoEsito": "repository_dispatch rete-vids-giro · HTTP 204"
@@ -57,7 +57,7 @@
    {
     "nome": "rete-einstein",
     "stato": "vivo",
-    "etaMin": 256.3,
+    "etaMin": 411.3,
     "sogliaMin": 1800,
     "sveglieOggi": 1,
     "ultimoEsito": "repository_dispatch rete-einstein-giro · HTTP 204"
@@ -65,7 +65,7 @@
    {
     "nome": "rete-green2",
     "stato": "vivo",
-    "etaMin": 245.8,
+    "etaMin": 400.8,
     "sogliaMin": 1800,
     "sveglieOggi": 1,
     "ultimoEsito": "repository_dispatch rete-green2-giro · HTTP 204"
@@ -73,7 +73,7 @@
    {
     "nome": "rete-emergent",
     "stato": "vivo",
-    "etaMin": 220,
+    "etaMin": 375,
     "sogliaMin": 1800,
     "sveglieOggi": 1,
     "ultimoEsito": "repository_dispatch rete-emergent-giro · HTTP 204"
@@ -81,7 +81,7 @@
    {
     "nome": "emergent-watch",
     "stato": "vivo",
-    "etaMin": 65.2,
+    "etaMin": 220.2,
     "sogliaMin": 720,
     "sveglieOggi": 1,
     "ultimoEsito": "HTTP 204"
@@ -89,7 +89,7 @@
    {
     "nome": "verifica-playwright",
     "stato": "vivo",
-    "etaMin": 165.9,
+    "etaMin": 320.9,
     "sogliaMin": 720,
     "sveglieOggi": 0,
     "ultimoEsito": "HTTP 204"
@@ -97,17 +97,17 @@
    {
     "nome": "verifica-canonical",
     "stato": "vivo",
-    "etaMin": 287.2,
+    "etaMin": 442.2,
     "sogliaMin": 480,
     "sveglieOggi": 0,
     "ultimoEsito": null
    },
    {
     "nome": "guardiano-veglia",
-    "stato": "vivo",
-    "etaMin": 144,
+    "stato": "stantio",
+    "etaMin": 152.2,
     "sogliaMin": 150,
-    "sveglieOggi": 1,
+    "sveglieOggi": 2,
     "ultimoEsito": "HTTP 204"
    }
   ]
