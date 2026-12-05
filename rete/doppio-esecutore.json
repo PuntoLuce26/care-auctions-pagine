@@ -1,5 +1,5 @@
 {
-  "eseguito": "2026-12-04T05:04:16.590Z",
+  "eseguito": "2026-12-05T13:08:19.607Z",
   "cadenza": "giornaliera (schedule 0 4 * * *) + workflow_dispatch",
   "lavoro": "testsrc-320x240-25fps-1s-frame0.5s-rgb24",
   "confronto": "sha256 dei byte RGB24 del frame a 0,5 s (320x240x3 = 230.400 byte)",
@@ -8,8 +8,8 @@
     "eseguito": true,
     "esecutore": "github-actions",
     "sha": "43afc86dac5fa12a1ee9f1a7ccc6d1f7ef3e00e29d46e41b69d3cde7e8d6a1f4",
-    "versione": "ffmpeg version n8.1.4-20261203 Copyright (c) 2000-2026 the FFmpeg developers",
-    "durataMs": 46,
+    "versione": "ffmpeg version n8.1.4-3-gdda796fddf-20261204 Copyright (c) 2000-2026 the FFmpeg developers",
+    "durataMs": 82,
     "frameBytes": 230400,
     "job": "testsrc-320x240-25fps-1s-frame0.5s-rgb24"
   },
@@ -19,7 +19,7 @@
     "errore": "url-non-configurata"
   },
   "verdetto": "B_NON_CONFIGURATO",
-  "versioneA": "n8.1.4-20261203",
+  "versioneA": "n8.1.4-3-gdda796fddf-20261204",
   "versioneB": null,
   "paritaVersioni": false,
   "avvisoParita": "versioni non dichiarate da entrambi gli esecutori: il confronto sha non è una prova di parità",
