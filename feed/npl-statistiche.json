@@ -3,29 +3,29 @@
   "canary": "care-canary-d2c32afaa5d5",
   "canaryNota": "valore di riconoscimento della copia dei dati",
   "titolo": "NPL's — crediti in sofferenza e crediti in procedura (dati veri dal PVP)",
-  "generatoIl": "2026-12-04T05:22:19.405Z",
-  "aggiornato": "2026-12-04",
+  "generatoIl": "2026-12-05T13:30:02.245Z",
+  "aggiornato": "2026-12-05",
   "fonte": "PVP — Portale delle Vendite Pubbliche, Ministero della Giustizia (pvp.giustizia.it)",
   "query": "tipoLotto=VALORI-CREDITI",
   "licenza": "Dati pubblici del PVP (Portale delle Vendite Pubbliche, Ministero della Giustizia). Riuso consentito per finalità informative con citazione della fonte; nessun dato personale oltre a quanto già pubblico nel bando.",
   "metodo": "Classificazione conservativa dal testo pubblico del bando: NPL/sofferenza solo se dichiarati; crediti fiscali e titoli/quote esclusi (classi diverse, non NPL). Valore nominale solo se scritto nel bando.",
   "totale": 262,
-  "dichiaratoPVP": 1110,
+  "dichiaratoPVP": 1115,
   "esclusi": {
-   "credito-fiscale": 388,
-   "non-credito": 22,
+   "credito-fiscale": 394,
+   "non-credito": 21,
    "titoli-e-quote": 438
   },
   "copertura": {
    "importo": {
-    "con": 47,
+    "con": 48,
     "su": 262,
-    "pct": 17.9
+    "pct": 18.3
    },
    "regione": {
-    "con": 195,
+    "con": 194,
     "su": 262,
-    "pct": 74.4
+    "pct": 74
    },
    "tribunale": {
     "con": 260,
@@ -38,30 +38,30 @@
    "NPL": 4
   },
   "perStato": {
-   "conclusa-esito-non-pubblicato": 218,
-   "in-programma": 20,
+   "conclusa-esito-non-pubblicato": 217,
+   "in-programma": 21,
    "deserta": 18,
    "aggiudicata": 6
   },
   "fasceImportoNominale": {
-   "fino-10k": 12,
+   "fino-10k": 13,
    "10k-50k": 11,
    "oltre-1M": 9,
    "250k-1M": 9,
    "50k-250k": 6
   },
   "fascePrezzoBase": {
-   "10k-50k": 85,
+   "10k-50k": 84,
    "fino-10k": 71,
-   "50k-250k": 33,
+   "50k-250k": 34,
    "250k-1M": 29,
    "oltre-1M": 23
   },
   "regioni": 16,
   "province": 40,
-  "sommaPrezzoBase": 377486757,
+  "sommaPrezzoBase": 377556757,
   "freschezza": {
-   "ultimaRaccolta": "2026-12-04",
+   "ultimaRaccolta": "2026-12-05",
    "dataLottoPiuRecente": "2027-02-25",
    "dataLottoPiuVecchio": "2024-01-12"
   },
@@ -71,7 +71,7 @@
   "Lazio": 57,
   "Sicilia": 33,
   "Toscana": 27,
-  "Lombardia": 17,
+  "Lombardia": 16,
   "Calabria": 13,
   "Emilia-Romagna": 11,
   "Piemonte": 9,
@@ -89,7 +89,7 @@
   "Roma": 57,
   "Palermo": 29,
   "Pistoia": 16,
-  "Milano": 12,
+  "Milano": 11,
   "Bologna": 10,
   "Cosenza": 6,
   "Torino": 6,
