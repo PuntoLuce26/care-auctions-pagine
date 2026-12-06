@@ -1,37 +1,37 @@
-# QA Orchestra — 2026-12-06T01:23:45.605Z
+# QA Orchestra — 2026-12-06T01:58:38.060Z
 
-**Esito: OK CON AVVISI** · 28 controlli eseguiti · 1 non passati (0 gravi, 1 avvisi) · 3 non verificabili
+**Esito: OK CON AVVISI** · 30 controlli eseguiti · 1 non passati (0 gravi, 1 avvisi) · 1 non verificabili
 
 | Controllo | Esito | Dettaglio |
 |---|---|---|
-| sito / | ok | HTTP 200 · 351 ms |
-| sito /idati | ok | HTTP 200 · 120 ms |
-| sito /osservatorio | ok | HTTP 200 · 140 ms |
-| sito /aggiudicazioni | ok | HTTP 200 · 65 ms |
-| sito /ilive | ok | HTTP 200 · 121 ms |
+| sito / | ok | HTTP 200 · 439 ms |
+| sito /idati | ok | HTTP 200 · 551 ms |
+| sito /osservatorio | ok | HTTP 200 · 126 ms |
+| sito /aggiudicazioni | ok | HTTP 200 · 257 ms |
+| sito /ilive | ok | HTTP 200 · 217 ms |
 | build sito = origine | ok | main.4afdbe10.js / main.4afdbe10.js |
-| qa/stato.json | ok | run 47581061335 · 2.1 h fa · 0C/2A |
-| QA recente (<8 h) | ok | 2.1 h |
+| qa/stato.json | ok | run 47581061335 · 2.7 h fa · 0C/2A |
+| QA recente (<8 h) | ok | 2.7 h |
 | QA senza critici | ok | 0 critici |
 | registrazione QA (audit interno) | n/v | non verificabile · run 47581061335 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-12-05T18:52:45Z) |
 | feed statistiche | ok | 321031 lotti · 0.1 h fa |
 | feed aggiudicazioni | ok | 21164 record |
 | esiti prezzi | ok | 6966 prezzi · [object Object] |
 | AI education | ok | 18 controlli · 18 ok |
-| AI/SEO /llms.txt | ok | HTTP 200 · 17 ms |
-| AI/SEO /robots.txt | ok | HTTP 200 · 34 ms |
-| AI/SEO /sitemap.xml | ok | HTTP 200 · 171 ms |
+| AI/SEO /llms.txt | ok | HTTP 200 · 182 ms |
+| AI/SEO /robots.txt | ok | HTTP 200 · 31 ms |
+| AI/SEO /sitemap.xml | ok | HTTP 200 · 596 ms |
 | traduzioni stato | ok | lingue 89 · 2026-12-05T10:59:43.270Z |
 | i18n fr | ok | 4209 chiavi |
 | PVP documenti | ok | 2 allegati |
 | iCARe chat | ok | HTTP 200 · 729 caratteri · listino 7.300 |
 | iCAReWall | **KO** | HTTP 200 · 0 messaggi |
 | voce TTS | ok | HTTP 200 |
-| posta: ultima scansione (<6 h) | ok | 0 h · 6 allarmi |
-| run QA cloud | n/v | in corso · 2026-12-06T01:20:58Z |
-| run feed-sync | ok | success · 2026-12-06T01:15:35Z |
+| posta: ultima scansione (<6 h) | ok | 0.1 h · 5 allarmi |
+| run QA cloud | ok | success · 2026-12-06T01:55:13Z |
+| run feed-sync | ok | success · 2026-12-06T01:53:47Z |
 | run traduzioni | ok | success · 2026-12-05T10:58:26Z |
 | run AI education | ok | success · 2026-12-05T13:15:27Z |
-| run esiti-sync | n/v | in corso · 2026-12-06T01:20:18Z |
+| run esiti-sync | ok | success · 2026-12-06T01:20:18Z |
 | app Emergent /idati | ok | HTTP 200 · main.4afdbe10.js |
 | Pages serve i feed | ok | HTTP 200 |
