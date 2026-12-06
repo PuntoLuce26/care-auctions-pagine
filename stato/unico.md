@@ -1,6 +1,6 @@
 # Stato CAReAuctions — ROSSO
 
-> 2026-12-06T11:57:37.689Z · 18 ok · 1 gialli · 5 rossi · 0 non verificabili
+> 2026-12-06T14:40:55.574Z · 18 ok · 1 gialli · 5 rossi · 0 non verificabili
 
 ## rotte
 
@@ -18,10 +18,10 @@
 
 ## feed
 
-- · **statistiche** — 7 min · 320235 lotti
-- X **world** — 33994 min · 33 paesi
+- · **statistiche** — 10 min · 320235 lotti
+- X **world** — 34157 min · 33 paesi
 - X **ricevute** — 410
-- X **san-pasquale-foto** — 34231 min · 37 foto
+- X **san-pasquale-foto** — 34395 min · 37 foto
 
 ## build
 
@@ -43,7 +43,7 @@
 
 ## mail
 
-- ! **allarmi** — 3 · 2026-12-06T11:40:55.107Z
+- ! **allarmi** — 5 · 2026-12-06T14:25:50.090Z
 
 ## sentinella
 
@@ -55,7 +55,7 @@
 
 ## github
 
-- · **run rossi (2h)** — 0 isolati
+- · **run rossi (2h)** — 1 isolati · iCARe collaudo (una volta sola: race nota)
 
 
 _Generato da scripts/stato-unico.mjs. Un solo stato, un solo posto: se una sonda non risponde la dichiara non verificabile, mai rotta._
