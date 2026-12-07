@@ -2,20 +2,20 @@
  "versione": "CAReIndex 2026-W49",
  "mese": "2026-12",
  "etichetta": "dicembre 2026",
- "dataRiferimento": "2026-12-04",
- "generato": "2026-12-06T02:48:43.540Z",
+ "dataRiferimento": "2026-12-05",
+ "generato": "2026-12-07T02:01:18.050Z",
  "fonte": "PVP — Portale delle Vendite Pubbliche (Ministero della Giustizia) · Agenzia delle Entrate — OMI",
  "metodo": "Aggiudicazioni: solo vendite aggiudicate con prezzo finale pubblicato, sommate per data di vendita; nessun prezzo ricostruito. Sconto: mediana del ribasso tra prezzo base e offerta minima pubblicati sul medesimo lotto. Esiti: stati dichiarati dal PVP.",
  "stimato": "nulla: ogni numero è un conteggio o un rapporto tra dati pubblicati",
  "copertura": {
-  "esitiNelMese": 579,
+  "esitiNelMese": 584,
   "tribunaliNelMese": 56,
-  "giorniConEsiti": 4,
+  "giorniConEsiti": 5,
   "tribunaliTotaliArchivio": 108,
   "coperturaArchivio": {
    "dal": "2026-09-29",
-   "al": "2026-12-04",
-   "giorni": 60
+   "al": "2026-12-05",
+   "giorni": 61
   },
   "esclusi": {
    "prezzoBase": 603,
@@ -23,27 +23,27 @@
    "senzaPrezzo": 0,
    "altreFonti": 13647
   },
-  "lottiAttivi": 321031,
+  "lottiAttivi": 320250,
   "esitiMercato": {
-   "aggiudicate": 2002,
-   "deserte": 29131,
-   "sospese": 718,
-   "nonPubblicato": 293612
+   "aggiudicate": 1925,
+   "deserte": 28831,
+   "sospese": 682,
+   "nonPubblicato": 293222
   },
   "scartoBaseMinimaNazionale": {
    "medio": 20.2,
    "mediano": 25,
-   "lotti": 301287
+   "lotti": 300552
   }
  },
  "kpi": {
-  "aggiudicazioni": 579,
-  "incasso": 5938262,
-  "prezzoMedio": 10256,
+  "aggiudicazioni": 584,
+  "incasso": 5938511,
+  "prezzoMedio": 10169,
   "tribunali": 56
  },
  "settimane": {
-  "2026-W49": 579
+  "2026-W49": 584
  },
  "topTribunali": [
   {
@@ -60,9 +60,9 @@
   },
   {
    "tribunale": "ROMA",
-   "esiti": 39,
-   "incasso": 499068,
-   "medio": 12797
+   "esiti": 44,
+   "incasso": 499317,
+   "medio": 11348
   },
   {
    "tribunale": "COMO",
@@ -123,6 +123,10 @@
   {
    "giorno": "2026-12-04",
    "esiti": 224
+  },
+  {
+   "giorno": "2026-12-05",
+   "esiti": 5
   }
  ]
 }
