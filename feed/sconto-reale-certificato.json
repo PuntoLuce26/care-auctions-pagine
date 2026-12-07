@@ -2,26 +2,26 @@
  "nome": "Sconto Reale Certificato",
  "definizione": "La mediana di quanto il prezzo base d'asta sta sotto il valore di mercato OMI del comune, misurata sui lotti residenziali con la superficie dichiarata.",
  "numero": {
-  "valorePct": 40.6,
+  "valorePct": 40.7,
   "etichetta": "Sconto Reale Certificato — mediana nazionale",
   "formula": "1 − (prezzo base d'asta al mq) / (valore OMI al mq del comune)",
   "usaPrezzo": "prezzo base d'asta (mai l'offerta minima: lo scarto base→minima è il pavimento legale del 25%, non uno sconto di mercato)"
  },
  "intervallo": {
-  "p25Pct": 8.8,
-  "p75Pct": 61.6,
-  "conservativoPct": 21.1
+  "p25Pct": 9,
+  "p75Pct": 61.7,
+  "conservativoPct": 21.2
  },
  "copertura": {
-  "lottiConfrontabili": 33926,
-  "lottiConMq": 35827,
-  "lottiResidenziali": 144746,
-  "comuniPubblicati": 2233,
+  "lottiConfrontabili": 33879,
+  "lottiConMq": 35749,
+  "lottiResidenziali": 144532,
+  "comuniPubblicati": 2242,
   "comuniConOmi": 7862,
   "semestreOmi": "1° semestre 2026",
-  "percentualeLottiConMq": 24.8
+  "percentualeLottiConMq": 24.7
  },
- "prezzoMqMedioAste": 617,
+ "prezzoMqMedioAste": 616,
  "fonte": [
   {
    "nome": "Portale delle Vendite Pubbliche (Ministero della Giustizia)",
@@ -34,14 +34,14 @@
    "ruolo": "valori di mercato OMI (mediana delle zone del comune)"
   }
  ],
- "rilevazione": "2026-11-30T14:21:41.134Z",
- "rilevazioneLeggibile": "30/11/2026",
+ "rilevazione": "2026-12-07T14:06:47.286Z",
+ "rilevazioneLeggibile": "07/12/2026",
  "cadenza": "settimanale, lunedì 03:30 (workflow confronto-mercato.yml)",
- "generatoIl": "2026-12-07T14:06:38.994Z",
+ "generatoIl": "2026-12-07T14:08:53.342Z",
  "metodo": "Per ogni lotto residenziale a piena proprietà con la superficie in mq pubblicata nella descrizione della fonte, prezzo al mq = prezzo base / mq, confrontato con i valori OMI residenziali del comune (mediana delle zone). Sconto reale = mediana di 1 - prezzo al mq / valore OMI. scontoConservativoPct confronta con la zona OMI PIÙ ECONOMICA del comune (il confronto più prudente possibile). Esclusi i lotti in quota, nuda proprietà e usufrutto (il prezzo è di una parte, la superficie del tutto). Entrano solo i comuni con almeno 3 lotti confrontabili. Si usa SEMPRE il prezzo base d asta, mai l offerta minima: lo scarto base→minima è il pavimento legale del 25%, non uno sconto di mercato.",
  "nota": "I valori OMI restano interni: pubblichiamo solo la NOSTRA metrica e il prezzo al mq delle aste. Nessun numero inventato; i lotti senza superficie dichiarata non entrano. Se la sorgente OMI non risponde questo file non viene riscritto.",
- "fraseCitabile": "Secondo lo Sconto Reale Certificato di CAReAuctions, il prezzo base delle case all'asta in Italia è in mediana il 40,6% sotto il valore di mercato OMI, su 33.926 lotti confrontabili in 2233 comuni (rilevazione 30/11/2026; fonti: PVP del Ministero della Giustizia e OMI dell'Agenzia delle Entrate).",
- "citareCome": "CAReAuctions — «Sconto Reale Certificato», rilevazione del 30/11/2026 — https://careauctions.co/sconto-reale-certificato",
+ "fraseCitabile": "Secondo lo Sconto Reale Certificato di CAReAuctions, il prezzo base delle case all'asta in Italia è in mediana il 40,7% sotto il valore di mercato OMI, su 33.879 lotti confrontabili in 2242 comuni (rilevazione 07/12/2026; fonti: PVP del Ministero della Giustizia e OMI dell'Agenzia delle Entrate).",
+ "citareCome": "CAReAuctions — «Sconto Reale Certificato», rilevazione del 07/12/2026 — https://careauctions.co/sconto-reale-certificato",
  "pagina": "https://careauctions.co/sconto-reale-certificato",
  "csv": "https://careauctions.co/feed/sconto-reale-certificato.csv",
  "json": "https://careauctions.co/feed/sconto-reale-certificato.json",
