@@ -1,8 +1,8 @@
 {
   "ok": false,
-  "aggiornato": "2026-12-07T00:50:35.666Z",
+  "aggiornato": "2026-12-07T00:52:22.810Z",
   "base": "https://careauctions.co",
-  "run": "47724980445",
+  "run": "47725184020",
   "checks": [
     {
       "id": "icare_success_fee",
@@ -47,7 +47,7 @@
     {
       "id": "qa_stato",
       "ok": false,
-      "det": "R2 · 0C/2A · 0.4h"
+      "det": "R2 · 0C/2A · 0.5h"
     },
     {
       "id": "mail_stato",
@@ -66,8 +66,8 @@
     },
     {
       "id": "ponte_cloud_revisione",
-      "ok": true,
-      "det": "HTTP 200"
+      "ok": false,
+      "det": "HTTP 503"
     },
     {
       "id": "voce_tts",
@@ -94,7 +94,12 @@
     {
       "componente": "ai",
       "gravita": "high",
-      "oggetto": "qa_stato: R2 · 0C/2A · 0.4h"
+      "oggetto": "qa_stato: R2 · 0C/2A · 0.5h"
+    },
+    {
+      "componente": "ai",
+      "gravita": "high",
+      "oggetto": "ponte_cloud_revisione: HTTP 503"
     }
   ]
 }
