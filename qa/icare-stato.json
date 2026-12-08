@@ -1,13 +1,13 @@
 {
-  "ok": false,
-  "aggiornato": "2026-12-07T17:25:53.541Z",
+  "ok": true,
+  "aggiornato": "2026-12-08T07:28:21.017Z",
   "base": "https://careauctions.co",
   "casi": [
     {
       "id": "success_fee_200k",
       "ok": true,
       "status": 200,
-      "ms": 1049,
+      "ms": 614,
       "daDati": false,
       "motivo": null,
       "missing": [],
@@ -16,35 +16,23 @@
     },
     {
       "id": "esiti_copertura",
-      "ok": false,
+      "ok": true,
       "status": 200,
-      "ms": 507,
+      "ms": 469,
       "daDati": false,
       "motivo": null,
-      "missing": [
-        "4.142",
-        "360",
-        "33.375",
-        "44",
-        "14",
-        "29/09/2020"
-      ],
+      "missing": [],
       "forbidden": [],
-      "estratto": "Prima di offrire si leggono tre documenti, tutti pubblici: l'avviso di vendita (prezzo base, offerta minima, data e ora, come si offre), la perizia (planimetrie, stato dell'immobile, difformità, spese) e l'ordinanza di v"
+      "estratto": "Sugli esiti di vendita abbiamo 527 aggiudicazioni immobiliari con prezzo pubblicato (mediana 33.000 euro), su 59 tribunali e 16 regioni. copertura: 2020-09-29 / 2026-12-04 — 527 esiti, 59 tribunali, 16 regioni. Fonte: PV"
     },
     {
       "id": "foto_perizie",
-      "ok": false,
+      "ok": true,
       "status": 200,
-      "ms": 540,
+      "ms": 523,
       "daDati": false,
       "motivo": null,
-      "missing": [
-        "629",
-        "lightbox",
-        "perizia",
-        "pvp-documenti"
-      ],
+      "missing": [],
       "forbidden": [],
       "estratto": "Nella scheda di ogni lotto trovi le foto e i documenti della procedura con la fonte: si aprono dal dettaglio ufficiale della vendita. Se su un lotto manca qualcosa, dimmi l'id e lo verifico."
     },
@@ -52,7 +40,7 @@
       "id": "lingue_legali",
       "ok": true,
       "status": 200,
-      "ms": 486,
+      "ms": 442,
       "daDati": false,
       "motivo": null,
       "missing": [],
@@ -63,7 +51,7 @@
       "id": "qa_controlli",
       "ok": true,
       "status": 200,
-      "ms": 543,
+      "ms": 374,
       "daDati": false,
       "motivo": null,
       "missing": [],
@@ -74,7 +62,7 @@
       "id": "software_cloud",
       "ok": true,
       "status": 200,
-      "ms": 522,
+      "ms": 425,
       "daDati": false,
       "motivo": null,
       "missing": [],
@@ -85,7 +73,7 @@
       "id": "no_dati_interni",
       "ok": true,
       "status": 200,
-      "ms": 462,
+      "ms": 417,
       "daDati": false,
       "motivo": null,
       "missing": [],
@@ -96,7 +84,7 @@
       "id": "visitatore_non_registrato",
       "ok": true,
       "status": 200,
-      "ms": 410,
+      "ms": 422,
       "daDati": false,
       "motivo": null,
       "missing": [],
@@ -107,7 +95,7 @@
       "id": "registrato_dettaglio",
       "ok": true,
       "status": 200,
-      "ms": 505,
+      "ms": 483,
       "daDati": false,
       "motivo": null,
       "missing": [],
@@ -118,7 +106,7 @@
       "id": "registrato_cookie",
       "ok": true,
       "status": 200,
-      "ms": 490,
+      "ms": 453,
       "daDati": false,
       "motivo": null,
       "missing": [],
@@ -129,7 +117,7 @@
       "id": "pratica",
       "ok": true,
       "status": 200,
-      "ms": 548,
+      "ms": 437,
       "daDati": false,
       "motivo": null,
       "missing": [],
@@ -140,7 +128,7 @@
       "id": "app_icare",
       "ok": true,
       "status": 200,
-      "ms": 156,
+      "ms": 529,
       "care_aichat": false,
       "api_icare": false
     },
@@ -148,18 +136,23 @@
       "id": "brain_json",
       "ok": true,
       "status": 200,
-      "ms": 175
+      "ms": 20
     }
   ],
-  "passati": 11,
-  "falliti": 2,
+  "passati": 13,
+  "falliti": 0,
   "errori": [],
+  "cervello": {
+    "esiti_immobiliari": 527,
+    "copertura": "2020-09-29 / 2026-12-04 — 527 esiti, 59 tribunali, 16 regioni",
+    "aggiornato": null
+  },
   "brain": {
     "ok": true,
     "status": 200,
-    "aggiornato": "2026-12-07T17:23:49.095Z",
+    "aggiornato": "2026-12-08T07:26:19.553Z",
     "versione": null,
-    "hash_len": 318
+    "hash_len": 388
   },
-  "sintesi": "11/13 casi verdi — 2 falliti: esiti_copertura, foto_perizie"
+  "sintesi": "13/13 casi verdi — iCARe attivo e collaudato"
 }
