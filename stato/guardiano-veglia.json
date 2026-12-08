@@ -1,19 +1,19 @@
 {
- "ultimoGiro": "2026-12-08T05:00:38.241Z",
+ "ultimoGiro": "2026-12-08T18:21:43.071Z",
  "sogliaMin": 30,
- "runId": 47990795169,
+ "runId": 48129146040,
  "stato": "ok",
  "motivo": "",
  "veglia": {
   "ok": true,
-  "ultimoGiro": "2026-12-08T05:00:09.904Z",
-  "etaMin": 0.5,
+  "ultimoGiro": "2026-12-08T18:20:10.530Z",
+  "etaMin": 1.6,
   "sogliaMin": 30,
   "processi": 29,
-  "dispatchOggi": 41,
+  "dispatchOggi": 148,
   "totali": {
-   "vivi": 9,
-   "soloVerde": 1,
+   "vivi": 10,
+   "soloVerde": 0,
    "stantii": 1,
    "mai": 0,
    "nonMisurabili": 0,
@@ -25,15 +25,15 @@
    {
     "nome": "sam-plus",
     "stato": "vivo",
-    "etaMin": 237.4,
+    "etaMin": 339.4,
     "sogliaMin": 420,
     "sveglieOggi": 0,
-    "ultimoEsito": "repository_dispatch sam-plus-giro · HTTP 204"
+    "ultimoEsito": null
    },
    {
     "nome": "sam-plus-v2",
     "stato": "vivo",
-    "etaMin": 1565.2,
+    "etaMin": 662,
     "sogliaMin": 1728,
     "sveglieOggi": 0,
     "ultimoEsito": null
@@ -41,7 +41,7 @@
    {
     "nome": "anti-bugie",
     "stato": "vivo",
-    "etaMin": 610.4,
+    "etaMin": 26.4,
     "sogliaMin": 1800,
     "sveglieOggi": 0,
     "ultimoEsito": null
@@ -49,7 +49,7 @@
    {
     "nome": "rete-vids",
     "stato": "vivo",
-    "etaMin": 596.2,
+    "etaMin": 13.4,
     "sogliaMin": 1800,
     "sveglieOggi": 0,
     "ultimoEsito": null
@@ -57,7 +57,7 @@
    {
     "nome": "rete-einstein",
     "stato": "vivo",
-    "etaMin": 593.4,
+    "etaMin": 9.1,
     "sogliaMin": 1800,
     "sveglieOggi": 0,
     "ultimoEsito": null
@@ -65,7 +65,7 @@
    {
     "nome": "rete-green2",
     "stato": "vivo",
-    "etaMin": 558.8,
+    "etaMin": 1358.8,
     "sogliaMin": 1800,
     "sveglieOggi": 0,
     "ultimoEsito": null
@@ -73,7 +73,7 @@
    {
     "nome": "rete-emergent",
     "stato": "vivo",
-    "etaMin": 529.3,
+    "etaMin": 1329.3,
     "sogliaMin": 1800,
     "sveglieOggi": 0,
     "ultimoEsito": null
@@ -81,7 +81,7 @@
    {
     "nome": "emergent-watch",
     "stato": "vivo",
-    "etaMin": 229.8,
+    "etaMin": 389.3,
     "sogliaMin": 720,
     "sveglieOggi": 1,
     "ultimoEsito": "HTTP 204"
@@ -89,23 +89,23 @@
    {
     "nome": "verifica-playwright",
     "stato": "vivo",
-    "etaMin": 304.9,
+    "etaMin": 570.4,
     "sogliaMin": 720,
     "sveglieOggi": 0,
     "ultimoEsito": "HTTP 204"
    },
    {
     "nome": "verifica-canonical",
-    "stato": "stantio",
-    "etaMin": 660.1,
+    "stato": "vivo",
+    "etaMin": 31.8,
     "sogliaMin": 480,
-    "sveglieOggi": 0,
+    "sveglieOggi": 1,
     "ultimoEsito": "HTTP 204"
    },
    {
     "nome": "guardiano-veglia",
-    "stato": "solo-verde",
-    "etaMin": 822.1,
+    "stato": "stantio",
+    "etaMin": 799.5,
     "sogliaMin": 150,
     "sveglieOggi": 0,
     "ultimoEsito": "HTTP 204"
