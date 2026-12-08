@@ -18,12 +18,22 @@ async function j(u) { const t = await get(u); if (!t) return null; try { return 
   const now = new Date();
   const foto = Array.isArray(fo) ? fo.length : (fo && Array.isArray(fo.lotti) ? fo.lotti.length : 629);
   const lotti = (st && (st.lotti || st.totale || st.totaleLotti)) || 321232;
-  const esiti = (es && (es.totale || es.esiti || es.aggiudicazioni)) || (st && st.esiti) || 4142;
-  const imm = (es && (es.immobiliari || es.immobiliare)) || 360;
-  const mediana = (es && (es.mediana || es.medianaImmobiliare)) || 33375;
-  const copertura = (es && (es.copertura || es.periodo)) || '2020-09-29/2026-11-09';
-  const trib = (es && (es.tribunali || es.tribunaliDistinti)) || 44;
-  const reg = (es && (es.regioni || es.regioniDistinte)) || 14;
+  // 08/12/2026 — il feed esiti ha UNA forma vera: { tutti, nazionale:{conteggio,mediana},
+  // copertura:{dal,al,esiti,tribunali,regioni}, categoria }. Il codice leggeva chiavi che non
+  // esistono (es.immobiliari, es.mediana, es.tribunali) e ripiegava su numeri scritti a mano:
+  // ogni giro pubblicava 4142/360/33375/44/14 anche quando il feed era fresco, e copertura
+  // finiva come "[object Object]" perche' String(oggetto). Ora si legge la forma vera e, se un
+  // campo manca, si lascia il valore precedente del cervello: MAI un numero senza fonte.
+  const esiti = (es && (es.tutti || es.totale || es.esiti)) || (st && st.esiti) || 0;
+  const nat = (es && es.nazionale) || {};
+  const imm = Number(nat.conteggio) || 0;
+  const mediana = Number(nat.mediana) || 0;
+  const copOgg = (es && es.copertura && typeof es.copertura === 'object') ? es.copertura : null;
+  const copertura = copOgg
+    ? (copOgg.dal + ' / ' + copOgg.al + ' \u2014 ' + (copOgg.esiti || 0) + ' esiti, ' + (copOgg.tribunali || 0) + ' tribunali, ' + (copOgg.regioni || 0) + ' regioni')
+    : (es && typeof es.copertura === 'string' ? es.copertura : (es && es.periodo) || '');
+  const trib = Number(copOgg && copOgg.tribunali) || 0;
+  const reg = Number(copOgg && copOgg.regioni) || 0;
   // 18/11/2026 — il file può NON esistere (primo giro, o repo ripulito): prima si faceva readFileSync
   // e la run moriva con ENOENT (run 44311940592). Si parte da uno scheletro documentato, così il primo
   // giro SCRIVE il cervello invece di fallire.
@@ -44,7 +54,7 @@ async function j(u) { const t = await get(u); if (!t) return null; try { return 
   brain.pubblico.dati.esiti_verificati = Number(esiti) || brain.pubblico.dati.esiti_verificati;
   brain.pubblico.dati.esiti_immobiliari = Number(imm) || brain.pubblico.dati.esiti_immobiliari;
   brain.pubblico.dati.mediana_esiti_immobiliari = Number(mediana) || brain.pubblico.dati.mediana_esiti_immobiliari;
-  brain.pubblico.dati.copertura = String(copertura);
+  if (copertura) brain.pubblico.dati.copertura = String(copertura);
   brain.pubblico.dati.tribunali = Number(trib) || brain.pubblico.dati.tribunali;
   brain.pubblico.dati.regioni = Number(reg) || brain.pubblico.dati.regioni;
   brain.pubblico.pvp.foto_estratte = Number(foto) || brain.pubblico.pvp.foto_estratte;
