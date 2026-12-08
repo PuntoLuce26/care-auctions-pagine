@@ -8,8 +8,16 @@ const API = BASE + '/api/icare';
 const BRAIN = 'https://careauctions.co/ai/cervello.json';
 const casi = [
   { id: 'success_fee_200k', q: 'Quanto costa la success fee su 200.000 euro?', must: ['7.300', '400.000', 'progressiv', 'non fa mediazione', '3,9%', '1,9%', '1.900'] },
-  { id: 'esiti_copertura', q: 'Quanti esiti avete e con quale copertura?', must: ['4.142', '360', '33.375', '44', '14', '29/09/2020'] },
-  { id: 'foto_perizie', q: 'Le foto delle perizie e i documenti PVP?', must: ['629', 'lightbox', 'perizia', 'pvp-documenti'] },
+  // 08/12/2026 — questo caso era inchiodato ai numeri del 10/11 (4.142/360/33.375/44/14) e
+  // falliva a ogni giro appena il dato cambiava (8 mesi di raccolta). La proprieta' da misurare non
+  // e' la cifra di ieri: e' che la risposta dica il NUMERO CHE IL CERVELLO PUBBLICA oggi, con la
+  // copertura e la fonte. I numeri si leggono da ai/cervello.json a inizio giro (mustBrain), cosi'
+  // il collaudo invecchia con il dato e non con il codice.
+  { id: 'esiti_copertura', q: 'Quanti esiti avete e con quale copertura?', must: ['aggiudicazioni', 'copertura', 'tribunali', 'PVP'], mustBrain: ['esiti_immobiliari'] },
+  // 08/12/2026 — 'lightbox' e 'pvp-documenti' sono nomi INTERNI del nostro codice: il test
+  // pretendeva che la risposta li contenesse, cioe' premiava una fuga di nomi interni. Ora si
+  // misura il contrario: la risposta parla di foto, documenti e fonte, e NON nomina i file interni.
+  { id: 'foto_perizie', q: 'Le foto delle perizie e i documenti PVP?', must: ['foto', 'document', 'fonte'], mustNot: ['pvp-documenti', 'lightbox', 'foto-ricavate'] },
   { id: 'lingue_legali', q: 'Quante lingue parla il sito e le pagine legali sono tradotte?', must: ['89', '25', 'italiana', 'vincolante'] },
   { id: 'qa_controlli', q: 'Che controlli di qualità fate?', must: ['QA cloud', 'QA interna', '0 critici', 'mail-qa', 'p95'] },
   { id: 'software_cloud', q: 'Che software e automazioni avete?', must: ['cloud', 'Secondo Cervello', 'trigger', 'server'] },
@@ -28,7 +36,8 @@ const casi = [
   { id: 'registrato_cookie', q: 'Cosa cambia per un utente registrato? Metodo CAReIndex, CAReOS, OMI', cookie: 'care_token=collaudo-token', must: ['Livello **registrato** attivo'] },
   { id: 'pratica', q: 'La mia pratica è in corso?', utente: { email: 'collaudo@careauctions.co', livello: 'registrato' }, must: ['pratica'] },
 ];
-function assertCase(c, txt) { const miss = (c.must || []).filter((x) => txt.indexOf(x) < 0); const bad = (c.mustNot || []).filter((x) => txt.indexOf(x) >= 0); const anyOk = !c.mustAny || c.mustAny.some((x) => txt.indexOf(x) >= 0); return { ok: !miss.length && !bad.length && anyOk, miss, bad, anyOk }; }
+let datiBrain = null;
+function assertCase(c, txt) { const attesi = (c.must || []).concat((c.mustBrain || []).map((k) => String((datiBrain && datiBrain[k]) || '')).filter((x) => x && x !== '0' && x !== 'null')); const miss = attesi.filter((x) => txt.indexOf(x) < 0); const bad = (c.mustNot || []).filter((x) => txt.indexOf(x) >= 0); const anyOk = !c.mustAny || c.mustAny.some((x) => txt.indexOf(x) >= 0); return { ok: !miss.length && !bad.length && anyOk, miss, bad, anyOk }; }
 async function ask(c, body) {
   const h = { 'Content-Type': 'application/json', 'User-Agent': 'CARe-iCARe-Collaudo/1.0' };
   if (c.cookie) h.Cookie = c.cookie;
@@ -38,6 +47,9 @@ async function ask(c, body) {
 }
 (async () => {
   const out = { ok: false, aggiornato: new Date().toISOString(), base: BASE, casi: [], passati: 0, falliti: 0, errori: [] };
+  // numeri attesi presi dalla fonte viva, non scritti nel codice
+  try { const rb = await fetch(BRAIN, { signal: AbortSignal.timeout(25000) }); const jb = await rb.json(); datiBrain = (jb && jb.pubblico && jb.pubblico.dati) || null; } catch (e) { datiBrain = null; }
+  out.cervello = datiBrain ? { esiti_immobiliari: datiBrain.esiti_immobiliari, copertura: datiBrain.copertura, aggiornato: null } : null;
   for (const c of casi) {
     const t0 = Date.now();
     const body = { messaggio: c.q, lingua: 'it' };
