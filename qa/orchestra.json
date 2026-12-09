@@ -1,5 +1,5 @@
 {
-  "generato": "2026-12-09T02:53:56.071Z",
+  "generato": "2026-12-09T03:21:03.078Z",
   "esito": "OK CON AVVISI",
   "sintesi": "30 controlli eseguiti · 1 non passati (0 gravi, 1 avvisi) · 1 non verificabili",
   "sito": "main.6d010715.js",
@@ -9,35 +9,35 @@
     {
       "nome": "sito /",
       "ok": true,
-      "dettaglio": "HTTP 200 · 587 ms",
+      "dettaglio": "HTTP 200 · 589 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /idati",
       "ok": true,
-      "dettaglio": "HTTP 200 · 563 ms",
+      "dettaglio": "HTTP 200 · 464 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /osservatorio",
       "ok": true,
-      "dettaglio": "HTTP 200 · 124 ms",
+      "dettaglio": "HTTP 200 · 228 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /aggiudicazioni",
       "ok": true,
-      "dettaglio": "HTTP 200 · 184 ms",
+      "dettaglio": "HTTP 200 · 99 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /ilive",
       "ok": true,
-      "dettaglio": "HTTP 200 · 166 ms",
+      "dettaglio": "HTTP 200 · 155 ms",
       "gravita": "alta",
       "skip": false
     },
@@ -51,14 +51,14 @@
     {
       "nome": "qa/stato.json",
       "ok": true,
-      "dettaglio": "run 48215769806 · 0 h fa · 0C/0A",
+      "dettaglio": "run 48215769806 · 0.5 h fa · 0C/0A",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "QA recente (<8 h)",
       "ok": true,
-      "dettaglio": "0 h",
+      "dettaglio": "0.5 h",
       "gravita": "media",
       "skip": false
     },
@@ -72,14 +72,14 @@
     {
       "nome": "registrazione QA (audit interno)",
       "ok": true,
-      "dettaglio": "non verificabile · run 48153692676 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-12-08T19:41:27Z)",
+      "dettaglio": "non verificabile · run 48215769806 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-12-09T00:45:14Z)",
       "gravita": "media",
       "skip": true
     },
     {
       "nome": "feed statistiche",
       "ok": true,
-      "dettaglio": "319053 lotti · 0 h fa",
+      "dettaglio": "319053 lotti · 0.1 h fa",
       "gravita": "alta",
       "skip": false
     },
@@ -107,21 +107,21 @@
     {
       "nome": "AI/SEO /llms.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 163 ms",
+      "dettaglio": "HTTP 200 · 100 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /robots.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 35 ms",
+      "dettaglio": "HTTP 200 · 28 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /sitemap.xml",
       "ok": true,
-      "dettaglio": "HTTP 200 · 131 ms",
+      "dettaglio": "HTTP 200 · 61 ms",
       "gravita": "media",
       "skip": false
     },
@@ -177,14 +177,14 @@
     {
       "nome": "run QA cloud",
       "ok": true,
-      "dettaglio": "success · 2026-12-09T02:50:15Z",
+      "dettaglio": "success · 2026-12-09T03:16:06Z",
       "gravita": "bassa",
       "skip": false
     },
     {
       "nome": "run feed-sync",
       "ok": true,
-      "dettaglio": "success · 2026-12-09T02:51:43Z",
+      "dettaglio": "success · 2026-12-09T03:18:40Z",
       "gravita": "bassa",
       "skip": false
     },
