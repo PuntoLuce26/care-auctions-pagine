@@ -1,10 +1,10 @@
 {
- "generato": "2026-12-09T15:26:14.713Z",
+ "generato": "2026-12-09T18:12:06.616Z",
  "semaforo": "rosso",
  "conteggi": {
-  "ok": 18,
-  "giallo": 1,
-  "rosso": 5,
+  "ok": 16,
+  "giallo": 2,
+  "rosso": 6,
   "non_verificabile": 0
  },
  "voci": [
@@ -89,14 +89,14 @@
    "sezione": "feed",
    "nome": "statistiche",
    "stato": "ok",
-   "valore": "3 min",
-   "dettaglio": "318746 lotti"
+   "valore": "9 min",
+   "dettaglio": "318798 lotti"
   },
   {
    "sezione": "feed",
    "nome": "world",
    "stato": "rosso",
-   "valore": "38522 min",
+   "valore": "38688 min",
    "dettaglio": "33 paesi"
   },
   {
@@ -110,15 +110,15 @@
    "sezione": "feed",
    "nome": "san-pasquale-foto",
    "stato": "rosso",
-   "valore": "38760 min",
+   "valore": "38925 min",
    "dettaglio": "37 foto"
   },
   {
    "sezione": "build",
    "nome": "sito vs origine",
-   "stato": "ok",
-   "valore": "main.4ac17c56.js / main.4ac17c56.js",
-   "dettaglio": ""
+   "stato": "rosso",
+   "valore": "hash non trovato",
+   "dettaglio": "le due copie servono bundle diversi"
   },
   {
    "sezione": "prerender",
@@ -130,7 +130,7 @@
   {
    "sezione": "prerender",
    "nome": "bot allineato",
-   "stato": "ok",
+   "stato": "giallo",
    "valore": "main.4ac17c56.js",
    "dettaglio": ""
   },
@@ -160,7 +160,7 @@
    "nome": "allarmi",
    "stato": "giallo",
    "valore": "4",
-   "dettaglio": "2026-12-09T15:06:24.920Z"
+   "dettaglio": "2026-12-09T18:06:36.268Z"
   },
   {
    "sezione": "sentinella",
@@ -180,8 +180,8 @@
    "sezione": "github",
    "nome": "run rossi (2h)",
    "stato": "ok",
-   "valore": "0 isolati",
-   "dettaglio": ""
+   "valore": "1 isolati",
+   "dettaglio": "dati-omi (una volta sola: race nota)"
   }
  ]
 }
