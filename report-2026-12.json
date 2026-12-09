@@ -1,49 +1,50 @@
 {
- "versione": "CAReIndex 2026-W49",
+ "versione": "CAReIndex 2026-W50",
  "mese": "2026-12",
  "etichetta": "dicembre 2026",
- "dataRiferimento": "2026-12-05",
- "generato": "2026-12-08T02:50:30.752Z",
+ "dataRiferimento": "2026-12-08",
+ "generato": "2026-12-09T02:09:40.184Z",
  "fonte": "PVP — Portale delle Vendite Pubbliche (Ministero della Giustizia) · Agenzia delle Entrate — OMI",
  "metodo": "Aggiudicazioni: solo vendite aggiudicate con prezzo finale pubblicato, sommate per data di vendita; nessun prezzo ricostruito. Sconto: mediana del ribasso tra prezzo base e offerta minima pubblicati sul medesimo lotto. Esiti: stati dichiarati dal PVP.",
  "stimato": "nulla: ogni numero è un conteggio o un rapporto tra dati pubblicati",
  "copertura": {
-  "esitiNelMese": 584,
-  "tribunaliNelMese": 56,
-  "giorniConEsiti": 5,
+  "esitiNelMese": 633,
+  "tribunaliNelMese": 59,
+  "giorniConEsiti": 7,
   "tribunaliTotaliArchivio": 108,
   "coperturaArchivio": {
    "dal": "2026-09-29",
-   "al": "2026-12-05",
-   "giorni": 61
+   "al": "2026-12-08",
+   "giorni": 63
   },
   "esclusi": {
-   "prezzoBase": 603,
+   "prezzoBase": 604,
    "senzaData": 0,
    "senzaPrezzo": 0,
    "altreFonti": 13647
   },
-  "lottiAttivi": 319485,
+  "lottiAttivi": 319053,
   "esitiMercato": {
-   "aggiudicate": 1960,
-   "deserte": 28525,
-   "sospese": 655,
-   "nonPubblicato": 292642
+   "aggiudicate": 1976,
+   "deserte": 28354,
+   "sospese": 658,
+   "nonPubblicato": 292394
   },
   "scartoBaseMinimaNazionale": {
    "medio": 20.2,
    "mediano": 25,
-   "lotti": 299895
+   "lotti": 299523
   }
  },
  "kpi": {
-  "aggiudicazioni": 584,
-  "incasso": 5938511,
-  "prezzoMedio": 10169,
-  "tribunali": 56
+  "aggiudicazioni": 633,
+  "incasso": 6039538,
+  "prezzoMedio": 9541,
+  "tribunali": 59
  },
  "settimane": {
-  "2026-W49": 584
+  "2026-W49": 584,
+  "2026-W50": 49
  },
  "topTribunali": [
   {
@@ -66,9 +67,9 @@
   },
   {
    "tribunale": "COMO",
-   "esiti": 6,
-   "incasso": 364650,
-   "medio": 60775
+   "esiti": 9,
+   "incasso": 376950,
+   "medio": 41883
   },
   {
    "tribunale": "VENEZIA",
@@ -77,16 +78,16 @@
    "medio": 37838
   },
   {
+   "tribunale": "PADOVA",
+   "esiti": 67,
+   "incasso": 214327,
+   "medio": 3199
+  },
+  {
    "tribunale": "MODENA",
    "esiti": 16,
    "incasso": 203370,
    "medio": 12711
-  },
-  {
-   "tribunale": "PADOVA",
-   "esiti": 64,
-   "incasso": 201737,
-   "medio": 3152
   },
   {
    "tribunale": "BELLUNO",
@@ -101,10 +102,10 @@
    "medio": 87550
   },
   {
-   "tribunale": "FIRENZE",
-   "esiti": 76,
-   "incasso": 152693,
-   "medio": 2009
+   "tribunale": "LUCCA",
+   "esiti": 19,
+   "incasso": 162231,
+   "medio": 8538
   }
  ],
  "giorni": [
@@ -127,6 +128,14 @@
   {
    "giorno": "2026-12-05",
    "esiti": 5
+  },
+  {
+   "giorno": "2026-12-07",
+   "esiti": 46
+  },
+  {
+   "giorno": "2026-12-08",
+   "esiti": 3
   }
  ]
 }
