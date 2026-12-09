@@ -1,16 +1,16 @@
 {
-  "generato": "2026-12-08T15:27:13.868Z",
+  "generato": "2026-12-09T17:53:30.893Z",
   "numeri": {
-    "lotti": 318992,
-    "immobiliari": 269968,
-    "mobiliari": 49024,
+    "lotti": 318796,
+    "immobiliari": 269949,
+    "mobiliari": 48847,
     "regioni": 21,
     "tribunali": 148,
     "lingue": 91,
-    "lottiAttivi": 39523,
-    "aggiudicate": 1976,
-    "deserte": 28354,
-    "aggiornato": "2026-12-08T15:06:05.319Z"
+    "lottiAttivi": 39898,
+    "aggiudicate": 1962,
+    "deserte": 28245,
+    "aggiornato": "2026-12-09T17:50:20.358Z"
   },
   "checks": [
     {
@@ -81,7 +81,7 @@
     {
       "nome": "i18n fr",
       "ok": true,
-      "dettaglio": "HTTP 200 · 4209 chiavi"
+      "dettaglio": "HTTP 200 · 4211 chiavi"
     },
     {
       "nome": "PVP documenti",
@@ -96,7 +96,7 @@
     {
       "nome": "IndexNow (feed/indexnow.json)",
       "ok": true,
-      "dettaglio": "inviati 250 · giorno 2026-12-08"
+      "dettaglio": "inviati 250 · giorno 2026-12-09"
     },
     {
       "nome": "query-educa 40 domande",
@@ -106,9 +106,9 @@
   ],
   "indexnow": {
     "inviati": 250,
-    "giorno": "2026-12-08",
-    "quando": "2026-12-08T00:06:09.132Z",
-    "prossimo": 25750,
+    "giorno": "2026-12-09",
+    "quando": "2026-12-09T00:19:04.276Z",
+    "prossimo": 26000,
     "stato": "letto",
     "fonte": "feed/indexnow.json",
     "inviatoDa": "scripts/idmap-sitemap.js (dentro il workflow feed-sync)",
