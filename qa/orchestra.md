@@ -1,35 +1,35 @@
-# QA Orchestra — 2026-12-10T23:14:06.639Z
+# QA Orchestra — 2026-12-10T23:31:22.018Z
 
-**Esito: OK CON AVVISI** · 30 controlli eseguiti · 1 non passati (0 gravi, 1 avvisi) · 1 non verificabili
+**Esito: OK CON AVVISI** · 29 controlli eseguiti · 1 non passati (0 gravi, 1 avvisi) · 2 non verificabili
 
 | Controllo | Esito | Dettaglio |
 |---|---|---|
-| sito / | ok | HTTP 200 · 663 ms |
-| sito /idati | ok | HTTP 200 · 938 ms |
-| sito /osservatorio | ok | HTTP 200 · 166 ms |
-| sito /aggiudicazioni | ok | HTTP 200 · 211 ms |
-| sito /ilive | ok | HTTP 200 · 137 ms |
+| sito / | ok | HTTP 200 · 693 ms |
+| sito /idati | ok | HTTP 200 · 423 ms |
+| sito /osservatorio | ok | HTTP 200 · 169 ms |
+| sito /aggiudicazioni | ok | HTTP 200 · 139 ms |
+| sito /ilive | ok | HTTP 200 · 194 ms |
 | build sito = origine | ok | main.78aa7d24.js / main.78aa7d24.js |
-| qa/stato.json | ok | run 48646524705 · 2.1 h fa · 0C/0A |
-| QA recente (<8 h) | ok | 2.1 h |
+| qa/stato.json | ok | run 48646524705 · 2.4 h fa · 0C/0A |
+| QA recente (<8 h) | ok | 2.4 h |
 | QA senza critici | ok | 0 critici |
 | registrazione QA (audit interno) | n/v | non verificabile · run 48593529262 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-12-10T13:10:14Z) |
-| feed statistiche | ok | 319438 lotti · 0.2 h fa |
+| feed statistiche | ok | 319438 lotti · 0.1 h fa |
 | feed aggiudicazioni | ok | 21621 record |
 | esiti prezzi | ok | 7408 prezzi · [object Object] |
 | AI education | ok | 18 controlli · 18 ok |
-| AI/SEO /llms.txt | ok | HTTP 200 · 130 ms |
-| AI/SEO /robots.txt | ok | HTTP 200 · 41 ms |
-| AI/SEO /sitemap.xml | ok | HTTP 200 · 137 ms |
+| AI/SEO /llms.txt | ok | HTTP 200 · 161 ms |
+| AI/SEO /robots.txt | ok | HTTP 200 · 40 ms |
+| AI/SEO /sitemap.xml | ok | HTTP 200 · 96 ms |
 | traduzioni stato | ok | lingue 89 · 2026-12-10T17:04:23.701Z |
 | i18n fr | ok | 4217 chiavi |
 | PVP documenti | ok | 2 allegati |
 | iCARe chat | ok | HTTP 200 · 729 caratteri · listino 7.300 |
 | iCAReWall | **KO** | HTTP 200 · 0 messaggi |
 | voce TTS | ok | HTTP 200 |
-| posta: ultima scansione (<6 h) | ok | 0.2 h · 3 allarmi |
-| run QA cloud | ok | success · 2026-12-10T23:10:13Z |
-| run feed-sync | ok | success · 2026-12-10T23:08:36Z |
+| posta: ultima scansione (<6 h) | ok | 0 h · 3 allarmi |
+| run QA cloud | n/v | in corso · 2026-12-10T23:30:56Z |
+| run feed-sync | ok | success · 2026-12-10T23:25:11Z |
 | run traduzioni | ok | success · 2026-12-10T17:03:08Z |
 | run AI education | ok | success · 2026-12-10T19:34:34Z |
 | run esiti-sync | ok | success · 2026-12-10T20:15:15Z |
