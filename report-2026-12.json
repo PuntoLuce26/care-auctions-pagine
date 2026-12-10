@@ -2,56 +2,56 @@
  "versione": "CAReIndex 2026-W50",
  "mese": "2026-12",
  "etichetta": "dicembre 2026",
- "dataRiferimento": "2026-12-08",
- "generato": "2026-12-09T02:52:46.397Z",
+ "dataRiferimento": "2026-12-09",
+ "generato": "2026-12-10T02:05:13.093Z",
  "fonte": "PVP — Portale delle Vendite Pubbliche (Ministero della Giustizia) · Agenzia delle Entrate — OMI",
  "metodo": "Aggiudicazioni: solo vendite aggiudicate con prezzo finale pubblicato, sommate per data di vendita; nessun prezzo ricostruito. Sconto: mediana del ribasso tra prezzo base e offerta minima pubblicati sul medesimo lotto. Esiti: stati dichiarati dal PVP.",
  "stimato": "nulla: ogni numero è un conteggio o un rapporto tra dati pubblicati",
  "copertura": {
-  "esitiNelMese": 633,
-  "tribunaliNelMese": 59,
-  "giorniConEsiti": 7,
+  "esitiNelMese": 760,
+  "tribunaliNelMese": 60,
+  "giorniConEsiti": 8,
   "tribunaliTotaliArchivio": 108,
   "coperturaArchivio": {
    "dal": "2026-09-29",
-   "al": "2026-12-08",
-   "giorni": 63
+   "al": "2026-12-09",
+   "giorni": 64
   },
   "esclusi": {
-   "prezzoBase": 604,
+   "prezzoBase": 605,
    "senzaData": 0,
    "senzaPrezzo": 0,
    "altreFonti": 13647
   },
-  "lottiAttivi": 319053,
+  "lottiAttivi": 318811,
   "esitiMercato": {
-   "aggiudicate": 1976,
-   "deserte": 28354,
-   "sospese": 658,
-   "nonPubblicato": 292394
+   "aggiudicate": 1962,
+   "deserte": 28245,
+   "sospese": 673,
+   "nonPubblicato": 292204
   },
   "scartoBaseMinimaNazionale": {
    "medio": 20.2,
    "mediano": 25,
-   "lotti": 299523
+   "lotti": 299319
   }
  },
  "kpi": {
-  "aggiudicazioni": 633,
-  "incasso": 6039538,
-  "prezzoMedio": 9541,
-  "tribunali": 59
+  "aggiudicazioni": 760,
+  "incasso": 6725348,
+  "prezzoMedio": 8849,
+  "tribunali": 60
  },
  "settimane": {
   "2026-W49": 584,
-  "2026-W50": 49
+  "2026-W50": 176
  },
  "topTribunali": [
   {
    "tribunale": "MILANO",
-   "esiti": 62,
-   "incasso": 1240865,
-   "medio": 20014
+   "esiti": 65,
+   "incasso": 1241885,
+   "medio": 19106
   },
   {
    "tribunale": "REGGIO EMILIA",
@@ -64,6 +64,12 @@
    "esiti": 44,
    "incasso": 499317,
    "medio": 11348
+  },
+  {
+   "tribunale": "PISA",
+   "esiti": 5,
+   "incasso": 492600,
+   "medio": 98520
   },
   {
    "tribunale": "COMO",
@@ -90,22 +96,16 @@
    "medio": 12711
   },
   {
+   "tribunale": "LUCCA",
+   "esiti": 22,
+   "incasso": 188756,
+   "medio": 8580
+  },
+  {
    "tribunale": "BELLUNO",
    "esiti": 1,
    "incasso": 180000,
    "medio": 180000
-  },
-  {
-   "tribunale": "UDINE",
-   "esiti": 2,
-   "incasso": 175100,
-   "medio": 87550
-  },
-  {
-   "tribunale": "LUCCA",
-   "esiti": 19,
-   "incasso": 162231,
-   "medio": 8538
   }
  ],
  "giorni": [
@@ -135,7 +135,11 @@
   },
   {
    "giorno": "2026-12-08",
-   "esiti": 3
+   "esiti": 5
+  },
+  {
+   "giorno": "2026-12-09",
+   "esiti": 125
   }
  ]
 }
