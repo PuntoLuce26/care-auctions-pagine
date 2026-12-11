@@ -1,6 +1,6 @@
 # Stato CAReAuctions — ROSSO
 
-> 2026-12-11T14:56:15.167Z · 18 ok · 1 gialli · 5 rossi · 0 non verificabili
+> 2026-12-11T17:41:28.857Z · 18 ok · 1 gialli · 5 rossi · 0 non verificabili
 
 ## rotte
 
@@ -18,10 +18,10 @@
 
 ## feed
 
-- · **statistiche** — 5 min · 319547 lotti
-- X **world** — 41372 min · 33 paesi
+- · **statistiche** — 12 min · 319721 lotti
+- X **world** — 41537 min · 33 paesi
 - X **ricevute** — 410
-- X **san-pasquale-foto** — 41610 min · 37 foto
+- X **san-pasquale-foto** — 41775 min · 37 foto
 
 ## build
 
@@ -39,11 +39,11 @@
 
 ## qa
 
-- · **critici** — 0 · 6 controlli
+- · **critici** — 0 · 5 controlli
 
 ## mail
 
-- ! **allarmi** — 2 · 2026-12-11T14:31:08.540Z
+- ! **allarmi** — 2 · 2026-12-11T17:31:06.491Z
 
 ## sentinella
 
