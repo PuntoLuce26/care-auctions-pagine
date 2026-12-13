@@ -2,20 +2,20 @@
  "versione": "CAReIndex 2026-W50",
  "mese": "2026-12",
  "etichetta": "dicembre 2026",
- "dataRiferimento": "2026-12-11",
- "generato": "2026-12-12T02:51:27.326Z",
+ "dataRiferimento": "2026-12-12",
+ "generato": "2026-12-13T02:06:20.998Z",
  "fonte": "PVP — Portale delle Vendite Pubbliche (Ministero della Giustizia) · Agenzia delle Entrate — OMI",
  "metodo": "Aggiudicazioni: solo vendite aggiudicate con prezzo finale pubblicato, sommate per data di vendita; nessun prezzo ricostruito. Sconto: mediana del ribasso tra prezzo base e offerta minima pubblicati sul medesimo lotto. Esiti: stati dichiarati dal PVP.",
  "stimato": "nulla: ogni numero è un conteggio o un rapporto tra dati pubblicati",
  "copertura": {
-  "esitiNelMese": 1317,
-  "tribunaliNelMese": 72,
-  "giorniConEsiti": 10,
+  "esitiNelMese": 1322,
+  "tribunaliNelMese": 73,
+  "giorniConEsiti": 11,
   "tribunaliTotaliArchivio": 109,
   "coperturaArchivio": {
    "dal": "2026-09-29",
-   "al": "2026-12-11",
-   "giorni": 66
+   "al": "2026-12-12",
+   "giorni": 67
   },
   "esclusi": {
    "prezzoBase": 625,
@@ -23,28 +23,28 @@
    "senzaPrezzo": 0,
    "altreFonti": 13667
   },
-  "lottiAttivi": 319746,
+  "lottiAttivi": 319345,
   "esitiMercato": {
-   "aggiudicate": 2038,
-   "deserte": 28725,
-   "sospese": 693,
-   "nonPubblicato": 292652
+   "aggiudicate": 1946,
+   "deserte": 28458,
+   "sospese": 680,
+   "nonPubblicato": 292656
   },
   "scartoBaseMinimaNazionale": {
    "medio": 20.2,
    "mediano": 25,
-   "lotti": 300170
+   "lotti": 299818
   }
  },
  "kpi": {
-  "aggiudicazioni": 1317,
-  "incasso": 9734386,
-  "prezzoMedio": 7391,
-  "tribunali": 72
+  "aggiudicazioni": 1322,
+  "incasso": 9941317,
+  "prezzoMedio": 7520,
+  "tribunali": 73
  },
  "settimane": {
   "2026-W49": 584,
-  "2026-W50": 733
+  "2026-W50": 738
  },
  "topTribunali": [
   {
@@ -61,9 +61,9 @@
   },
   {
    "tribunale": "SIENA",
-   "esiti": 33,
-   "incasso": 641893,
-   "medio": 19451
+   "esiti": 34,
+   "incasso": 844893,
+   "medio": 24850
   },
   {
    "tribunale": "ROMA",
@@ -97,9 +97,9 @@
   },
   {
    "tribunale": "Non indicato",
-   "esiti": 71,
-   "incasso": 282080,
-   "medio": 3973
+   "esiti": 72,
+   "incasso": 283340,
+   "medio": 3935
   },
   {
    "tribunale": "UDINE",
@@ -147,7 +147,11 @@
   },
   {
    "giorno": "2026-12-11",
-   "esiti": 286
+   "esiti": 287
+  },
+  {
+   "giorno": "2026-12-12",
+   "esiti": 4
   }
  ]
 }
