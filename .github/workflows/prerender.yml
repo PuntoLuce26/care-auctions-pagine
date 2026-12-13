@@ -11,7 +11,10 @@ permissions:
   contents: write
 concurrency:
   group: prerender
-  cancel-in-progress: false
+  # 13/12/2026: ogni dispatch partiva DUE volte nello stesso secondo (22:23:29Z/30Z, 21:56:40Z/41Z, 21:43:53Z/54Z);
+  # con false il secondo giro restava in coda e cadeva su «Commit e push» (mail «Run failed» inutili).
+  # Con true una sola cattura sopravvive e le altre vengono CANCELLATE, non fallite.
+  cancel-in-progress: true
 jobs:
   snap:
     runs-on: ubuntu-latest
