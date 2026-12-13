@@ -1,6 +1,6 @@
 # Run GitHub — riassunto redatto
 
-> generato 2026-12-13T03:28:48.069Z · nessun segreto: filtro su token, email, IBAN, hash, percorsi.
+> generato 2026-12-13T04:04:00.141Z · nessun segreto: filtro su token, email, IBAN, hash, percorsi.
 
 ## care-auctions-pagine
 
