@@ -1,157 +1,157 @@
 {
- "generato": "2026-12-15T07:59:37.404Z",
+ "generato": "2026-12-15T08:34:50.142Z",
  "repos": {
   "care-auctions-pagine": {
    "runs": [
     {
      "workflow": "pages build and deployment",
-     "id": 49493004247,
-     "quando": "2026-12-15T07:59:33Z",
-     "esito": "pending"
+     "id": 49498745480,
+     "quando": "2026-12-15T08:34:49Z",
+     "esito": "queued"
     },
     {
-     "workflow": "pages build and deployment",
-     "id": 49492942844,
-     "quando": "2026-12-15T07:59:08Z",
-     "esito": "cancelled"
-    },
-    {
-     "workflow": "iCARe brain",
-     "id": 49492902569,
-     "quando": "2026-12-15T07:58:52Z",
+     "workflow": "feed-sync",
+     "id": 49498708791,
+     "quando": "2026-12-15T08:34:35Z",
      "esito": "in_progress"
     },
     {
-     "workflow": "canarino-api",
-     "id": 49492902566,
-     "quando": "2026-12-15T07:58:52Z",
+     "workflow": "verifica-it",
+     "id": 49498667159,
+     "quando": "2026-12-15T08:34:20Z",
      "esito": "success"
-    },
-    {
-     "workflow": "ai-sentinel",
-     "id": 49492902484,
-     "quando": "2026-12-15T07:58:52Z",
-     "esito": "in_progress"
-    },
-    {
-     "workflow": "residenziale-comune-mattina",
-     "id": 49492902443,
-     "quando": "2026-12-15T07:58:52Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "pages build and deployment",
-     "id": 49492893065,
-     "quando": "2026-12-15T07:58:48Z",
-     "esito": "cancelled"
-    },
-    {
-     "workflow": "qa-orchestra",
-     "id": 49492844478,
-     "quando": "2026-12-15T07:58:28Z",
-     "esito": "in_progress"
     },
     {
      "workflow": "Iscritti - solo numeri (redatto)",
-     "id": 49492844451,
-     "quando": "2026-12-15T07:58:28Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "Run GitHub - riassunto redatto",
-     "id": 49492844441,
-     "quando": "2026-12-15T07:58:28Z",
+     "id": 49498551635,
+     "quando": "2026-12-15T08:33:39Z",
      "esito": "in_progress"
     },
     {
-     "workflow": "feed-sync",
-     "id": 49492714935,
-     "quando": "2026-12-15T07:57:36Z",
-     "esito": "success"
+     "workflow": "Run GitHub - riassunto redatto",
+     "id": 49498551576,
+     "quando": "2026-12-15T08:33:39Z",
+     "esito": "in_progress"
+    },
+    {
+     "workflow": "qa-orchestra",
+     "id": 49498551483,
+     "quando": "2026-12-15T08:33:39Z",
+     "esito": "in_progress"
     },
     {
      "workflow": "qa",
-     "id": 49492352541,
-     "quando": "2026-12-15T07:55:12Z",
+     "id": 49497971890,
+     "quando": "2026-12-15T08:30:13Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "uptime-probe",
+     "id": 49497574418,
+     "quando": "2026-12-15T08:27:48Z",
      "esito": "success"
     },
     {
      "workflow": "pages build and deployment",
-     "id": 49492237395,
-     "quando": "2026-12-15T07:54:28Z",
+     "id": 49496973715,
+     "quando": "2026-12-15T08:24:06Z",
      "esito": "success"
     },
     {
      "workflow": "pages build and deployment",
-     "id": 49492209526,
-     "quando": "2026-12-15T07:54:17Z",
+     "id": 49496788058,
+     "quando": "2026-12-15T08:22:59Z",
      "esito": "cancelled"
     },
     {
      "workflow": "pages build and deployment",
-     "id": 49492165231,
-     "quando": "2026-12-15T07:53:59Z",
+     "id": 49496757036,
+     "quando": "2026-12-15T08:22:48Z",
+     "esito": "cancelled"
+    },
+    {
+     "workflow": "pages build and deployment",
+     "id": 49496733232,
+     "quando": "2026-12-15T08:22:39Z",
+     "esito": "cancelled"
+    },
+    {
+     "workflow": "pages build and deployment",
+     "id": 49496672130,
+     "quando": "2026-12-15T08:22:17Z",
      "esito": "cancelled"
     },
     {
      "workflow": "iCARe brain",
-     "id": 49492027997,
-     "quando": "2026-12-15T07:53:06Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "canarino-api",
-     "id": 49492027993,
-     "quando": "2026-12-15T07:53:06Z",
+     "id": 49496601849,
+     "quando": "2026-12-15T08:21:51Z",
      "esito": "success"
     },
     {
      "workflow": "residenziale-comune-mattina",
-     "id": 49492027960,
-     "quando": "2026-12-15T07:53:06Z",
+     "id": 49496601848,
+     "quando": "2026-12-15T08:21:51Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "canarino-api",
+     "id": 49496601847,
+     "quando": "2026-12-15T08:21:51Z",
      "esito": "success"
     },
     {
      "workflow": "ai-sentinel",
-     "id": 49492027901,
-     "quando": "2026-12-15T07:53:06Z",
+     "id": 49496601805,
+     "quando": "2026-12-15T08:21:51Z",
      "esito": "success"
     },
     {
      "workflow": "pages build and deployment",
-     "id": 49491827903,
-     "quando": "2026-12-15T07:51:48Z",
+     "id": 49496550761,
+     "quando": "2026-12-15T08:21:32Z",
      "esito": "cancelled"
     },
     {
-     "workflow": "feed-sync",
-     "id": 49491792705,
-     "quando": "2026-12-15T07:51:35Z",
-     "esito": "success"
-    },
-    {
      "workflow": "pages build and deployment",
-     "id": 49491781579,
-     "quando": "2026-12-15T07:51:30Z",
+     "id": 49496500605,
+     "quando": "2026-12-15T08:21:14Z",
      "esito": "cancelled"
     },
     {
      "workflow": "qa",
-     "id": 49491777882,
-     "quando": "2026-12-15T07:51:29Z",
+     "id": 49496448492,
+     "quando": "2026-12-15T08:20:54Z",
      "esito": "success"
     },
     {
      "workflow": "pages build and deployment",
-     "id": 49491738744,
-     "quando": "2026-12-15T07:51:13Z",
+     "id": 49496436917,
+     "quando": "2026-12-15T08:20:50Z",
      "esito": "cancelled"
     },
     {
-     "workflow": "pages build and deployment",
-     "id": 49491725781,
-     "quando": "2026-12-15T07:51:08Z",
+     "workflow": "residenziale-comune-mattina",
+     "id": 49496431892,
+     "quando": "2026-12-15T08:20:48Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "canarino-api",
+     "id": 49496431649,
+     "quando": "2026-12-15T08:20:48Z",
      "esito": "cancelled"
+    },
+    {
+     "workflow": "ai-sentinel",
+     "id": 49496431629,
+     "quando": "2026-12-15T08:20:48Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "iCARe brain",
+     "id": 49496431539,
+     "quando": "2026-12-15T08:20:48Z",
+     "esito": "success"
     }
    ]
   },
@@ -264,12 +264,6 @@
      "id": 49165717252,
      "quando": "2026-12-13T21:23:34Z",
      "esito": "success"
-    },
-    {
-     "workflow": "indicizzazione",
-     "id": 49157271562,
-     "quando": "2026-12-13T20:04:58Z",
-     "esito": "success"
     }
    ]
   },
@@ -291,6 +285,30 @@
   },
   "second-brain": {
    "runs": [
+    {
+     "workflow": "monitor-claude",
+     "id": 49498006678,
+     "quando": "2026-12-15T08:30:24Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "monitor-claude",
+     "id": 49497989291,
+     "quando": "2026-12-15T08:30:19Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "posta",
+     "id": 49497983966,
+     "quando": "2026-12-15T08:30:17Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "posta",
+     "id": 49493937815,
+     "quando": "2026-12-15T08:05:21Z",
+     "esito": "success"
+    },
     {
      "workflow": "posta",
      "id": 49490057226,
@@ -416,30 +434,6 @@
      "id": 49451123405,
      "quando": "2026-12-15T02:58:00Z",
      "esito": "success"
-    },
-    {
-     "workflow": "memoria",
-     "id": 49451119010,
-     "quando": "2026-12-15T02:57:58Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "monitor-claude",
-     "id": 49451073512,
-     "quando": "2026-12-15T02:57:36Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "monitor-claude",
-     "id": 49449321299,
-     "quando": "2026-12-15T02:44:55Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49448676559,
-     "quando": "2026-12-15T02:40:15Z",
-     "esito": "success"
     }
    ]
   }
@@ -447,7 +441,7 @@
  "numeri": {
   "url": "https://careauctions.co/numeri.json",
   "stato": 200,
-  "generato": "2026-12-15T07:59:40.569Z",
+  "generato": "2026-12-15T08:34:53.243Z",
   "aggiornato": "2026-12-15T07:58:33.634Z",
   "lotti": 318608,
   "asteOggi": 1430,
