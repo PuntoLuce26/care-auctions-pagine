@@ -1,14 +1,14 @@
 {
-  "eseguito": "2026-12-16T02:21:23.514Z",
+  "eseguito": "2026-12-16T17:15:55.441Z",
   "host": "careauctions.co",
   "endpoint": "https://api.indexnow.org/indexnow",
   "keyLocation": "https://careauctions.co/b2c9e4a7f3d15e6b8a0c4d2f6e8a1c3d.txt",
   "totale": 223,
   "verificate": 177,
   "selezionate": 177,
-  "inviate": 177,
+  "inviate": 0,
   "inviateOggi": 177,
-  "giaInviateOggi": 0,
+  "giaInviateOggi": 177,
   "storicoInvii": [
     {
       "eseguito": "2026-12-09T21:03:02.088Z",
@@ -67,23 +67,8 @@
       "scartate": 46
     }
   ],
-  "httpStatus": 200,
-  "risposte": [
-    {
-      "da": 1,
-      "a": 100,
-      "url": 100,
-      "status": 200,
-      "risposta": ""
-    },
-    {
-      "da": 101,
-      "a": 177,
-      "url": 77,
-      "status": 200,
-      "risposta": ""
-    }
-  ],
+  "httpStatus": null,
+  "risposte": [],
   "scartate": [
     {
       "url": "https://careauctions.co/aste-roma",
@@ -101,11 +86,6 @@
       "motivo": "canonica diversa (https://careauctions.co/case-asta-foggia/)"
     },
     {
-      "url": "https://careauctions.co/aste-perugia",
-      "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-perugia/)"
-    },
-    {
       "url": "https://careauctions.co/aste-palermo",
       "gruppo": "citta",
       "motivo": "canonica diversa (https://careauctions.co/case-asta-palermo/)"
@@ -116,19 +96,14 @@
       "motivo": "canonica diversa (https://careauctions.co/case-asta-napoli/)"
     },
     {
+      "url": "https://careauctions.co/aste-montalto-uffugo",
+      "gruppo": "citta",
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-montalto-uffugo/)"
+    },
+    {
       "url": "https://careauctions.co/aste-messina",
       "gruppo": "citta",
       "motivo": "canonica diversa (https://careauctions.co/case-asta-messina/)"
-    },
-    {
-      "url": "https://careauctions.co/aste-cosenza",
-      "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-cosenza/)"
-    },
-    {
-      "url": "https://careauctions.co/aste-rende",
-      "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-rende/)"
     },
     {
       "url": "https://careauctions.co/aste-catania",
@@ -136,9 +111,9 @@
       "motivo": "canonica diversa (https://careauctions.co/case-asta-catania/)"
     },
     {
-      "url": "https://careauctions.co/aste-montalto-uffugo",
+      "url": "https://careauctions.co/aste-catanzaro",
       "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-montalto-uffugo/)"
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-catanzaro/)"
     },
     {
       "url": "https://careauctions.co/aste-bari",
@@ -151,34 +126,24 @@
       "motivo": "canonica diversa (https://careauctions.co/case-asta-mascalucia/)"
     },
     {
+      "url": "https://careauctions.co/aste-perugia",
+      "gruppo": "citta",
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-perugia/)"
+    },
+    {
+      "url": "https://careauctions.co/aste-cosenza",
+      "gruppo": "citta",
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-cosenza/)"
+    },
+    {
       "url": "https://careauctions.co/aste-olbia",
       "gruppo": "citta",
       "motivo": "canonica diversa (https://careauctions.co/case-asta-olbia/)"
     },
     {
-      "url": "https://careauctions.co/aste-catanzaro",
+      "url": "https://careauctions.co/aste-rende",
       "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-catanzaro/)"
-    },
-    {
-      "url": "https://careauctions.co/aste-acireale",
-      "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-acireale/)"
-    },
-    {
-      "url": "https://careauctions.co/aste-genova",
-      "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-genova/)"
-    },
-    {
-      "url": "https://careauctions.co/aste-latina",
-      "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-latina/)"
-    },
-    {
-      "url": "https://careauctions.co/aste-milano",
-      "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-milano/)"
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-rende/)"
     },
     {
       "url": "https://careauctions.co/aste-recanati",
@@ -186,14 +151,14 @@
       "motivo": "canonica diversa (https://careauctions.co/case-asta-recanati/)"
     },
     {
-      "url": "https://careauctions.co/aste-caltanissetta",
+      "url": "https://careauctions.co/aste-latina",
       "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-caltanissetta/)"
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-latina/)"
     },
     {
-      "url": "https://careauctions.co/aste-torino",
+      "url": "https://careauctions.co/aste-genova",
       "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-torino/)"
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-genova/)"
     },
     {
       "url": "https://careauctions.co/aste-jesi",
@@ -201,24 +166,24 @@
       "motivo": "canonica diversa (https://careauctions.co/case-asta-jesi/)"
     },
     {
+      "url": "https://careauctions.co/aste-caltanissetta",
+      "gruppo": "citta",
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-caltanissetta/)"
+    },
+    {
+      "url": "https://careauctions.co/aste-milano",
+      "gruppo": "citta",
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-milano/)"
+    },
+    {
       "url": "https://careauctions.co/aste-piazza-armerina",
       "gruppo": "citta",
       "motivo": "canonica diversa (https://careauctions.co/case-asta-piazza-armerina/)"
     },
     {
-      "url": "https://careauctions.co/aste-cagliari",
+      "url": "https://careauctions.co/aste-torino",
       "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-cagliari/)"
-    },
-    {
-      "url": "https://careauctions.co/aste-guidonia-montecelio",
-      "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-guidonia-montecelio/)"
-    },
-    {
-      "url": "https://careauctions.co/aste-trapani",
-      "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-trapani/)"
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-torino/)"
     },
     {
       "url": "https://careauctions.co/aste-porto-empedocle",
@@ -226,9 +191,14 @@
       "motivo": "canonica diversa (https://careauctions.co/case-asta-porto-empedocle/)"
     },
     {
-      "url": "https://careauctions.co/aste-lamezia-terme",
+      "url": "https://careauctions.co/aste-cagliari",
       "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-lamezia-terme/)"
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-cagliari/)"
+    },
+    {
+      "url": "https://careauctions.co/aste-acireale",
+      "gruppo": "citta",
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-acireale/)"
     },
     {
       "url": "https://careauctions.co/aste-castellaneta",
@@ -236,14 +206,29 @@
       "motivo": "canonica diversa (https://careauctions.co/case-asta-castellaneta/)"
     },
     {
-      "url": "https://careauctions.co/aste-potenza",
+      "url": "https://careauctions.co/aste-riano",
       "gruppo": "citta",
-      "motivo": "canonica diversa (https://careauctions.co/case-asta-potenza/)"
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-riano/)"
+    },
+    {
+      "url": "https://careauctions.co/aste-bitonto",
+      "gruppo": "citta",
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-bitonto/)"
     },
     {
       "url": "https://careauctions.co/aste-siracusa",
       "gruppo": "citta",
       "motivo": "canonica diversa (https://careauctions.co/case-asta-siracusa/)"
+    },
+    {
+      "url": "https://careauctions.co/aste-potenza",
+      "gruppo": "citta",
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-potenza/)"
+    },
+    {
+      "url": "https://careauctions.co/aste-modena",
+      "gruppo": "citta",
+      "motivo": "canonica diversa (https://careauctions.co/case-asta-modena/)"
     },
     {
       "url": "https://careauctions.co/fatti",
