@@ -1,5 +1,5 @@
 # Radar X — 2026-12-16
-> sola lettura · 23 post · 1 occasioni · costo 0.033 $ (Apify 0.006 + Grok 0.027)
+> sola lettura · 22 post · 0 occasioni · costo 0.032 $ (Apify 0.006 + Grok 0.026)
 
 - **@AnsaToscana** · no · Notizia di cronaca su dipinto rubato
   Ritrovato dipinto rubato nel 1985 a Firenze, stava per essere venduto all'asta. Trafugato da chiesa S.Ambrogio, sequestrato in casa d'aste a Prato, du
@@ -10,16 +10,16 @@
 - **@AD_italia** · no · Asta immobiliare negli USA
   Attualmente quotata 160 milioni di dollari, Villa Firenze, la casa più costosa ed esclusiva di Beverly Hills, sarà messa all’asta il 26 di gennaio. ht
   https://x.com/AD_italia/status/1530555397584592897
-- **@Agenzia_Ansa** · no · Asta di bacchetta da direttore
+- **@Agenzia_Ansa** · no · Asta di bacchetta da direttore d’orchestra
   Una bacchetta da direttore d'orchestra in ebano, madreperla e avorio con placche d'argento, appartenuta a Gioachino Rossini sarà messa all'asta online
   https://x.com/Agenzia_Ansa/status/1382585748726104064
-- **@Daniele_Manca** · no · Asta di opera d’arte
+- **@Daniele_Manca** · no · Asta di quadro di Botticelli
   Botticelli record da 80 milioni di dollari, la casa d’aste Sotheby’s annuncia che nel gennaio 2021 va all’asta un ritratto di Alessandro di Mariano di
   https://x.com/Daniele_Manca/status/1310457402756653057
 - **@baccoperbaccoit** · no · Asta di bottiglie di vino
   📷 All'asta 2500 bottiglie di Pinchiorri. Il patron Giorgio: “Le ho baciate e ho pianto” #Firenze #EnotecaPinchiorri Una straordinaria asta di vini pr
   https://x.com/baccoperbaccoit/status/1298510241701781505
-- **@rep_firenze** · no · Cronaca tragica su tentato suicidio
+- **@rep_firenze** · no · Cronaca nera (tentato suicidio)
   Casa all'asta, donna si taglia le vene in tribunale a Siena https://t.co/OZvmpYjuQL
   https://x.com/rep_firenze/status/938033357824311298
 - **@rep_firenze** · no · Cronaca su benefattore che compra casa
