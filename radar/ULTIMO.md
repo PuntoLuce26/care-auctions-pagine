@@ -1,39 +1,39 @@
-# Radar X — 2026-12-15
-> sola lettura · 23 post · 1 occasioni · costo 0.039 $ (Apify 0.009 + Grok 0.030)
+# Radar X — 2026-12-16
+> sola lettura · 23 post · 1 occasioni · costo 0.033 $ (Apify 0.006 + Grok 0.027)
 
-- **@AnnaritaNinni** · no · Post romantico su Napoli e cibo, nessun legame aste immobiliari.
-  @anteranet 👏👏👏👏👏👏👏👏👏👏👏 Mi sono innamorata di Napoli senza esserci mai stata... E magari, trovassi un ristoratore napoletano che mi abbracci
-  https://x.com/AnnaritaNinni/status/2132244574739243358
-- **@Genesy777** · **occasione** · Parla esplicitamente di comprare casa all'asta per rivenderla.
-  @Demphio Oppure devi fare abbastanza soldi da cercare di comprare una casa all'asta con la speranza che non abbia problemi e rivenderla a quasi il dop
-  https://x.com/Genesy777/status/2130585859564933416
-- **@AnsaToscana** · no · Cronaca di opera d'arte rubata e sequestrata all'asta.
+- **@AnsaToscana** · no · Notizia di cronaca su dipinto rubato
   Ritrovato dipinto rubato nel 1985 a Firenze, stava per essere venduto all'asta. Trafugato da chiesa S.Ambrogio, sequestrato in casa d'aste a Prato, du
   https://x.com/AnsaToscana/status/2125965843154547172
-- **@AD_italia** · no · Asta immobiliare di lusso negli USA (Beverly Hills).
+- **@AD_italia** · no · Asta immobiliare negli USA
   Attualmente quotata 160 milioni di dollari, Villa Firenze, la casa più costosa ed esclusiva di Beverly Hills, sarà messa all’asta il 26 di gennaio. ht
   https://x.com/AD_italia/status/1621478692613492737
-- **@AD_italia** · no · Doppio post su asta villa di lusso negli Stati Uniti.
+- **@AD_italia** · no · Asta immobiliare negli USA
   Attualmente quotata 160 milioni di dollari, Villa Firenze, la casa più costosa ed esclusiva di Beverly Hills, sarà messa all’asta il 26 di gennaio. ht
   https://x.com/AD_italia/status/1530555397584592897
-- **@Agenzia_Ansa** · no · Asta di bacchetta di Rossini, oggetto da collezione.
+- **@Agenzia_Ansa** · no · Asta di bacchetta da direttore
   Una bacchetta da direttore d'orchestra in ebano, madreperla e avorio con placche d'argento, appartenuta a Gioachino Rossini sarà messa all'asta online
   https://x.com/Agenzia_Ansa/status/1382585748726104064
-- **@Daniele_Manca** · no · Asta di quadro di Botticelli da 80 milioni.
+- **@Daniele_Manca** · no · Asta di opera d’arte
   Botticelli record da 80 milioni di dollari, la casa d’aste Sotheby’s annuncia che nel gennaio 2021 va all’asta un ritratto di Alessandro di Mariano di
   https://x.com/Daniele_Manca/status/1310457402756653057
-- **@baccoperbaccoit** · no · Asta di 2500 bottiglie di vino pregiato a Londra.
+- **@baccoperbaccoit** · no · Asta di bottiglie di vino
   📷 All'asta 2500 bottiglie di Pinchiorri. Il patron Giorgio: “Le ho baciate e ho pianto” #Firenze #EnotecaPinchiorri Una straordinaria asta di vini pr
   https://x.com/baccoperbaccoit/status/1298510241701781505
-- **@rep_firenze** · no · Cronaca di tentato suicidio in tribunale per casa all'asta.
+- **@rep_firenze** · no · Cronaca tragica su tentato suicidio
   Casa all'asta, donna si taglia le vene in tribunale a Siena https://t.co/OZvmpYjuQL
   https://x.com/rep_firenze/status/938033357824311298
-- **@rep_firenze** · no · Cronaca: benefattore compra casa all'asta per disabile.
+- **@rep_firenze** · no · Cronaca su benefattore che compra casa
   Livorno, disabile rischia di perdere la casa all'asta ma un benefattore la compra e gliela restituisce https://t.co/QOK5gQcFFT
   https://x.com/rep_firenze/status/879406368481878016
-- **@rep_firenze** · no · Doppio del post 10 (cronaca benefattore).
+- **@rep_firenze** · no · Cronaca su benefattore che compra casa
   Livorno, disabile rischia di perdere la casa all'asta ma un benefattore la compra e gliela restituisce https://t.co/HVq6XbLYjj
   https://x.com/rep_firenze/status/879330336047382528
-- **@rep_firenze** · no · Triplo del post 10 (cronaca benefattore).
+- **@rep_firenze** · no · Cronaca su benefattore che compra casa
   Livorno, disabile rischia di perdere la casa all'asta ma un benefattore la compra e gliela restituisce https://t.co/SVZE8mzO3b
   https://x.com/rep_firenze/status/879328476544647168
+- **@qnazionale** · no · Articolo politico su SalvaBanche
+  Il #SalvaBanche consente agli istituti di credito di mettere all’asta la casa del debitore in tempi brevi https://t.co/xvvJRzabLG
+  https://x.com/qnazionale/status/851440391106818049
+- **@it_immobiliare** · no · Annuncio generico di asta comunale
+  Comune di Firenze: all’asta il complesso immobiliare in via Lorenzini... #casa #vendere #affittare https://t.co/X76xBI85HM
+  https://x.com/it_immobiliare/status/850660284729622528
