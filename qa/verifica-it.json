@@ -1,6 +1,6 @@
 {
-  "generato": "2026-12-16T15:19:29Z",
-  "stato": "anomalia",
+  "generato": "2026-12-16T22:38:32Z",
+  "stato": "ok",
   "indirizzi": [
     {
       "url": "http://careauctions.it/",
@@ -10,15 +10,15 @@
     },
     {
       "url": "https://careauctions.it/",
-      "http": null,
-      "location": null,
-      "esito": "tls-pending"
+      "http": 301,
+      "location": "https://careauctions.co/",
+      "esito": "ok"
     },
     {
       "url": "http://www.careauctions.it/",
-      "http": null,
-      "location": null,
-      "esito": "anomalia"
+      "http": 301,
+      "location": "https://www.careauctions.it/",
+      "esito": "ok"
     },
     {
       "url": "https://www.careauctions.it/",
@@ -27,5 +27,5 @@
       "esito": "ok"
     }
   ],
-  "note": "Anomalia su: http://www.careauctions.it/."
+  "note": "Tutti e 4 gli indirizzi arrivano su https://careauctions.co (max 2 salti)."
 }
