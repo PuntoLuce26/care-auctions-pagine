@@ -217,6 +217,11 @@ function verdetto(A, B) {
 // 29/11/2026 — CURA (b): non si dichiara più un pin su un autobuild datato (morto: il repo
 // BtbN/FFmpeg-Builds è diventato FFmpeg-Builds/FFmpeg-Builds e le release autobuild-<data>
 // vengono potate → 404). L'esecutore A usa l'ALIAS STABILE `latest` con nome asset fisso.
+// 16/12/2026 — MISURATO: `latest` viene RIPUBBLICATO ogni giorno (asset caricati 15:27:52–
+// 15:29:05Z, release pubblicata 15:29:41Z) e il giro delle 15:13:49Z è morto con curl 22 su
+// un nome asset che oggi risponde 200: il nome NON è cambiato, mancava l'asset durante la
+// ripubblicazione. Il workflow ripiega sull'API `releases/latest` se `latest` risponde 404;
+// il PIN resta l'alias n8.1 (la versione esatta si REGISTRA in versioneA).
 // Poiché `latest` cambia contenuto, la parità NON si dimostra col sha del tarball ma con le
 // VERSIONI dichiarate da entrambi gli esecutori (versioneA / versioneB in questo record).
 const PIN = {
@@ -225,7 +230,7 @@ const PIN = {
   sha256: null,
   dove: 'rete-doppio-esecutore.yml (A) + care-workers/esecutore-b/Dockerfile (B)',
   checksum:
-    'nessun checksum del tarball (l alias latest cambia): la prova di parità è versioneA === versioneB nel record',
+    'nessun checksum del tarball (l alias latest cambia): la prova di parità è versioneA === versioneB nel record; se latest risponde 404 il workflow usa l asset n8.1 dell API releases/latest',
 };
 
 // Dalla riga intera (`ffmpeg version X Copyright ...`) si tiene il solo token di
@@ -262,8 +267,12 @@ function leggiParita(A, B) {
       dove: PIN.dove,
       verificato: PIN.checksum,
       rispettato: {
-        A: /^ffmpeg version n8\.1/.test(String(versioneA || '')),
-        B: /^ffmpeg version n8\.1/.test(String(versioneB || '')),
+        // `versioneA/B` sono il TOKEN già normalizzato (es. n8.1.4-41-gffe6cbcbb3-20261216):
+        // il prefisso `ffmpeg version` è stato tolto da versioneNormalizzata. Il vecchio
+        // test /^ffmpeg version n8\.1/ dava sempre false e dichiarava "pin non rispettato"
+        // anche su una build n8.1 regolare (16/12/2026). Si verifica sul token vero.
+        A: /^n8\.1(?:[.-]|$)/.test(String(versioneA || '')),
+        B: /^n8\.1(?:[.-]|$)/.test(String(versioneB || '')),
         paritaAB: versioneA === versioneB,
       },
     },
