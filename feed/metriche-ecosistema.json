@@ -1,22 +1,22 @@
 {
-  "generatoIl": "2026-12-16T16:07:39.788Z",
+  "generatoIl": "2026-12-17T11:47:16.945Z",
   "workflow": "metriche-ecosistema.yml",
   "regola": "un dato assente è non_misurato, mai stimato",
   "metriche": {
     "traffico": {
       "valore": {
-        "oggi": 3828,
-        "uv_oggi": 2458,
-        "ultimi7g": 75486,
-        "uv_7g": 34749,
-        "ultimi30g": 346116,
-        "bot7g": 44047,
-        "bot30g": 155147
+        "oggi": 3611,
+        "uv_oggi": 4140,
+        "ultimi7g": 59316,
+        "uv_7g": 37519,
+        "ultimi30g": 348948,
+        "bot7g": 43845,
+        "bot30g": 151681
       },
       "unita": "visualizzazioni (pageview)",
       "stato": "parziale",
       "fonte": "KV STATS — chiavi pv: e bt: (edge)",
-      "aggiornato": "2026-12-16T16:07:39.788Z",
+      "aggiornato": "2026-12-17T11:47:16.945Z",
       "copertura": "7/7 giorni con dato; 30/30",
       "nota": "Pageview, non utenti unici. Il feed visite-rum risponde 403: la fonte vera è il KV dell'edge. Bot contati a parte."
     },
@@ -25,35 +25,35 @@
       "unita": "EUR",
       "stato": "misurato_riservato",
       "fonte": "KV TRAFFICO torre:cassa",
-      "aggiornato": "2026-12-16T16:07:39.788Z",
+      "aggiornato": "2026-12-17T11:47:16.945Z",
       "nota": "Valore disponibile nel cruscotto interno (R2 privato), non pubblicato."
     },
     "uptime_sli": {
       "valore": {
         "sito_http": 200,
-        "ttfb_sito_ms": 295,
-        "ttfb_origine_ms": 349,
+        "ttfb_sito_ms": 161,
+        "ttfb_origine_ms": 223,
         "qa_7g_eseguiti_pct": 99.8,
-        "qa_7g_grezzo_pct": 95.9,
-        "qa_7g_success": 493,
+        "qa_7g_grezzo_pct": 96,
+        "qa_7g_success": 505,
         "qa_7g_failure": 1,
         "qa_7g_cancelled": 20,
         "qa_summary": {
           "critical": 0,
           "high": 0,
-          "medium": 1,
+          "medium": 0,
           "low": 4,
-          "total": 5
+          "total": 4
         },
-        "qa_generated_at": "2026-12-16T13:55:35.172Z",
+        "qa_generated_at": "2026-12-17T10:22:31.499Z",
         "uptime_7g_pct": 100,
-        "uptime_checks_7g": 11,
-        "uptime_ok_7g": 11
+        "uptime_checks_7g": 13,
+        "uptime_ok_7g": 13
       },
       "unita": "stato / ms / %",
       "stato": "parziale",
       "fonte": "R2 stato/qa + stato/perf + probe HTTP",
-      "aggiornato": "2026-12-16T16:07:39.788Z",
+      "aggiornato": "2026-12-17T11:47:16.945Z",
       "copertura": "QA 7 giorni + probe singolo; uptime continuo non misurato",
       "nota": "Il tasso QA buono è quello sui run eseguiti (cancellati esclusi). Uptime/SLI continuo non è strumentato."
     },
@@ -66,7 +66,7 @@
       "unita": "tribunali",
       "stato": "parziale",
       "fonte": "feed esiti-monitor.json + tribunali.json",
-      "aggiornato": "2026-12-16T16:07:39.788Z",
+      "aggiornato": "2026-12-17T11:47:16.945Z",
       "copertura": "109/147",
       "nota": "Copertura dei tribunali con almeno un esito pubblicato; non è copertura di tutti i lotti."
     },
@@ -77,14 +77,14 @@
         "pratiche_reali": 1,
         "pratiche_test": 3,
         "pratiche_7g": 0,
-        "visitatori_unici_7g": 34749,
+        "visitatori_unici_7g": 37519,
         "tasso_7g_pct": 0
       },
       "unita": "conteggi / %",
       "stato": "misurato",
       "fonte": "KV TRAFFICO — utente: e pratica: (timestamp creataAt) + KV STATS uv:",
-      "aggiornato": "2026-12-16T16:07:39.788Z",
-      "copertura": "1 account, 4 pratiche (1 reali, 3 test), 34749 visitatori unici",
+      "aggiornato": "2026-12-17T11:47:16.945Z",
+      "copertura": "1 account, 4 pratiche (1 reali, 3 test), 37519 visitatori unici",
       "nota": "Tasso aggregato: pratiche reali ultimi 7 giorni / visitatori unici 7 giorni. Non è attribuzione per singola visita. Zero pratiche reali = 0,00%, non un numero inventato."
     },
     "churn": {
@@ -95,7 +95,7 @@
       "unita": "%",
       "stato": "parziale",
       "fonte": "KV TRAFFICO — abbonamento:",
-      "aggiornato": "2026-12-16T16:07:39.788Z",
+      "aggiornato": "2026-12-17T11:47:16.945Z",
       "copertura": "0 abbonamenti",
       "nota": "Nessun abbonamento attivo: il churn non è applicabile (0/0), non è 0%."
     },
@@ -107,7 +107,7 @@
       "unita": "punti",
       "stato": "non_misurato",
       "fonte": "KV STATS — nps: (survey /nps)",
-      "aggiornato": "2026-12-16T16:07:39.788Z",
+      "aggiornato": "2026-12-17T11:47:16.945Z",
       "copertura": "0 risposte",
       "nota": "Lo strumento è attivo su https://careauctions.co/nps: il numero arriva con la prima risposta."
     },
@@ -120,7 +120,7 @@
       "unita": "EUR",
       "stato": "non_misurato",
       "fonte": "KV TRAFFICO — spesa:marketing:",
-      "aggiornato": "2026-12-16T16:07:39.788Z",
+      "aggiornato": "2026-12-17T11:47:16.945Z",
       "copertura": "0 voci di spesa",
       "nota": "Manca la spesa marketing (o i lead): il CAC non è calcolabile. Non invento un denominatore."
     }
