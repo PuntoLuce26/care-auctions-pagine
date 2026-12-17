@@ -4,14 +4,14 @@
   "canaryNota": "valore di riconoscimento della copia dei dati",
   "titolo": "Crediti fiscali",
   "sottotitolo": "Crediti d'imposta e tributari ceduti nelle procedure concorsuali (dati veri dal PVP)",
-  "generatoIl": "2026-12-16T15:29:40.932Z",
-  "aggiornato": "2026-12-16",
+  "generatoIl": "2026-12-17T11:05:16.772Z",
+  "aggiornato": "2026-12-17",
   "fonte": "PVP — Portale delle Vendite Pubbliche, Ministero della Giustizia (pvp.giustizia.it)",
   "query": "tipoLotto=VALORI-CREDITI (filtro locale: crediti fiscali)",
   "licenza": "Dati pubblici del PVP (Portale delle Vendite Pubbliche, Ministero della Giustizia). Riuso consentito per finalità informative con citazione della fonte; nessun dato personale oltre a quanto già pubblico nel bando.",
   "metodo": "Crediti fiscali = lotti con categoria credito il cui bando cita credito d'imposta, superbonus/bonus edilizi, IVA, IRES/IRAP, crediti tributari o erario. Il sottotipo è letto dal testo pubblico del bando con regole dichiarate e ordinate; se nessuna regola combacia il lotto resta \"fiscale-generico\". Valore nominale solo se scritto nel bando. Nessun importo stimato.",
   "totale": 386,
-  "dichiaratoPVP": 1095,
+  "dichiaratoPVP": 1096,
   "fiscaliNelPvp": 389,
   "esclusi": {
    "categoria-non-credito": 3
@@ -25,9 +25,9 @@
    "ires-irap": 11
   },
   "perStato": {
-   "conclusa-esito-non-pubblicato": 306,
+   "conclusa-esito-non-pubblicato": 311,
    "deserta": 37,
-   "in-programma": 32,
+   "in-programma": 27,
    "aggiudicata": 9,
    "sospesa": 2
   },
@@ -67,7 +67,7 @@
   "sommaPrezzoBase": 64095878,
   "sommaValoreNominaleDichiarato": 27670054,
   "freschezza": {
-   "ultimaRaccolta": "2026-12-16",
+   "ultimaRaccolta": "2026-12-17",
    "dataLottoPiuRecente": "2027-02-19",
    "dataLottoPiuVecchio": "2024-01-09"
   },
