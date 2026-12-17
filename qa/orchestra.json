@@ -1,5 +1,5 @@
 {
-  "generato": "2026-12-17T13:41:40.577Z",
+  "generato": "2026-12-17T13:45:11.792Z",
   "esito": "TUTTO OK",
   "sintesi": "30 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 1 non verificabili",
   "sito": "main.ee6ab73c.js",
@@ -9,35 +9,35 @@
     {
       "nome": "sito /",
       "ok": true,
-      "dettaglio": "HTTP 200 · 663 ms",
+      "dettaglio": "HTTP 200 · 364 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /idati",
       "ok": true,
-      "dettaglio": "HTTP 200 · 276 ms",
+      "dettaglio": "HTTP 200 · 380 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /osservatorio",
       "ok": true,
-      "dettaglio": "HTTP 200 · 214 ms",
+      "dettaglio": "HTTP 200 · 175 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /aggiudicazioni",
       "ok": true,
-      "dettaglio": "HTTP 200 · 178 ms",
+      "dettaglio": "HTTP 200 · 144 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /ilive",
       "ok": true,
-      "dettaglio": "HTTP 200 · 133 ms",
+      "dettaglio": "HTTP 200 · 171 ms",
       "gravita": "alta",
       "skip": false
     },
@@ -51,14 +51,14 @@
     {
       "nome": "qa/stato.json",
       "ok": true,
-      "dettaglio": "run 50065300913 · 0 h fa · 0C/0A",
+      "dettaglio": "run 50065300913 · 0.1 h fa · 0C/0A",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "QA recente (<8 h)",
       "ok": true,
-      "dettaglio": "0 h",
+      "dettaglio": "0.1 h",
       "gravita": "media",
       "skip": false
     },
@@ -107,21 +107,21 @@
     {
       "nome": "AI/SEO /llms.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 40 ms",
+      "dettaglio": "HTTP 200 · 131 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /robots.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 26 ms",
+      "dettaglio": "HTTP 200 · 33 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /sitemap.xml",
       "ok": true,
-      "dettaglio": "HTTP 200 · 402 ms",
+      "dettaglio": "HTTP 200 · 171 ms",
       "gravita": "media",
       "skip": false
     },
@@ -170,7 +170,7 @@
     {
       "nome": "posta: ultima scansione (<6 h)",
       "ok": true,
-      "dettaglio": "0.3 h · 0 allarmi",
+      "dettaglio": "0.4 h · 0 allarmi",
       "gravita": "media",
       "skip": false
     },
@@ -184,7 +184,7 @@
     {
       "nome": "run feed-sync",
       "ok": false,
-      "dettaglio": "in corso · 2026-12-17T13:41:35Z",
+      "dettaglio": "in corso · 2026-12-17T13:44:37Z",
       "gravita": "bassa",
       "skip": true
     },
