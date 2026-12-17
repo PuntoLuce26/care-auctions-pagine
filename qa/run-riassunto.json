@@ -1,162 +1,168 @@
 {
- "generato": "2026-12-17T06:56:20.845Z",
+ "generato": "2026-12-17T08:34:05.307Z",
  "repos": {
   "care-auctions-pagine": {
    "runs": [
     {
-     "workflow": "pages build and deployment",
-     "id": 49996215360,
-     "quando": "2026-12-17T06:56:15Z",
-     "esito": "queued"
-    },
-    {
-     "workflow": "pages build and deployment",
-     "id": 49996206445,
-     "quando": "2026-12-17T06:56:11Z",
-     "esito": "cancelled"
-    },
-    {
-     "workflow": "pages build and deployment",
-     "id": 49996193439,
-     "quando": "2026-12-17T06:56:06Z",
-     "esito": "cancelled"
-    },
-    {
-     "workflow": "pages build and deployment",
-     "id": 49996176643,
-     "quando": "2026-12-17T06:55:58Z",
-     "esito": "cancelled"
-    },
-    {
-     "workflow": "guardiano-proprieta",
-     "id": 49996160341,
-     "quando": "2026-12-17T06:55:51Z",
-     "esito": "in_progress"
-    },
-    {
-     "workflow": "pages build and deployment",
-     "id": 49996158431,
-     "quando": "2026-12-17T06:55:50Z",
-     "esito": "cancelled"
-    },
-    {
-     "workflow": "Iscritti - solo numeri (redatto)",
-     "id": 49996139284,
-     "quando": "2026-12-17T06:55:41Z",
+     "workflow": "feed-sync",
+     "id": 50011276456,
+     "quando": "2026-12-17T08:33:35Z",
      "esito": "in_progress"
     },
     {
      "workflow": "qa-orchestra",
-     "id": 49996139280,
-     "quando": "2026-12-17T06:55:41Z",
+     "id": 50011236367,
+     "quando": "2026-12-17T08:33:21Z",
      "esito": "in_progress"
     },
     {
      "workflow": "Run GitHub - riassunto redatto",
-     "id": 49996139165,
-     "quando": "2026-12-17T06:55:41Z",
+     "id": 50011236343,
+     "quando": "2026-12-17T08:33:21Z",
+     "esito": "in_progress"
+    },
+    {
+     "workflow": "Iscritti - solo numeri (redatto)",
+     "id": 50011236308,
+     "quando": "2026-12-17T08:33:21Z",
      "esito": "in_progress"
     },
     {
      "workflow": "pages build and deployment",
-     "id": 49996131860,
-     "quando": "2026-12-17T06:55:38Z",
+     "id": 50011119317,
+     "quando": "2026-12-17T08:32:40Z",
+     "esito": "in_progress"
+    },
+    {
+     "workflow": "pages build and deployment",
+     "id": 50011095156,
+     "quando": "2026-12-17T08:32:31Z",
      "esito": "cancelled"
     },
     {
-     "workflow": "residenziale-comune-mattina",
-     "id": 49996080168,
-     "quando": "2026-12-17T06:55:15Z",
+     "workflow": "pages build and deployment",
+     "id": 50011078687,
+     "quando": "2026-12-17T08:32:25Z",
+     "esito": "cancelled"
+    },
+    {
+     "workflow": "canarino-api",
+     "id": 50010954419,
+     "quando": "2026-12-17T08:31:43Z",
      "esito": "success"
     },
     {
      "workflow": "ai-sentinel",
-     "id": 49996079766,
-     "quando": "2026-12-17T06:55:15Z",
+     "id": 50010954412,
+     "quando": "2026-12-17T08:31:43Z",
      "esito": "success"
     },
     {
-     "workflow": "canarino-api",
-     "id": 49996079750,
-     "quando": "2026-12-17T06:55:15Z",
+     "workflow": "residenziale-comune-mattina",
+     "id": 50010954205,
+     "quando": "2026-12-17T08:31:42Z",
      "esito": "success"
     },
     {
      "workflow": "iCARe brain",
-     "id": 49996079736,
-     "quando": "2026-12-17T06:55:15Z",
+     "id": 50010954138,
+     "quando": "2026-12-17T08:31:42Z",
      "esito": "success"
     },
     {
-     "workflow": "stato-unico",
-     "id": 49996076102,
-     "quando": "2026-12-17T06:55:14Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "feed-sync",
-     "id": 49996069299,
-     "quando": "2026-12-17T06:55:11Z",
-     "esito": "pending"
-    },
-    {
-     "workflow": "verifica-pubblicazione",
-     "id": 49996019495,
-     "quando": "2026-12-17T06:54:50Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "shell-refresh",
-     "id": 49995935351,
-     "quando": "2026-12-17T06:54:13Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "feed-sync",
-     "id": 49994874725,
-     "quando": "2026-12-17T06:46:39Z",
-     "esito": "cancelled"
-    },
-    {
-     "workflow": "feed-sync",
-     "id": 49994455717,
-     "quando": "2026-12-17T06:43:46Z",
+     "workflow": "qa",
+     "id": 50010870366,
+     "quando": "2026-12-17T08:31:12Z",
      "esito": "in_progress"
     },
     {
-     "workflow": "guardiano-proprieta",
-     "id": 49994236222,
-     "quando": "2026-12-17T06:42:15Z",
+     "workflow": "feed-sync",
+     "id": 50010756663,
+     "quando": "2026-12-17T08:30:34Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "mail-qa",
+     "id": 50010695216,
+     "quando": "2026-12-17T08:30:15Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "qa",
+     "id": 50010689299,
+     "quando": "2026-12-17T08:30:13Z",
      "esito": "success"
     },
     {
      "workflow": "pages build and deployment",
-     "id": 49994235137,
-     "quando": "2026-12-17T06:42:14Z",
+     "id": 50010488688,
+     "quando": "2026-12-17T08:29:01Z",
      "esito": "success"
     },
     {
      "workflow": "pages build and deployment",
-     "id": 49993024271,
-     "quando": "2026-12-17T06:33:44Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "pages build and deployment",
-     "id": 49992975017,
-     "quando": "2026-12-17T06:33:24Z",
+     "id": 50010446600,
+     "quando": "2026-12-17T08:28:46Z",
      "esito": "cancelled"
     },
     {
      "workflow": "pages build and deployment",
-     "id": 49992960696,
-     "quando": "2026-12-17T06:33:18Z",
+     "id": 50010412822,
+     "quando": "2026-12-17T08:28:34Z",
      "esito": "cancelled"
+    },
+    {
+     "workflow": "canarino-api",
+     "id": 50010304071,
+     "quando": "2026-12-17T08:27:54Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "iCARe brain",
+     "id": 50010304051,
+     "quando": "2026-12-17T08:27:54Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "residenziale-comune-mattina",
+     "id": 50010303878,
+     "quando": "2026-12-17T08:27:54Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "ai-sentinel",
+     "id": 50010303749,
+     "quando": "2026-12-17T08:27:54Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "pages build and deployment",
+     "id": 50010296012,
+     "quando": "2026-12-17T08:27:51Z",
+     "esito": "cancelled"
+    },
+    {
+     "workflow": "feed-sync",
+     "id": 50010091410,
+     "quando": "2026-12-17T08:26:36Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "pages build and deployment",
+     "id": 50009605210,
+     "quando": "2026-12-17T08:23:41Z",
+     "esito": "success"
     }
    ]
   },
   "green": {
    "runs": [
+    {
+     "workflow": "Posta SAM bidirezionale",
+     "id": 50002285850,
+     "quando": "2026-12-17T07:36:52Z",
+     "esito": "success"
+    },
     {
      "workflow": "green",
      "id": 49982745655,
@@ -300,17 +306,17 @@
      "id": 49699699840,
      "quando": "2026-12-16T02:14:15Z",
      "esito": "success"
-    },
-    {
-     "workflow": "indicizzazione",
-     "id": 49692243915,
-     "quando": "2026-12-16T01:23:04Z",
-     "esito": "success"
     }
    ]
   },
   "care-workers": {
    "runs": [
+    {
+     "workflow": "veglia-append",
+     "id": 49997625965,
+     "quando": "2026-12-17T07:05:53Z",
+     "esito": "success"
+    },
     {
      "workflow": "veglia-append",
      "id": 49946770497,
@@ -339,6 +345,120 @@
   },
   "second-brain": {
    "runs": [
+    {
+     "workflow": "posta",
+     "id": 50009864427,
+     "quando": "2026-12-17T08:25:15Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "canale-mail",
+     "id": 50008880353,
+     "quando": "2026-12-17T08:19:22Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "memoria",
+     "id": 50008591506,
+     "quando": "2026-12-17T08:17:36Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "memoria",
+     "id": 50008581531,
+     "quando": "2026-12-17T08:17:32Z",
+     "esito": "cancelled"
+    },
+    {
+     "workflow": "memoria",
+     "id": 50008570031,
+     "quando": "2026-12-17T08:17:27Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "posta",
+     "id": 50005787120,
+     "quando": "2026-12-17T08:00:22Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "guardiano-run",
+     "id": 50005712755,
+     "quando": "2026-12-17T07:59:56Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "monitor-claude",
+     "id": 50005383195,
+     "quando": "2026-12-17T07:57:40Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "monitor-claude",
+     "id": 50004682346,
+     "quando": "2026-12-17T07:52:55Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "monitor-claude",
+     "id": 50004677437,
+     "quando": "2026-12-17T07:52:53Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "posta",
+     "id": 50002045995,
+     "quando": "2026-12-17T07:35:16Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "monitor-claude",
+     "id": 50001327441,
+     "quando": "2026-12-17T07:30:34Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "monitor-claude",
+     "id": 50001323345,
+     "quando": "2026-12-17T07:30:33Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "monitor-claude",
+     "id": 49999818004,
+     "quando": "2026-12-17T07:20:27Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "monitor-claude",
+     "id": 49999812796,
+     "quando": "2026-12-17T07:20:25Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "memoria",
+     "id": 49998481358,
+     "quando": "2026-12-17T07:11:37Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "posta",
+     "id": 49998272906,
+     "quando": "2026-12-17T07:10:15Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "monitor-claude",
+     "id": 49996744423,
+     "quando": "2026-12-17T07:00:10Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "monitor-claude",
+     "id": 49996739957,
+     "quando": "2026-12-17T07:00:09Z",
+     "esito": "success"
+    },
     {
      "workflow": "quadro-scribe",
      "id": 49996153810,
@@ -374,120 +494,6 @@
      "id": 49987856932,
      "quando": "2026-12-17T05:57:32Z",
      "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49987651803,
-     "quando": "2026-12-17T05:55:57Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "memoria",
-     "id": 49987641350,
-     "quando": "2026-12-17T05:55:53Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49987555979,
-     "quando": "2026-12-17T05:55:14Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "monitor-claude",
-     "id": 49987203704,
-     "quando": "2026-12-17T05:52:37Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "quadro-scribe",
-     "id": 49986921453,
-     "quando": "2026-12-17T05:50:31Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "qa-sync",
-     "id": 49986879975,
-     "quando": "2026-12-17T05:50:13Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49984173641,
-     "quando": "2026-12-17T05:30:18Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49980772690,
-     "quando": "2026-12-17T05:05:16Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49977516368,
-     "quando": "2026-12-17T04:40:21Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49974209115,
-     "quando": "2026-12-17T04:15:23Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49970850621,
-     "quando": "2026-12-17T03:50:15Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49967476853,
-     "quando": "2026-12-17T03:25:14Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49963935825,
-     "quando": "2026-12-17T03:00:18Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "backup-posta",
-     "id": 49963889064,
-     "quando": "2026-12-17T03:00:01Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "monitor-claude",
-     "id": 49962501490,
-     "quando": "2026-12-17T02:49:35Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49960549565,
-     "quando": "2026-12-17T02:35:21Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "posta",
-     "id": 49956959186,
-     "quando": "2026-12-17T02:10:15Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "quadro-scribe",
-     "id": 49956868913,
-     "quando": "2026-12-17T02:09:37Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "canale-mail",
-     "id": 49955933223,
-     "quando": "2026-12-17T02:03:10Z",
-     "esito": "success"
     }
    ]
   }
@@ -495,11 +501,11 @@
  "numeri": {
   "url": "https://careauctions.co/numeri.json",
   "stato": 200,
-  "generato": "2026-12-17T06:56:24.398Z",
-  "aggiornato": "2026-12-17T06:32:24.095Z",
-  "lotti": 318192,
-  "asteOggi": 908,
-  "asteFuture": 19280,
+  "generato": "2026-12-17T08:34:08.859Z",
+  "aggiornato": "2026-12-17T08:27:35.514Z",
+  "lotti": 318194,
+  "asteOggi": 904,
+  "asteFuture": 19392,
   "lottiAperti": 14683,
   "tribunali": 147
  },
