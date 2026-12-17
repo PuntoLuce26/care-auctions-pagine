@@ -1,26 +1,26 @@
-# QA Orchestra — 2026-12-17T12:31:10.254Z
+# QA Orchestra — 2026-12-17T13:04:10.605Z
 
 **Esito: TUTTO OK** · 30 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 1 non verificabili
 
 | Controllo | Esito | Dettaglio |
 |---|---|---|
-| sito / | ok | HTTP 200 · 402 ms |
-| sito /idati | ok | HTTP 200 · 431 ms |
-| sito /osservatorio | ok | HTTP 200 · 183 ms |
-| sito /aggiudicazioni | ok | HTTP 200 · 131 ms |
-| sito /ilive | ok | HTTP 200 · 161 ms |
+| sito / | ok | HTTP 200 · 799 ms |
+| sito /idati | ok | HTTP 200 · 217 ms |
+| sito /osservatorio | ok | HTTP 200 · 60 ms |
+| sito /aggiudicazioni | ok | HTTP 200 · 172 ms |
+| sito /ilive | ok | HTTP 200 · 62 ms |
 | build sito = origine | ok | main.ee6ab73c.js / main.ee6ab73c.js |
-| qa/stato.json | ok | run 50029604838 · 2.1 h fa · 0C/0A |
-| QA recente (<8 h) | ok | 2.1 h |
+| qa/stato.json | ok | run 50029604838 · 2.7 h fa · 0C/0A |
+| QA recente (<8 h) | ok | 2.7 h |
 | QA senza critici | ok | 0 critici |
-| registrazione QA (audit interno) | ok | registrato · 3.3 h fa · run 49991069865 |
-| feed statistiche | ok | 318284 lotti · 0.3 h fa |
+| registrazione QA (audit interno) | ok | registrato · 3.8 h fa · run 49991069865 |
+| feed statistiche | ok | 318286 lotti · 0.1 h fa |
 | feed aggiudicazioni | ok | 22329 record |
 | esiti prezzi | ok | 7982 prezzi · [object Object] |
 | AI education | ok | 18 controlli · 18 ok |
-| AI/SEO /llms.txt | ok | HTTP 200 · 100 ms |
-| AI/SEO /robots.txt | ok | HTTP 200 · 29 ms |
-| AI/SEO /sitemap.xml | ok | HTTP 200 · 162 ms |
+| AI/SEO /llms.txt | ok | HTTP 200 · 134 ms |
+| AI/SEO /robots.txt | ok | HTTP 200 · 26 ms |
+| AI/SEO /sitemap.xml | ok | HTTP 200 · 139 ms |
 | traduzioni stato | ok | lingue 89 · 2026-12-17T08:42:06.214Z |
 | i18n fr | ok | 4222 chiavi |
 | PVP documenti | ok | 2 allegati |
@@ -28,8 +28,8 @@
 | iCAReWall | ok | HTTP 200 · 11 messaggi |
 | voce TTS | ok | HTTP 200 |
 | posta: ultima scansione (<6 h) | ok | 0.2 h · 0 allarmi |
-| run QA cloud | ok | success · 2026-12-17T12:25:13Z |
-| run feed-sync | n/v | in corso · 2026-12-17T12:26:36Z |
+| run QA cloud | ok | success · 2026-12-17T13:00:13Z |
+| run feed-sync | n/v | in corso · 2026-12-17T13:02:36Z |
 | run traduzioni | ok | success · 2026-12-17T08:41:02Z |
 | run AI education | ok | success · 2026-12-17T10:55:16Z |
 | run esiti-sync | ok | success · 2026-12-17T09:30:14Z |
