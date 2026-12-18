@@ -1,7 +1,7 @@
 {
-  "generato": "2026-12-18T21:39:07.414Z",
+  "generato": "2026-12-18T21:40:16.184Z",
   "esito": "TUTTO OK",
-  "sintesi": "31 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 0 non verificabili",
+  "sintesi": "30 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 1 non verificabili",
   "sito": "main.ee6ab73c.js",
   "origine": "main.ee6ab73c.js",
   "qaRun": "50364907808",
@@ -9,35 +9,35 @@
     {
       "nome": "sito /",
       "ok": true,
-      "dettaglio": "HTTP 200 · 338 ms",
+      "dettaglio": "HTTP 200 · 364 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /idati",
       "ok": true,
-      "dettaglio": "HTTP 200 · 442 ms",
+      "dettaglio": "HTTP 200 · 211 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /osservatorio",
       "ok": true,
-      "dettaglio": "HTTP 200 · 144 ms",
+      "dettaglio": "HTTP 200 · 222 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /aggiudicazioni",
       "ok": true,
-      "dettaglio": "HTTP 200 · 178 ms",
+      "dettaglio": "HTTP 200 · 71 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /ilive",
       "ok": true,
-      "dettaglio": "HTTP 200 · 161 ms",
+      "dettaglio": "HTTP 200 · 156 ms",
       "gravita": "alta",
       "skip": false
     },
@@ -107,21 +107,21 @@
     {
       "nome": "AI/SEO /llms.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 110 ms",
+      "dettaglio": "HTTP 200 · 50 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /robots.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 19 ms",
+      "dettaglio": "HTTP 200 · 30 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /sitemap.xml",
       "ok": true,
-      "dettaglio": "HTTP 200 · 166 ms",
+      "dettaglio": "HTTP 200 · 71 ms",
       "gravita": "media",
       "skip": false
     },
@@ -183,10 +183,10 @@
     },
     {
       "nome": "run feed-sync",
-      "ok": true,
-      "dettaglio": "success · 2026-12-18T21:30:35Z",
+      "ok": false,
+      "dettaglio": "in corso · 2026-12-18T21:40:11Z",
       "gravita": "bassa",
-      "skip": false
+      "skip": true
     },
     {
       "nome": "run traduzioni",

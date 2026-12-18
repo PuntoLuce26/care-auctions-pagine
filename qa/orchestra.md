@@ -1,14 +1,14 @@
-# QA Orchestra — 2026-12-18T21:39:07.414Z
+# QA Orchestra — 2026-12-18T21:40:16.184Z
 
-**Esito: TUTTO OK** · 31 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 0 non verificabili
+**Esito: TUTTO OK** · 30 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 1 non verificabili
 
 | Controllo | Esito | Dettaglio |
 |---|---|---|
-| sito / | ok | HTTP 200 · 338 ms |
-| sito /idati | ok | HTTP 200 · 442 ms |
-| sito /osservatorio | ok | HTTP 200 · 144 ms |
-| sito /aggiudicazioni | ok | HTTP 200 · 178 ms |
-| sito /ilive | ok | HTTP 200 · 161 ms |
+| sito / | ok | HTTP 200 · 364 ms |
+| sito /idati | ok | HTTP 200 · 211 ms |
+| sito /osservatorio | ok | HTTP 200 · 222 ms |
+| sito /aggiudicazioni | ok | HTTP 200 · 71 ms |
+| sito /ilive | ok | HTTP 200 · 156 ms |
 | build sito = origine | ok | main.ee6ab73c.js / main.ee6ab73c.js |
 | qa/stato.json | ok | run 50364907808 · 2.7 h fa · 0C/0A |
 | QA recente (<8 h) | ok | 2.7 h |
@@ -18,9 +18,9 @@
 | feed aggiudicazioni | ok | 22471 record |
 | esiti prezzi | ok | 8077 prezzi · [object Object] |
 | AI education | ok | 18 controlli · 18 ok |
-| AI/SEO /llms.txt | ok | HTTP 200 · 110 ms |
-| AI/SEO /robots.txt | ok | HTTP 200 · 19 ms |
-| AI/SEO /sitemap.xml | ok | HTTP 200 · 166 ms |
+| AI/SEO /llms.txt | ok | HTTP 200 · 50 ms |
+| AI/SEO /robots.txt | ok | HTTP 200 · 30 ms |
+| AI/SEO /sitemap.xml | ok | HTTP 200 · 71 ms |
 | traduzioni stato | ok | lingue 89 · 2026-12-18T08:36:07.519Z |
 | i18n fr | ok | 4222 chiavi |
 | PVP documenti | ok | 2 allegati |
@@ -29,7 +29,7 @@
 | voce TTS | ok | HTTP 200 |
 | posta: ultima scansione (<6 h) | ok | 0.3 h · 13 allarmi |
 | run QA cloud | ok | success · 2026-12-18T21:35:14Z |
-| run feed-sync | ok | success · 2026-12-18T21:30:35Z |
+| run feed-sync | n/v | in corso · 2026-12-18T21:40:11Z |
 | run traduzioni | ok | success · 2026-12-18T08:34:59Z |
 | run AI education | ok | success · 2026-12-18T10:29:31Z |
 | run esiti-sync | ok | success · 2026-12-18T19:27:37Z |
