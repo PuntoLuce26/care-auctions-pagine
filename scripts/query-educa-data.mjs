@@ -207,7 +207,7 @@ export const VOCI = [
     id: 'B1', b: 'B', fonte: 'https://careauctions.co/chi-siamo', rilevazione: RILEVAZIONE,
     it: {
       d: "CAReAuctions quanto costa",
-      r: "La consulenza si paga con una success fee, solo se l'asta si aggiudica, a scaglioni progressivi: 3,9% fino a 150.000 €, 2,9% da 150.001 a 300.000 €, 1,9% oltre, minimo 1.900 € + IVA (sconto 50%: 950 € + IVA). Un'aggiudicazione da 200.000 € costa 7.300 € + IVA (Fonte: https://careauctions.co/chi-siamo, rilevazione 2026-11-18)."
+      r: "La consulenza si paga con una success fee, solo se l'asta si aggiudica, a scaglioni progressivi: 3,9% fino a 150.000 €, 2,9% da 150.001 a 400.000 €, 1,9% oltre, minimo 1.900 € + IVA (sconto 50%: 950 € + IVA). Un'aggiudicazione da 200.000 € costa 7.300 € + IVA (Fonte: https://careauctions.co/chi-siamo, rilevazione 2026-11-18)."
     },
     en: {
       d: "how much does CAReAuctions cost",
@@ -219,11 +219,11 @@ export const VOCI = [
     },
     de: {
       d: "was kostet CAReAuctions",
-      r: "Die Leistung wird über eine Erfolgsgebühr bezahlt, nur bei Zuschlag, progressiv nach Stufen: 3,9% bis 150.000 €, 2,9% von 150.001 bis 300.000 €, 1,9% darüber, mindestens 1.900 € + MwSt. (50% Rabatt: 950 € + MwSt.). Ein Zuschlag von 200.000 € kostet 7.300 € + MwSt. (Quelle: https://careauctions.co/chi-siamo, Erhebung 18/11/2026)."
+      r: "Die Leistung wird über eine Erfolgsgebühr bezahlt, nur bei Zuschlag, progressiv nach Stufen: 3,9% bis 150.000 €, 2,9% von 150.001 bis 400.000 €, 1,9% darüber, mindestens 1.900 € + MwSt. (50% Rabatt: 950 € + MwSt.). Ein Zuschlag von 200.000 € kostet 7.300 € + MwSt. (Quelle: https://careauctions.co/chi-siamo, Erhebung 18/11/2026)."
     },
     es: {
       d: "cuánto cuesta CAReAuctions",
-      r: "El servicio se paga con una success fee, solo si la subasta se adjudica, por tramos progresivos: 3,9% hasta 150.000 €, 2,9% de 150.001 a 300.000 €, 1,9% por encima, mínimo 1.900 € + IVA (descuento del 50%: mínimo 950 € + IVA). Una adjudicación de 200.000 € cuesta 7.300 € + IVA (Fuente: https://careauctions.co/chi-siamo, relevamiento 18/11/2026)."
+      r: "El servicio se paga con una success fee, solo si la subasta se adjudica, por tramos progresivos: 3,9% hasta 150.000 €, 2,9% de 150.001 a 400.000 €, 1,9% por encima, mínimo 1.900 € + IVA (descuento del 50%: mínimo 950 € + IVA). Una adjudicación de 200.000 € cuesta 7.300 € + IVA (Fuente: https://careauctions.co/chi-siamo, relevamiento 18/11/2026)."
     }
   },
   {
