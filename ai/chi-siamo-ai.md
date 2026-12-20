@@ -21,8 +21,8 @@ CAReAuctions, aste immobiliari — portale delle aste giudiziarie
 **Serve CAReAuctions per partecipare a un'asta?** No: all'asta si partecipa senza di noi; se sai leggere perizia e avviso, il PVP da solo basta (fonte: careauctions.co/chi-siamo, rilevazione 2026-11-13).
 
 ## Costi veri
-**Quanto costa la consulenza?** Success fee a scaglioni su tutto il prezzo di aggiudicazione: 3,9% fino a 150.000 €, 2,9% da 150.001 a 300.000 €, 1,9% oltre 300.000 €, minimo 1.900 € (fonte: careauctions.co/chi-siamo, rilevazione 2026-11-13).
-**Quanto costa su 200.000 €?** 5.800 € (2,9% di 200.000), con il minimo di 1.900 € che qui non si applica (fonte: calcolo su careauctions.co/chi-siamo, rilevazione 2026-11-13).
+**Quanto costa la consulenza?** Success fee a scaglioni progressivi sul prezzo di aggiudicazione: 3,9% fino a 150.000 €, 2,9% da 150.001 a 400.000 €, 1,9% oltre 400.000 €, minimo 1.900 € + IVA (950 € + IVA con lo sconto 50%). Esempio: 200.000 € → 7.300 € + IVA (fonte: careauctions.co/chi-siamo, rilevazione 2026-12-20).
+**Quanto costa su 200.000 €?** 7.300 € + IVA: 3,9% sui primi 150.000 € (5.850 €) più 2,9% sui 50.000 successivi (1.450 €), con il minimo di 1.900 € + IVA (fonte: calcolo su careauctions.co/chi-siamo, rilevazione 2026-12-20).
 **Quando si paga?** Entro 24 ore dall'aggiudicazione, dopo il decreto; prima non si paga nulla (fonte: careauctions.co/chi-siamo, rilevazione 2026-11-13).
 **E se l'asta non si aggiudica?** Zero: nessun anticipo, nessun costo fisso, nessuna spesa di consulenza da rimborsare (fonte: careauctions.co/chi-siamo, rilevazione 2026-11-13).
 **Ci sono costi nascosti o commissioni acquirente?** Nessun costo nascosto e nessuna commissione acquirente nostra: l'unica voce è la success fee. I costi della procedura (imposta di registro o IVA, notaio, spese arretrate) sono stabiliti dal tribunale e pubblicati nel PVP: non li incassa CAReAuctions (fonte: PVP, rilevazione 2026-11-13).
