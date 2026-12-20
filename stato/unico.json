@@ -1,10 +1,10 @@
 {
- "generato": "2026-12-19T17:26:11.789Z",
+ "generato": "2026-12-20T03:51:00.944Z",
  "semaforo": "rosso",
  "conteggi": {
-  "ok": 18,
-  "giallo": 1,
-  "rosso": 5,
+  "ok": 16,
+  "giallo": 2,
+  "rosso": 6,
   "non_verificabile": 0
  },
  "voci": [
@@ -88,15 +88,15 @@
   {
    "sezione": "feed",
    "nome": "statistiche",
-   "stato": "ok",
-   "valore": "17 min",
-   "dettaglio": "319214 lotti"
+   "stato": "rosso",
+   "valore": "600 min",
+   "dettaglio": "319215 lotti"
   },
   {
    "sezione": "feed",
    "nome": "world",
    "stato": "rosso",
-   "valore": "53042 min",
+   "valore": "53667 min",
    "dettaglio": "33 paesi"
   },
   {
@@ -110,7 +110,7 @@
    "sezione": "feed",
    "nome": "san-pasquale-foto",
    "stato": "rosso",
-   "valore": "53280 min",
+   "valore": "53905 min",
    "dettaglio": "37 foto"
   },
   {
@@ -159,8 +159,8 @@
    "sezione": "mail",
    "nome": "allarmi",
    "stato": "giallo",
-   "valore": "7",
-   "dettaglio": "2026-12-19T17:26:08.113Z"
+   "valore": "6",
+   "dettaglio": "2026-12-19T18:26:02.610Z"
   },
   {
    "sezione": "sentinella",
@@ -179,9 +179,9 @@
   {
    "sezione": "github",
    "nome": "run rossi (2h)",
-   "stato": "ok",
-   "valore": "0 isolati",
-   "dettaglio": ""
+   "stato": "giallo",
+   "valore": "5 workflow con 2+ fallimenti",
+   "dettaglio": "canarino-api · iCARe brain · residenziale-comune-mattina · ai-sentinel · feed-sync"
   }
  ]
 }

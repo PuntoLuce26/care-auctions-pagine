@@ -1,6 +1,6 @@
 # Stato CAReAuctions — ROSSO
 
-> 2026-12-19T17:26:11.789Z · 18 ok · 1 gialli · 5 rossi · 0 non verificabili
+> 2026-12-20T03:51:00.944Z · 16 ok · 2 gialli · 6 rossi · 0 non verificabili
 
 ## rotte
 
@@ -18,10 +18,10 @@
 
 ## feed
 
-- · **statistiche** — 17 min · 319214 lotti
-- X **world** — 53042 min · 33 paesi
+- X **statistiche** — 600 min · 319215 lotti
+- X **world** — 53667 min · 33 paesi
 - X **ricevute** — 410
-- X **san-pasquale-foto** — 53280 min · 37 foto
+- X **san-pasquale-foto** — 53905 min · 37 foto
 
 ## build
 
@@ -43,7 +43,7 @@
 
 ## mail
 
-- ! **allarmi** — 7 · 2026-12-19T17:26:08.113Z
+- ! **allarmi** — 6 · 2026-12-19T18:26:02.610Z
 
 ## sentinella
 
@@ -55,7 +55,7 @@
 
 ## github
 
-- · **run rossi (2h)** — 0 isolati
+- ! **run rossi (2h)** — 5 workflow con 2+ fallimenti · canarino-api · iCARe brain · residenziale-comune-mattina · ai-sentinel · feed-sync
 
 
 _Generato da scripts/stato-unico.mjs. Un solo stato, un solo posto: se una sonda non risponde la dichiara non verificabile, mai rotta._
