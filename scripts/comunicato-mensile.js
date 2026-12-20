@@ -57,7 +57,7 @@ const eur = (v) => (v == null ? null : Number(v).toLocaleString('it-IT', { style
   const data = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
   let mdPro = `# CAReIndex — comunicato ${mese}\n\n**${data}** — I numeri del mercato delle aste immobiliari italiane, dai sistemi CARe.\n\n` +
     righeValide.map(([k, v]) => `- **${k}**: ${v}`).join('\n') +
-    `\n\nFonti: PVP — Portale delle Vendite Pubbliche (Ministero della Giustizia), Agenzia delle Entrate — OMI, CAReIndex. Metodo e copertura: https://careauctions.co/metodo. Nessun numero inventato: i dati sono calcolati dai giri automatici e aggiornati ogni 15 minuti.\n\nCARe Auctions è consulente di parte: non fa mediazione e non percepisce provvigioni. Success fee: 3,9% fino a 150.000 €, 2,9% fino a 300.000 €, 1,9% oltre, minimo 1.900 €, entro 24 ore dall'aggiudicazione.\n\nContatti stampa: info@careauctions.co\n`;
+    `\n\nFonti: PVP — Portale delle Vendite Pubbliche (Ministero della Giustizia), Agenzia delle Entrate — OMI, CAReIndex. Metodo e copertura: https://careauctions.co/metodo. Nessun numero inventato: i dati sono calcolati dai giri automatici e aggiornati ogni 15 minuti.\n\nCARe Auctions è consulente di parte: non fa mediazione e non percepisce provvigioni. Success fee: 3,9% fino a 150.000 €, 2,9% fino a 400.000 €, 1,9% oltre, minimo 1.900 €, entro 24 ore dall'aggiudicazione.\n\nContatti stampa: info@careauctions.co\n`;
   // 11/11/2026 — ogni comunicato mensile ha la sua foto a tema, creata da Emergent
   // in stile sito e salvata in img/newsletter/<AAAA-MM>.webp. Se manca, il comunicato
   // esce senza foto: mai un'immagine segnaposto.
