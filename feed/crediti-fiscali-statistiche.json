@@ -4,78 +4,78 @@
   "canaryNota": "valore di riconoscimento della copia dei dati",
   "titolo": "Crediti fiscali",
   "sottotitolo": "Crediti d'imposta e tributari ceduti nelle procedure concorsuali (dati veri dal PVP)",
-  "generatoIl": "2026-12-19T10:10:47.750Z",
-  "aggiornato": "2026-12-19",
+  "generatoIl": "2026-12-21T12:01:09.570Z",
+  "aggiornato": "2026-12-21",
   "fonte": "PVP — Portale delle Vendite Pubbliche, Ministero della Giustizia (pvp.giustizia.it)",
   "query": "tipoLotto=VALORI-CREDITI (filtro locale: crediti fiscali)",
   "licenza": "Dati pubblici del PVP (Portale delle Vendite Pubbliche, Ministero della Giustizia). Riuso consentito per finalità informative con citazione della fonte; nessun dato personale oltre a quanto già pubblico nel bando.",
   "metodo": "Crediti fiscali = lotti con categoria credito il cui bando cita credito d'imposta, superbonus/bonus edilizi, IVA, IRES/IRAP, crediti tributari o erario. Il sottotipo è letto dal testo pubblico del bando con regole dichiarate e ordinate; se nessuna regola combacia il lotto resta \"fiscale-generico\". Valore nominale solo se scritto nel bando. Nessun importo stimato.",
-  "totale": 382,
-  "dichiaratoPVP": 1094,
-  "fiscaliNelPvp": 385,
+  "totale": 380,
+  "dichiaratoPVP": 1081,
+  "fiscaliNelPvp": 383,
   "esclusi": {
    "categoria-non-credito": 3
   },
   "perSottotipo": {
-   "bonus-edilizi-superbonus": 130,
+   "bonus-edilizi-superbonus": 129,
    "iva": 126,
-   "fiscale-generico": 78,
+   "fiscale-generico": 77,
    "credito-d-imposta": 22,
    "tributario-erario": 15,
    "ires-irap": 11
   },
   "perStato": {
    "conclusa-esito-non-pubblicato": 309,
-   "deserta": 38,
-   "in-programma": 23,
-   "aggiudicata": 10,
-   "sospesa": 2
+   "deserta": 37,
+   "in-programma": 22,
+   "aggiudicata": 11,
+   "sospesa": 1
   },
   "fasceImportoNominale": {
    "50k-250k": 28,
    "10k-50k": 27,
    "fino-10k": 19,
    "250k-1M": 10,
-   "oltre-1M": 7
+   "oltre-1M": 6
   },
   "fascePrezzoBase": {
    "10k-50k": 144,
    "50k-250k": 86,
-   "fino-10k": 82,
-   "250k-1M": 40,
+   "fino-10k": 81,
+   "250k-1M": 39,
    "oltre-1M": 14
   },
   "copertura": {
    "importo": {
-    "con": 91,
-    "su": 382,
-    "pct": 23.8
+    "con": 90,
+    "su": 380,
+    "pct": 23.7
    },
    "regione": {
-    "con": 249,
-    "su": 382,
-    "pct": 65.2
+    "con": 247,
+    "su": 380,
+    "pct": 65
    },
    "tribunale": {
-    "con": 377,
-    "su": 382,
+    "con": 375,
+    "su": 380,
     "pct": 98.7
    }
   },
   "regioni": 16,
   "province": 48,
-  "sommaPrezzoBase": 63983377,
-  "sommaValoreNominaleDichiarato": 27670442,
+  "sommaPrezzoBase": 63170750,
+  "sommaValoreNominaleDichiarato": 26664522,
   "freschezza": {
-   "ultimaRaccolta": "2026-12-19",
+   "ultimaRaccolta": "2026-12-21",
    "dataLottoPiuRecente": "2027-02-25",
    "dataLottoPiuVecchio": "2024-01-09"
   },
   "nota": "Questi lotti NON sono NPL: il debitore è lo Stato, non un privato inadempiente. Restano separati dal dataset npl.json per non gonfiare la linea NPL. Prezzo base = base d'asta, NON il valore nominale del credito."
  },
  "perRegione": {
-  "Lazio": 57,
-  "Lombardia": 46,
+  "Lazio": 56,
+  "Lombardia": 45,
   "Emilia-Romagna": 33,
   "Toscana": 29,
   "Veneto": 26,
@@ -92,7 +92,7 @@
   "Molise": 1
  },
  "perProvincia": {
-  "Roma": 51,
+  "Roma": 50,
   "Milano": 29,
   "Modena": 16,
   "Massa-Carrara": 11,
@@ -110,11 +110,11 @@
   "Avellino": 5,
   "Torino": 5,
   "Firenze": 4,
-  "Monza e della Brianza": 4,
   "Bergamo": 4,
   "Cagliari": 4,
   "Bologna": 4,
   "Cosenza": 3,
+  "Monza e della Brianza": 3,
   "Ancona": 2,
   "Foggia": 2,
   "Varese": 2,
