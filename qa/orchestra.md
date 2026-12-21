@@ -1,35 +1,35 @@
-# QA Orchestra — 2026-12-21T01:30:39.612Z
+# QA Orchestra — 2026-12-21T02:01:59.210Z
 
 **Esito: TUTTO OK** · 30 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 1 non verificabili
 
 | Controllo | Esito | Dettaglio |
 |---|---|---|
-| sito / | ok | HTTP 200 · 596 ms |
-| sito /idati | ok | HTTP 200 · 543 ms |
-| sito /osservatorio | ok | HTTP 200 · 328 ms |
-| sito /aggiudicazioni | ok | HTTP 200 · 143 ms |
-| sito /ilive | ok | HTTP 200 · 162 ms |
+| sito / | ok | HTTP 200 · 401 ms |
+| sito /idati | ok | HTTP 200 · 205 ms |
+| sito /osservatorio | ok | HTTP 200 · 138 ms |
+| sito /aggiudicazioni | ok | HTTP 200 · 51 ms |
+| sito /ilive | ok | HTTP 200 · 145 ms |
 | build sito = origine | ok | main.895af074.js / main.895af074.js |
-| qa/stato.json | ok | run 50689433310 · 2.8 h fa · 0C/0A |
-| QA recente (<8 h) | ok | 2.8 h |
+| qa/stato.json | ok | run 50710649586 · 0 h fa · 0C/0A |
+| QA recente (<8 h) | ok | 0 h |
 | QA senza critici | ok | 0 critici |
 | registrazione QA (audit interno) | n/v | non verificabile · run 50668376814 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-12-20T18:43:05Z) |
-| feed statistiche | ok | 318395 lotti · 0.2 h fa |
+| feed statistiche | ok | 318397 lotti · 0.3 h fa |
 | feed aggiudicazioni | ok | 22731 record |
 | esiti prezzi | ok | 8325 prezzi · [object Object] |
 | AI education | ok | 18 controlli · 18 ok |
-| AI/SEO /llms.txt | ok | HTTP 200 · 179 ms |
-| AI/SEO /robots.txt | ok | HTTP 200 · 10 ms |
-| AI/SEO /sitemap.xml | ok | HTTP 200 · 209 ms |
+| AI/SEO /llms.txt | ok | HTTP 200 · 126 ms |
+| AI/SEO /robots.txt | ok | HTTP 200 · 22 ms |
+| AI/SEO /sitemap.xml | ok | HTTP 200 · 75 ms |
 | traduzioni stato | ok | lingue 89 · 2026-12-20T08:32:24.562Z |
 | i18n fr | ok | 4222 chiavi |
 | PVP documenti | ok | 2 allegati |
 | iCARe chat | ok | HTTP 200 · 729 caratteri · listino 7.300 |
 | iCAReWall | ok | HTTP 200 · 11 messaggi |
 | voce TTS | ok | HTTP 200 |
-| posta: ultima scansione (<6 h) | ok | 0.2 h · 5 allarmi |
-| run QA cloud | ok | success · 2026-12-21T01:27:13Z |
-| run feed-sync | ok | success · 2026-12-21T01:26:34Z |
+| posta: ultima scansione (<6 h) | ok | 0.4 h · 5 allarmi |
+| run QA cloud | ok | success · 2026-12-21T01:55:13Z |
+| run feed-sync | ok | success · 2026-12-21T01:53:25Z |
 | run traduzioni | ok | success · 2026-12-20T08:31:13Z |
 | run AI education | ok | success · 2026-12-20T11:39:07Z |
 | run esiti-sync | ok | success · 2026-12-20T22:15:15Z |
