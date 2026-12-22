@@ -27,9 +27,16 @@ const slugify = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300
 const tribVotes = new Map(); // TRIBUNALE -> {PROVINCIA: n} — per il monitor esiti
 const provVotes = new Map(); // PROVINCIA  -> {Regione: n}  — per il monitor esiti
 let nLotti = 0, nFile = 0, nProvTitolo = 0;
+// 22/12/2026 — i lotti mobiliari non entrano nell sitemap delle aste immobiliari (Claude/Iris 22/12:
+// 4669014 «Attrezzature Varie» e 4667901 «Preziosi» erano in sitemap-aste-it-3). Restano in `live`
+// per idmap/citymap: cambia solo cio' che si offre a Google come scheda immobiliare.
+const mobFiles = new Set();
+for (const m0 of Object.values(indice.regioni || {})) for (const f0 of (m0.filesMob || [])) mobFiles.add(f0);
+const mobili = new Set();
 
 for (const meta of Object.values(indice.regioni || {})) {
   for (const f of [...(meta.filesImm || []), ...(meta.filesMob || [])]) {
+    const eMob = mobFiles.has(f);
     let arr;
     try { arr = JSON.parse(fs.readFileSync(path.join(FEED, f), 'utf8')); } catch (e) { console.error('skip', f, e.message); continue; }
     if (!Array.isArray(arr)) continue;
@@ -37,6 +44,7 @@ for (const meta of Object.values(indice.regioni || {})) {
     for (const x of arr) {
       if (!x || x.id == null) continue;
       const id = String(x.id);
+      if (eMob) mobili.add(id);
       if (!live.has(id)) { live.set(id, f); nLotti++; }
       if (!info.has(id)) info.set(id, { d: String(x.dataAsta || '').slice(0, 10), p: String(x.pubblicazione || '').slice(0, 10) });
       const c = String(x.citta || '').toLowerCase().trim();
@@ -44,7 +52,7 @@ for (const meta of Object.values(indice.regioni || {})) {
         if (!cityFiles.has(c)) cityFiles.set(c, new Set());
         cityFiles.get(c).add(f);
         const cs = slugify(c);
-        if (cs) {
+        if (cs && !eMob) {
           cityCount.set(cs, (cityCount.get(cs) || 0) + 1);
           if (!cityNome.has(cs)) cityNome.set(cs, String(x.citta).trim());
           if (!cityLots.has(cs)) cityLots.set(cs, []);
@@ -220,9 +228,30 @@ const GIORNI_DOPO_ASTA_SITEMAP = Number(process.env.SITEMAP_GIORNI_DOPO_ASTA ?? 
 const INIZIO_OGGI_MS = (() => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); return d.getTime(); })();
 const LIMITE_SITEMAP_MS = INIZIO_OGGI_MS - GIORNI_DOPO_ASTA_SITEMAP * 86400000;
 const LIMITE_MAX = Date.now() + 3 * 365 * 86400000;
+// 22/12/2026 — lo sconosciuto della sitemap: un id che l'edge serve 410 «Asta conclusa»
+// (`/aste/4679032`, in sitemap-aste-it-3) perche' assente da feed/aste-indice. L'edge da 410 con
+// lottoDaIndice -> esito "assente" solo se _meta.completo === true e generato < 24 h: qui si usa
+// la STESSA regola, cosi' la sitemap offre solo schede che l'edge serve 200. Se l'indice non e'
+// completo o e' vecchio, NON si filtra (meglio un id in piu' che una sitemap svuotata per errore).
+const presenti = (() => {
+  try {
+    const mP = JSON.parse(fs.readFileSync(path.join(FEED, 'aste-indice', '_meta.json'), 'utf8'));
+    const eta = mP && mP.generato ? Date.now() - Date.parse(mP.generato) : NaN;
+    if (!(mP && mP.completo === true && isFinite(eta) && eta < 24 * 3600 * 1000)) return null;
+    const nS = Number(mP.shardCount || 64) || 64;
+    const s = new Set();
+    for (let h = 0; h < nS; h++) {
+      const jj = JSON.parse(fs.readFileSync(path.join(FEED, 'aste-indice', h.toString(16).padStart(2, '0') + '.json'), 'utf8'));
+      for (const k of Object.keys((jj && jj.lotti) || {})) s.add(String(k));
+    }
+    return s;
+  } catch (e) { return null; }
+})();
 const ids = [];
-let nScaduti = 0, nSenzaData = 0;
+let nScaduti = 0, nSenzaData = 0, nMobili = 0, nAssenti = 0;
 for (const id of live.keys()) {
+  if (mobili.has(id)) { nMobili++; continue; }
+  if (presenti && !presenti.has(String(id))) { nAssenti++; continue; }
   const i = info.get(id) || {};
   const d = i.d || '';
   let ok = true;
@@ -233,7 +262,7 @@ for (const id of live.keys()) {
   if (ok) ids.push(id); else nScaduti++;
 }
 ids.sort((a, b) => Number(a) - Number(b));
-console.log('sitemap: finestra lotti conclusi', GIORNI_DOPO_ASTA_SITEMAP, 'gg | lotti in sitemap', ids.length, '| scaduti esclusi', nScaduti, '| senza data (tenuti)', nSenzaData);
+console.log('sitemap: finestra lotti conclusi', GIORNI_DOPO_ASTA_SITEMAP, 'gg | lotti in sitemap', ids.length, '| scaduti esclusi', nScaduti, '| mobili esclusi', nMobili, '| assenti dall indice app', nAssenti, '| filtro indice', presenti ? 'attivo' : 'spento', '| senza data (tenuti)', nSenzaData);
 const CH = 10000, nCh = Math.max(1, Math.ceil(ids.length / CH));
 
 // --- HUB CITTA (link interni veri): per ogni citta con almeno 10 lotti attivi, i 12 piu vicini nel tempo.
@@ -290,6 +319,9 @@ const metaSitemap = {
   totale: ids.length,
   perShard: CH,
   shard: nCh,
+  esclusiMobili: nMobili,
+  esclusiAssentiIndice: nAssenti,
+  filtroIndice: presenti ? 'attivo (aste-indice completo e <24h)' : 'spento (indice non completo o vecchio)',
   lingue: ['it'],
   lingueNote: 'sitemap solo italiano finche le descrizioni dei lotti non sono tradotte; le altre lingue restano vive per gli umani con noindex',
   soloAttivi: true,
