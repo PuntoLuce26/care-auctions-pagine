@@ -128,11 +128,27 @@ function mqDa(desc) {
 // Il ricambio vero del 17/11 (run #8) è stato −1 comune (-4 usciti, +3 entrati, tutti
 // con 3 lotti, soglia MIN_LOTTI_COMUNE=3): deve passare. La regressione −116 comuni
 // e −2.170 lotti deve essere rifiutata.
+//
+// 22/12/2026 — ECCEZIONE "BASE OMI RIDOTTA" (misurata). La KV OMI è stata ricaricata il
+// 17/12/2026 03:32Z con un set PARZIALE: 6.517 comuni / 105 province contro 7.888 comuni
+// del 07/12 (la mappa omi:comuni ne ha 6.462 e non contiene MB). Le run dal 17 al 22/12
+// calcolano 28.9xx lotti / ~1.895 comuni, mentre il catalogo PVP è stabile (323.888 →
+// 323.099, −0,24%): il calo del feed è l'effetto meccanico del denominatore OMI, non una
+// regressione del calcolo. La guardia non può distinguere un buco KV temporaneo (17/11)
+// da un cambio del set OMI: perciò l'eccezione è stretta e vale solo se TUTTE valgono:
+//   1) il feed precedente ha almeno 7 giorni (la cadenza settimanale è passata: un calo a
+//      ridosso di un feed appena scritto resta rifiutato);
+//   2) la base OMI dichiarata (meta.copertura.comuniOmi) è calata di almeno il 3%;
+//   3) la perdita di lotti e comuni è coerente con il calo della base (≤ caloBase + 3 pp).
+// Se una condizione manca, si rifiuta come prima. Soglie modificabili via env.
 const GUARDIA = {
   file: process.env.GUARDIA_FILE || 'feed/confronto-mercato-guardia.json',
   url: process.env.GUARDIA_URL || 'https://raw.githubusercontent.com/PuntoLuce26/care-auctions-pagine/main/feed/confronto-mercato.json',
   maxCaloLotti: Number(process.env.GUARDIA_MAX_LOTTI || 50),
   maxCaloComuni: Number(process.env.GUARDIA_MAX_COMUNI || 20),
+  etaMinGiorni: Number(process.env.GUARDIA_ETA_MIN_GIORNI || 7),     // età minima del feed precedente
+  margineBase: Number(process.env.GUARDIA_MARGINE_BASE || 0.03),     // pp di tolleranza oltre il calo della base
+  caloBaseMin: Number(process.env.GUARDIA_CALO_BASE_MIN || 0.03),    // calo minimo della base OMI per l'eccezione
 };
 
 function scriviStatoGuardia(stato) {
@@ -149,7 +165,16 @@ function cavalcaPrecedente(d, da) {
   const comuni = Array.isArray(d && d.comuni)
     ? d.comuni.length
     : Number(d && d.meta && d.meta.copertura && d.meta.copertura.comuniPubblicati);
-  if (Number.isFinite(lotti) && lotti > 0 && Number.isFinite(comuni) && comuni > 0) return { lotti, comuni, da };
+  // 22/12/2026 — la base OMI e la rilevazione del feed precedente servono all'eccezione "base OMI ridotta"
+  const comuniOmi = Number(d && d.meta && d.meta.copertura && d.meta.copertura.comuniOmi);
+  const rilevazione = String((d && d.meta && (d.meta.rilevazione || d.meta.generatoIl)) || (d && d.rilevazione) || '');
+  if (Number.isFinite(lotti) && lotti > 0 && Number.isFinite(comuni) && comuni > 0) {
+    return {
+      lotti, comuni, da,
+      comuniOmi: Number.isFinite(comuniOmi) && comuniOmi > 0 ? comuniOmi : null,
+      rilevazione: rilevazione || null,
+    };
+  }
   return null;
 }
 
@@ -185,9 +210,12 @@ async function guardia(nuovo, anteprima) {
     rifiutato: false,
     guardia: 'valutata',
     motivo: null,
-    nuovo: { lotti: nuovo.lotti, comuni: nuovo.comuni },
-    precedente: precedente ? { lotti: precedente.lotti, comuni: precedente.comuni } : null,
-    soglie: { maxCaloLotti: GUARDIA.maxCaloLotti, maxCaloComuni: GUARDIA.maxCaloComuni },
+    nuovo: { lotti: nuovo.lotti, comuni: nuovo.comuni, comuniOmi: nuovo.comuniOmi },
+    precedente: precedente ? { lotti: precedente.lotti, comuni: precedente.comuni, comuniOmi: precedente.comuniOmi, rilevazione: precedente.rilevazione } : null,
+    soglie: {
+      maxCaloLotti: GUARDIA.maxCaloLotti, maxCaloComuni: GUARDIA.maxCaloComuni,
+      etaMinGiorni: GUARDIA.etaMinGiorni, margineBase: GUARDIA.margineBase, caloBaseMin: GUARDIA.caloBaseMin,
+    },
     fontePrecedente: precedente ? precedente.da : null,
     quando,
   };
@@ -207,8 +235,45 @@ async function guardia(nuovo, anteprima) {
   const regComuni = nuovo.comuni < precedente.comuni - GUARDIA.maxCaloComuni;
 
   if (regLotti || regComuni) {
+    // 22/12/2026 — ECCEZIONE "BASE OMI RIDOTTA": si accetta solo se la perdita è spiegata
+    // da un restringimento DICHIARATO della base OMI (comuniOmi) e il feed precedente è
+    // vecchio di almeno 7 giorni. Vedi il commento sopra GUARDIA.
+    const basePrec = Number(precedente.comuniOmi);
+    const baseNuova = Number(nuovo.comuniOmi);
+    const etaGiorni = precedente.rilevazione && isFinite(Date.parse(precedente.rilevazione))
+      ? (Date.now() - Date.parse(precedente.rilevazione)) / 86400000
+      : null;
+    const caloBase = (Number.isFinite(basePrec) && basePrec > 0 && Number.isFinite(baseNuova) && baseNuova > 0)
+      ? 1 - baseNuova / basePrec
+      : null;
+    const caloLottiPct = precedente.lotti > 0 ? (precedente.lotti - nuovo.lotti) / precedente.lotti : 0;
+    const caloComuniPct = precedente.comuni > 0 ? (precedente.comuni - nuovo.comuni) / precedente.comuni : 0;
+    const eccezioneBaseOmi = caloBase !== null
+      && caloBase >= GUARDIA.caloBaseMin
+      && etaGiorni !== null && etaGiorni >= GUARDIA.etaMinGiorni
+      && caloLottiPct <= caloBase + GUARDIA.margineBase
+      && caloComuniPct <= caloBase + GUARDIA.margineBase;
+    if (eccezioneBaseOmi) {
+      const pct = (v) => Math.round(v * 1000) / 10;
+      stato.guardia = 'accettata (base OMI ridotta)';
+      stato.baseOmi = { precedente: basePrec, nuovo: baseNuova, caloPct: pct(caloBase) };
+      stato.etaPrecedenteGiorni = Math.round(etaGiorni * 10) / 10;
+      stato.perditaPct = { lotti: pct(caloLottiPct), comuni: pct(caloComuniPct) };
+      stato.motivo = 'base OMI calata ' + pct(caloBase) + '% (' + basePrec + ' → ' + baseNuova + ' comuni), '
+        + 'perdita lotti ' + pct(caloLottiPct) + '% e comuni ' + pct(caloComuniPct) + '% coerente, '
+        + 'precedente di ' + (Math.round(etaGiorni * 10) / 10) + ' giorni: eccezione applicata';
+      if (!anteprima) scriviStatoGuardia(stato);
+      console.log('GUARDIA: regressione ACCETTATA per base OMI ridotta — ' + stato.motivo);
+      console.log('GUARDIA: lotti ' + (caloLotti > 0 ? '−' + caloLotti : '+' + (-caloLotti))
+        + ' · comuni ' + (caloComuni > 0 ? '−' + caloComuni : '+' + (-caloComuni))
+        + ' · base OMI ' + basePrec + ' → ' + baseNuova + ' · il feed viene scritto');
+      return { rifiutato: false, stato };
+    }
     const motivo = 'GUARDIA: regressione rifiutata (lotti ' + nuovo.lotti + ' < ' + precedente.lotti + '-' + GUARDIA.maxCaloLotti
-      + ' | comuni ' + nuovo.comuni + ' < ' + precedente.comuni + '-' + GUARDIA.maxCaloComuni + ')';
+      + ' | comuni ' + nuovo.comuni + ' < ' + precedente.comuni + '-' + GUARDIA.maxCaloComuni + ')'
+      + (caloBase !== null ? ' | base OMI ' + basePrec + ' → ' + baseNuova + (caloBase >= GUARDIA.caloBaseMin ? '' : ' (calo < ' + (GUARDIA.caloBaseMin * 100) + '%)')
+        + (etaGiorni !== null && etaGiorni < GUARDIA.etaMinGiorni ? ' (precedente di ' + (Math.round(etaGiorni * 10) / 10) + ' gg < ' + GUARDIA.etaMinGiorni + ')' : '')
+        + (caloLottiPct > caloBase + GUARDIA.margineBase || caloComuniPct > caloBase + GUARDIA.margineBase ? ' (perdita oltre caloBase+' + (GUARDIA.margineBase * 100) + 'pp)' : '') : '');
     stato.rifiutato = true;
     stato.motivo = motivo;
     if (!anteprima) scriviStatoGuardia(stato);
@@ -389,7 +454,7 @@ async function main() {
 
   // ─────── 4) GUARDIA: si pubblica solo un feed non peggiore del precedente ───────
   // Va QUI, subito prima della scrittura: è l'ultimo cancello tra il calcolo e il file.
-  const verdetto = await guardia({ lotti: nazionale.lotti, comuni: comuni.length }, DRY);
+  const verdetto = await guardia({ lotti: nazionale.lotti, comuni: comuni.length, comuniOmi: perComune.size }, DRY);
 
   const testo = JSON.stringify(out);
   if (DRY) {
