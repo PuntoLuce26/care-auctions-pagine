@@ -1,9 +1,9 @@
 {
- "generato": "2026-12-22T16:15:59.334Z",
+ "generato": "2026-12-22T19:01:31.913Z",
  "semaforo": "rosso",
  "conteggi": {
-  "ok": 18,
-  "giallo": 1,
+  "ok": 16,
+  "giallo": 3,
   "rosso": 5,
   "non_verificabile": 0
  },
@@ -90,13 +90,13 @@
    "nome": "statistiche",
    "stato": "ok",
    "valore": "1 min",
-   "dettaglio": "318713 lotti"
+   "dettaglio": "318773 lotti"
   },
   {
    "sezione": "feed",
    "nome": "world",
    "stato": "rosso",
-   "valore": "57292 min",
+   "valore": "57458 min",
    "dettaglio": "33 paesi"
   },
   {
@@ -110,14 +110,14 @@
    "sezione": "feed",
    "nome": "san-pasquale-foto",
    "stato": "rosso",
-   "valore": "57530 min",
+   "valore": "57695 min",
    "dettaglio": "37 foto"
   },
   {
    "sezione": "build",
    "nome": "sito vs origine",
    "stato": "ok",
-   "valore": "main.895af074.js / main.895af074.js",
+   "valore": "main.96560c1a.js / main.96560c1a.js",
    "dettaglio": ""
   },
   {
@@ -130,7 +130,7 @@
   {
    "sezione": "prerender",
    "nome": "bot allineato",
-   "stato": "ok",
+   "stato": "giallo",
    "valore": "main.895af074.js",
    "dettaglio": ""
   },
@@ -153,21 +153,21 @@
    "nome": "critici",
    "stato": "ok",
    "valore": "0",
-   "dettaglio": "4 controlli"
+   "dettaglio": "8 controlli"
   },
   {
    "sezione": "mail",
    "nome": "allarmi",
    "stato": "giallo",
-   "valore": "2",
-   "dettaglio": "2026-12-22T15:56:51.227Z"
+   "valore": "4",
+   "dettaglio": "2026-12-22T18:58:04.374Z"
   },
   {
    "sezione": "sentinella",
    "nome": "ok",
-   "stato": "ok",
-   "valore": "nessuna anomalia vera",
-   "dettaglio": ""
+   "stato": "giallo",
+   "valore": "1 anomalie vere",
+   "dettaglio": "1 note dichiarate, ignorate"
   },
   {
    "sezione": "perf",
