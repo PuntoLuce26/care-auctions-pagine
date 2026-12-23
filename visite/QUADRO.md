@@ -1,8 +1,9 @@
-CARe — rapporto visite · 23/12/2026, 16:33:27
+CARe — rapporto visite · 23/12/2026, 18:54:41
 
 VISITE UMANE — PostHog 330135 (solo chi accetta i cookie)
-- NON DISPONIBILE: POSTHOG_API_KEY assente
-- per attivarla serve la chiave PostHog (secret POSTHOG_API_KEY, progetto 330135)
+- Ultimo giorno (2026-12-22, 1 giorni fa): 1 persone · 1 pagine viste · 1 sessioni
+- Ieri: 1 persone
+- Ultimi 7 giorni: 21 persone · 25 pagine viste · 21 sessioni
 
 RICHIESTE TOTALI — Cloudflare Web Analytics (bot, prerender e monitor compresi)
 - Ultimo giorno (2026-12-23): 90 pagine viste · 90 visite
@@ -10,8 +11,6 @@ RICHIESTE TOTALI — Cloudflare Web Analytics (bot, prerender e monitor compresi
 - Totale cumulato: 28.880 pagine viste · 27.950 visite
 - Media ultimi 7 giorni: 267 pagine viste/giorno
 - NOTA: le due fonti NON si sommano. Cloudflare conta le richieste, PostHog le persone che hanno accettato i cookie.
-
-ATTENZIONE — FONTI FERME: PostHog (non disponibile)
 
 VALORE
 - Costruito (costo di ricostruzione): 81.000 EUR
