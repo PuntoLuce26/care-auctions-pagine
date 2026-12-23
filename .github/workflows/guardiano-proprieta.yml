@@ -91,7 +91,7 @@ jobs:
       - name: Issue [PROPRIETA] se la tabella PROCESSI ha nomi duplicati
         if: always()
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.PAT_GITHUB }}
         run: |
           DUP=$(node -e 'const s=require("./qa/proprieta-stato.json"); console.log(s.processi.duplicati.length)' 2>/dev/null || echo 0)
           if [ "$DUP" = "0" ]; then echo "nessun duplicato nella tabella PROCESSI"; exit 0; fi
@@ -109,11 +109,11 @@ jobs:
             echo ""
             echo "Commit: ${GITHUB_SHA} - Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           } > /tmp/body.md
-          NUM=$(gh issue list --state open --search 'in:title "[PROPRIETA]"' --json number --jq '.[0].number // empty' || true)
+          NUM=$(gh issue list -R PuntoLuce26/care-qa --state open --search 'in:title "[PROPRIETA]"' --json number --jq '.[0].number // empty' || true)
           if [ -n "$NUM" ]; then
-            gh issue comment "$NUM" --body-file /tmp/body.md
+            gh issue comment -R PuntoLuce26/care-qa "$NUM" --body-file /tmp/body.md
           else
-            gh issue create --title "[PROPRIETA] Tabella PROCESSI con nomi duplicati" --body-file /tmp/body.md
+            gh issue create -R PuntoLuce26/care-qa --title "[PROPRIETA] Tabella PROCESSI con nomi duplicati" --body-file /tmp/body.md
           fi
 
       - name: "Committa qa/proprieta-stato.json (freno: pulito e fresco = nessun commit)"

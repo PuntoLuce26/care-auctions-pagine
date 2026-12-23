@@ -117,11 +117,12 @@ jobs:
         run: |
           if [ -f qa/out/storico7g.md ]; then cat qa/out/storico7g.md >> "$GITHUB_STEP_SUMMARY"; fi
 
-      - name: Issue GitHub (una sola, aggiornata)
+      - name: Issue GitHub (una sola, aggiornata — repo privato care-qa)
         if: always()
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.PAT_GITHUB }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          QA_REPO: PuntoLuce26/care-qa
         run: node qa/publish.mjs
 
       - name: Patch sicura su branch + PR
@@ -148,14 +149,16 @@ jobs:
         if: github.event_name == 'repository_dispatch' && github.event.action == 'email-alert'
         env:
           ALERT_JSON: ${{ toJSON(github.event.client_payload) }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PAT_GITHUB }}
+          QA_REPO: PuntoLuce26/care-qa
         run: node qa/alert.mjs
 
       - name: Allarme AI -> triage
         if: github.event_name == 'repository_dispatch' && github.event.action == 'ai-alert'
         env:
           AI_ALERT_JSON: ${{ toJSON(github.event.client_payload) }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PAT_GITHUB }}
+          QA_REPO: PuntoLuce26/care-qa
         run: node qa/alert.mjs
 
       # 10/11/2026 (turno posta/allarmi) — il cron */10 di mail-qa non è stato onorato

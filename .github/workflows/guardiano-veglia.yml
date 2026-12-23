@@ -86,12 +86,12 @@ jobs:
       - name: Issue [VEGLIA] — aperta o aggiornata, mai una per giro
         if: always()
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.PAT_GITHUB }}
           STATO: ${{ steps.check.outputs.stato }}
           MOTIVO: ${{ steps.check.outputs.motivo }}
           ETA_MIN: ${{ steps.check.outputs.etaMin }}
           SALUTE: ${{ steps.check.outputs.salute }}
-          REPO: ${{ github.repository }}
+          REPO: PuntoLuce26/care-qa
         run: |
           node -e '
             const H = { Authorization: "Bearer " + process.env.GH_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "guardiano-veglia/1.0", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" };

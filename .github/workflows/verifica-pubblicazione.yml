@@ -42,19 +42,20 @@ jobs:
           ESITO: ${{ steps.v.outputs.esito }}
           GUASTI: ${{ steps.v.outputs.guasti }}
         with:
+          github-token: ${{ secrets.PAT_GITHUB }}
           script: |
             const esito = process.env.ESITO;
             const guasti = process.env.GUASTI || '';
             const titolo = '[VERIFICA] il sito pubblicato non torna';
             const corpo = `Esito **${esito}** sulla verifica automatica del ${new Date().toISOString()}\n\nNon tornano:\n${guasti.split(' | ').filter(Boolean).map(g => '- ' + g).join('\n') || '- nessuno'}\n\nRapporto: \`qa/verifica-pubblicazione.json\`. Regola: si corregge sulla causa, poi si rimisura l'artefatto.`;
-            const { data } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'verifica' });
+            const { data } = await github.rest.issues.listForRepo({ owner: 'PuntoLuce26', repo: 'care-qa', state: 'open', labels: 'verifica' });
             const esistente = data.find(i => i.title === titolo);
             if (esito !== 'VERDE') {
-              if (esistente) await github.rest.issues.update({ ...context.repo, issue_number: esistente.number, body: corpo });
-              else await github.rest.issues.create({ ...context.repo, title: titolo, body: corpo, labels: ['verifica'] });
+              if (esistente) await github.rest.issues.update({ owner: 'PuntoLuce26', repo: 'care-qa', issue_number: esistente.number, body: corpo });
+              else await github.rest.issues.create({ owner: 'PuntoLuce26', repo: 'care-qa', title: titolo, body: corpo, labels: ['verifica'] });
             } else if (esistente) {
-              await github.rest.issues.createComment({ ...context.repo, issue_number: esistente.number, body: 'Rientrato: verifica verde.' });
-              await github.rest.issues.update({ ...context.repo, issue_number: esistente.number, state: 'closed' });
+              await github.rest.issues.createComment({ owner: 'PuntoLuce26', repo: 'care-qa', issue_number: esistente.number, body: 'Rientrato: verifica verde.' });
+              await github.rest.issues.update({ owner: 'PuntoLuce26', repo: 'care-qa', issue_number: esistente.number, state: 'closed' });
             }
       - name: Fallisci se rosso (dopo aver registrato)
         if: steps.v.outputs.esito == 'ROSSO'

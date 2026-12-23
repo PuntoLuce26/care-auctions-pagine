@@ -61,8 +61,8 @@ jobs:
       - name: Issue (una sola) se rosso
         if: failure()
         env:
-          GITHUB_TOKEN: ${{ github.token }}
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.PAT_GITHUB }}
+          GH_TOKEN: ${{ secrets.PAT_GITHUB }}
         run: |
           echo '## Guardiano workflow — file non validi' > /tmp/body.md
           echo '' >> /tmp/body.md
@@ -74,10 +74,10 @@ jobs:
           echo '```' >> /tmp/body.md
           echo '' >> /tmp/body.md
           echo "Commit: \`${GITHUB_SHA}\` · Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" >> /tmp/body.md
-          NUM=$(gh issue list --state open --search 'in:title "[CI] Workflow non valido"' --json number --jq '.[0].number // empty' || true)
+          NUM=$(gh issue list -R PuntoLuce26/care-qa --state open --search 'in:title "[CI] Workflow non valido"' --json number --jq '.[0].number // empty' || true)
           if [ -n "$NUM" ]; then
-            gh issue comment "$NUM" --body-file /tmp/body.md
+            gh issue comment -R PuntoLuce26/care-qa "$NUM" --body-file /tmp/body.md
             echo "aggiornata issue #$NUM"
           else
-            gh issue create --title "[CI] Workflow non valido" --body-file /tmp/body.md --label ci || gh issue create --title "[CI] Workflow non valido" --body-file /tmp/body.md
+            gh issue create -R PuntoLuce26/care-qa --title "[CI] Workflow non valido" --body-file /tmp/body.md --label ci || gh issue create -R PuntoLuce26/care-qa --title "[CI] Workflow non valido" --body-file /tmp/body.md
           fi

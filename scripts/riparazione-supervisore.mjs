@@ -40,6 +40,8 @@ const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const REPO_LAVORO = process.env.GITHUB_REPOSITORY || 'PuntoLuce26/care-auctions-pagine';
 const NOME = String(process.env.RIP_NOME || '').trim();
 const REPO_SORVEGLIATO = String(process.env.RIP_REPO || REPO_LAVORO).trim();
+// 23/12/2026 — le issue di riparazione vivono nel repo privato care-qa, non nel repo pubblico.
+const REPO_ISSUE = String(process.env.QA_REPO || 'PuntoLuce26/care-qa').trim();
 const WORKFLOW = String(process.env.RIP_WORKFLOW || '').trim();
 const ARTEFATTO = String(process.env.RIP_ARTEFATTO || '').trim();
 const MOTIVO = String(process.env.RIP_MOTIVO || '').trim();
@@ -241,14 +243,14 @@ function propostaDa(trovati, esitoRun) {
 const TITOLO = `[RIPARAZIONE] ${NOME}`;
 
 async function trovaIssue() {
-  const q = encodeURIComponent(`repo:${REPO_LAVORO} in:title "${TITOLO}" type:issue`);
+  const q = encodeURIComponent(`repo:${REPO_ISSUE} in:title "${TITOLO}" type:issue`);
   const s = await api(`/search/issues?q=${q}&per_page=10`, { accept: 'application/vnd.github+json' });
   if (s.ok && s.corpo && Array.isArray(s.corpo.items)) {
     const esatta = s.corpo.items.find((x) => x.title === TITOLO);
     if (esatta) return esatta;
   }
   // ripiego: la lista delle aperte (search è eventualmente consistente)
-  const l = await api(`/repos/${REPO_LAVORO}/issues?state=open&per_page=100&sort=created&direction=desc`);
+  const l = await api(`/repos/${REPO_ISSUE}/issues?state=open&per_page=100&sort=created&direction=desc`);
   if (!l.ok || !Array.isArray(l.corpo)) return null;
   return l.corpo.find((x) => x.title === TITOLO) || null;
 }
@@ -361,7 +363,7 @@ async function main() {
     const body = corpoIssue({ run, esitoRun: scelta.esito, motivoRun: scelta.motivo, errore, proposta });
     const esistente = await trovaIssue();
     if (esistente) {
-      const patch = await api(`/repos/${REPO_LAVORO}/issues/${esistente.number}`, {
+      const patch = await api(`/repos/${REPO_ISSUE}/issues/${esistente.number}`, {
         method: 'PATCH',
         body: JSON.stringify({ title: TITOLO, body, state: 'open' }),
       });
@@ -369,7 +371,7 @@ async function main() {
       if (!patch.ok) log(`aggiornamento issue #${esistente.number} fallito: HTTP ${patch.stato}`);
       else log(`issue #${esistente.number} AGGIORNATA (non duplicata)`);
     } else {
-      const creata = await api(`/repos/${REPO_LAVORO}/issues`, {
+      const creata = await api(`/repos/${REPO_ISSUE}/issues`, {
         method: 'POST',
         body: JSON.stringify({ title: TITOLO, body }),
       });

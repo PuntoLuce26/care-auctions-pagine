@@ -94,9 +94,10 @@ jobs:
           } >> "$GITHUB_ENV"
           echo "voce: $NOME · workflow: $WF · artefatto: $ART"
 
-      - name: Leggi l'ultima run, il log, e apri/aggiorna UNA issue
+      - name: Leggi l'ultima run, il log, e apri/aggiorna UNA issue (repo privato care-qa)
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.PAT_GITHUB }}
+          QA_REPO: PuntoLuce26/care-qa
         run: node scripts/riparazione-supervisore.mjs
 
       # Lo stato è un ARTEFATTO del giro: si committa SEMPRE, anche se l'issue non è stata aperta

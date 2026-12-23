@@ -31,8 +31,8 @@ jobs:
       - name: Issue se fallisce
         if: failure()
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh issue create --title '[QA] iCARe collaudo fallito' --body 'Il collaudo iCARe ha fallito. Vedi qa/icare-stato.json e l artefatto del run.' --label qa || true
+          GH_TOKEN: ${{ secrets.PAT_GITHUB }}
+        run: gh issue create -R PuntoLuce26/care-qa --title '[QA] iCARe collaudo fallito' --body 'Il collaudo iCARe ha fallito. Vedi qa/icare-stato.json e l artefatto del run.' --label qa || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

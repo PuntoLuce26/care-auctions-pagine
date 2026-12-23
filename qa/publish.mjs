@@ -4,7 +4,9 @@
 import { readFileSync } from 'node:fs';
 
 const token = process.env.GITHUB_TOKEN;
-const repo = process.env.GITHUB_REPOSITORY;
+const repoLavoro = process.env.GITHUB_REPOSITORY || 'PuntoLuce26/care-auctions-pagine';
+// 23/12/2026 — il report del QA cloud vive nel repo privato care-qa, non nelle issue pubbliche.
+const repo = process.env.QA_REPO || 'PuntoLuce26/care-qa';
 if (!token || !repo) { console.log('publish: GITHUB_TOKEN/GITHUB_REPOSITORY assenti, salto.'); process.exit(0); }
 
 let report;
@@ -17,9 +19,9 @@ if (critical + high === 0) { console.log('publish: nessun critico/alto, nessuna 
 
 const summary = (() => { try { return readFileSync('qa/out/summary.md', 'utf8'); } catch (e) { return ''; } })();
 const proposals = (() => { try { return readFileSync('qa/out/fix-proposals.md', 'utf8'); } catch (e) { return ''; } })();
-const runUrl = `${process.env.GITHUB_SERVER_URL || 'https://github.com'}/${repo}/actions/runs/${process.env.GITHUB_RUN_ID || ''}`;
+const runUrl = `${process.env.GITHUB_SERVER_URL || 'https://github.com'}/${repoLavoro}/actions/runs/${process.env.GITHUB_RUN_ID || ''}`;
 const date = new Date().toISOString().slice(0, 16).replace('T', ' ');
-const title = `[QA] ${date} — ${critical} critici, ${high} alti`;
+const title = `[QA-REPORT] ${date} — ${critical} critici, ${high} alti`;
 const body = [
   `Report automatico del QA cloud: ${runUrl}`,
   '',
@@ -42,7 +44,7 @@ async function apiCall(path, opts = {}) {
 
 const open = await apiCall('/issues?state=open&per_page=30');
 if (!open.ok) { console.log('publish: lettura issue fallita', open.status); process.exit(0); }
-const existing = (open.json || []).find(i => !i.pull_request && String(i.title || '').startsWith('[QA]'));
+const existing = (open.json || []).find(i => !i.pull_request && String(i.title || '').startsWith('[QA-REPORT]'));
 if (existing) {
   const c = await apiCall(`/issues/${existing.number}/comments`, { method: 'POST', body: JSON.stringify({ body }) });
   console.log(c.ok ? `publish: commento aggiunto alla issue #${existing.number}` : `publish: commento fallito ${c.status}`);
