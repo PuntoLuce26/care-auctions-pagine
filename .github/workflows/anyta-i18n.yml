@@ -1,0 +1,60 @@
+name: anyta-i18n
+# Dizionari di Anyta nelle 91 lingue (LINGUE91) dalla sorgente en.json (e it.json),
+# con il motore di traduzione del worker icare-ai (Workers AI m2m100, costo zero).
+# I file finiscono in anyta/i18n/ e Claude li consegna a Emergent (public/i18n).
+# Claude (23/12/2026): ogni lingua nuova richiede una ricompilazione su Emergent.
+on:
+  schedule:
+    - cron: "15 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      forza:
+        description: "Rigenera tutti i dizionari anche se en/it non sono cambiati"
+        type: boolean
+        default: false
+      only:
+        description: "Codici lingua separati da virgola (vuoto = tutte le 91)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: anyta-i18n
+  cancel-in-progress: false
+jobs:
+  genera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Genera i dizionari (una lingua per volta, ritmi del worker)
+        env:
+          REGIA_KEY: ${{ secrets.REGIA_KEY }}
+          FORZA: ${{ github.event.inputs.forza }}
+          ONLY: ${{ github.event.inputs.only }}
+          MAX_MINUTES: "300"
+          CONCORRENZA: "6"
+        run: node scripts/anyta-i18n.mjs
+      - name: Commit e push
+        shell: bash
+        run: |
+          git config user.name "CARe Cloud"
+          git config user.email "cloud@careauctions.co"
+          git add anyta/i18n
+          if git diff --cached --quiet; then echo "nessuna variazione"; exit 0; fi
+          git commit -m "anyta-i18n: dizionari 91 lingue ($(date -u +%FT%TZ))"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            if git merge -q --no-edit -X ours FETCH_HEAD; then
+              if git push -q origin HEAD:main; then echo "push ok (tentativo $i)"; exit 0; fi
+            else
+              git merge --abort 2>/dev/null || true
+            fi
+            sleep 5
+          done
+          echo "::error::push fallito dopo 5 tentativi"; exit 1
