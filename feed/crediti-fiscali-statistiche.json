@@ -4,21 +4,21 @@
   "canaryNota": "valore di riconoscimento della copia dei dati",
   "titolo": "Crediti fiscali",
   "sottotitolo": "Crediti d'imposta e tributari ceduti nelle procedure concorsuali (dati veri dal PVP)",
-  "generatoIl": "2026-12-22T11:48:59.581Z",
-  "aggiornato": "2026-12-22",
+  "generatoIl": "2026-12-23T11:39:36.182Z",
+  "aggiornato": "2026-12-23",
   "fonte": "PVP — Portale delle Vendite Pubbliche, Ministero della Giustizia (pvp.giustizia.it)",
   "query": "tipoLotto=VALORI-CREDITI (filtro locale: crediti fiscali)",
   "licenza": "Dati pubblici del PVP (Portale delle Vendite Pubbliche, Ministero della Giustizia). Riuso consentito per finalità informative con citazione della fonte; nessun dato personale oltre a quanto già pubblico nel bando.",
   "metodo": "Crediti fiscali = lotti con categoria credito il cui bando cita credito d'imposta, superbonus/bonus edilizi, IVA, IRES/IRAP, crediti tributari o erario. Il sottotipo è letto dal testo pubblico del bando con regole dichiarate e ordinate; se nessuna regola combacia il lotto resta \"fiscale-generico\". Valore nominale solo se scritto nel bando. Nessun importo stimato.",
-  "totale": 377,
-  "dichiaratoPVP": 1074,
-  "fiscaliNelPvp": 380,
+  "totale": 378,
+  "dichiaratoPVP": 1077,
+  "fiscaliNelPvp": 381,
   "esclusi": {
    "categoria-non-credito": 3
   },
   "perSottotipo": {
    "bonus-edilizi-superbonus": 129,
-   "iva": 125,
+   "iva": 126,
    "fiscale-generico": 75,
    "credito-d-imposta": 22,
    "tributario-erario": 15,
@@ -28,18 +28,18 @@
    "conclusa-esito-non-pubblicato": 305,
    "deserta": 37,
    "in-programma": 22,
-   "aggiudicata": 12,
+   "aggiudicata": 13,
    "sospesa": 1
   },
   "fasceImportoNominale": {
+   "10k-50k": 28,
    "50k-250k": 28,
-   "10k-50k": 27,
    "fino-10k": 19,
    "250k-1M": 10,
    "oltre-1M": 6
   },
   "fascePrezzoBase": {
-   "10k-50k": 143,
+   "10k-50k": 144,
    "50k-250k": 86,
    "fino-10k": 81,
    "250k-1M": 37,
@@ -47,27 +47,27 @@
   },
   "copertura": {
    "importo": {
-    "con": 90,
-    "su": 377,
-    "pct": 23.9
+    "con": 91,
+    "su": 378,
+    "pct": 24.1
    },
    "regione": {
-    "con": 245,
-    "su": 377,
-    "pct": 65
+    "con": 246,
+    "su": 378,
+    "pct": 65.1
    },
    "tribunale": {
-    "con": 374,
-    "su": 377,
+    "con": 375,
+    "su": 378,
     "pct": 99.2
    }
   },
   "regioni": 16,
   "province": 48,
-  "sommaPrezzoBase": 61973346,
-  "sommaValoreNominaleDichiarato": 26664522,
+  "sommaPrezzoBase": 61989437,
+  "sommaValoreNominaleDichiarato": 26693778,
   "freschezza": {
-   "ultimaRaccolta": "2026-12-22",
+   "ultimaRaccolta": "2026-12-23",
    "dataLottoPiuRecente": "2027-02-25",
    "dataLottoPiuVecchio": "2024-01-09"
   },
@@ -75,7 +75,7 @@
  },
  "perRegione": {
   "Lazio": 55,
-  "Lombardia": 44,
+  "Lombardia": 45,
   "Emilia-Romagna": 33,
   "Toscana": 29,
   "Veneto": 26,
@@ -93,7 +93,7 @@
  },
  "perProvincia": {
   "Roma": 49,
-  "Milano": 29,
+  "Milano": 30,
   "Modena": 16,
   "Massa-Carrara": 11,
   "Ravenna": 10,
