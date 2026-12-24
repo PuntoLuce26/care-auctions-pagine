@@ -1,33 +1,33 @@
 {
-  "ok": true,
-  "aggiornato": "2026-12-24T05:51:53.179Z",
+  "ok": false,
+  "aggiornato": "2026-12-24T06:08:20.617Z",
   "base": "https://careauctions.co",
-  "run": "51521242757",
+  "run": "51523539887",
   "checks": [
     {
       "id": "icare_success_fee",
-      "ok": true,
-      "det": "HTTP 200"
+      "ok": false,
+      "det": "HTTP 0"
     },
     {
       "id": "icare_perimetro",
-      "ok": true,
-      "det": "HTTP 200"
+      "ok": false,
+      "det": "HTTP 0"
     },
     {
       "id": "icare_registrato",
-      "ok": true,
-      "det": "HTTP 200"
+      "ok": false,
+      "det": "HTTP 0"
     },
     {
       "id": "cervello_json",
-      "ok": true,
-      "det": "HTTP 200 · età 0.0g"
+      "ok": false,
+      "det": "HTTP 0 · età 999.0g"
     },
     {
       "id": "ai_knowledge",
-      "ok": true,
-      "det": "HTTP 200 · 7336B"
+      "ok": false,
+      "det": "HTTP 0 · 0B"
     },
     {
       "id": "ai_education_stato",
@@ -47,12 +47,12 @@
     {
       "id": "qa_stato",
       "ok": true,
-      "det": "R2 · 0C/0A · 0.0h"
+      "det": "R2 · 0C/0A · 0.3h"
     },
     {
       "id": "mail_stato",
       "ok": true,
-      "det": "R2 · età 0.1h"
+      "det": "R2 · età 0.4h"
     },
     {
       "id": "perf_stato",
@@ -87,8 +87,34 @@
     {
       "id": "qa_workflow",
       "ok": true,
-      "det": "HTTP 200 · in_progress"
+      "det": "HTTP 200 · success"
     }
   ],
-  "anomalie": []
+  "anomalie": [
+    {
+      "componente": "ai",
+      "gravita": "high",
+      "oggetto": "icare_success_fee: HTTP 0"
+    },
+    {
+      "componente": "ai",
+      "gravita": "high",
+      "oggetto": "icare_perimetro: HTTP 0"
+    },
+    {
+      "componente": "ai",
+      "gravita": "high",
+      "oggetto": "icare_registrato: HTTP 0"
+    },
+    {
+      "componente": "ai",
+      "gravita": "high",
+      "oggetto": "cervello_json: HTTP 0 · età 999.0g"
+    },
+    {
+      "componente": "ai",
+      "gravita": "high",
+      "oggetto": "ai_knowledge: HTTP 0 · 0B"
+    }
+  ]
 }
