@@ -1,4 +1,4 @@
-CARe — rapporto visite · 24/12/2026, 00:58:22
+CARe — rapporto visite · 24/12/2026, 16:28:34
 
 VISITE UMANE — PostHog 330135 (solo chi accetta i cookie)
 - Ultimo giorno (2026-12-22, 2 giorni fa): 1 persone · 1 pagine viste · 1 sessioni
@@ -6,10 +6,10 @@ VISITE UMANE — PostHog 330135 (solo chi accetta i cookie)
 - Ultimi 7 giorni: 21 persone · 25 pagine viste · 21 sessioni
 
 RICHIESTE TOTALI — Cloudflare Web Analytics (bot, prerender e monitor compresi)
-- Ultimo giorno (2026-12-23, 1 giorni fa): 310 pagine viste · 310 visite
-- Doppia percentuale: vs giorno prima -18,4% · vs report precedente 0%
-- Totale cumulato: 29.100 pagine viste · 28.170 visite
-- Media ultimi 7 giorni: 299 pagine viste/giorno
+- Ultimo giorno (2026-12-23, 1 giorni fa): 430 pagine viste · 430 visite
+- Doppia percentuale: vs giorno prima +13,2% · vs report precedente +38,7%
+- Totale cumulato: 29.220 pagine viste · 28.290 visite
+- Media ultimi 7 giorni: 316 pagine viste/giorno
 - NOTA: le due fonti NON si sommano. Cloudflare conta le richieste, PostHog le persone che hanno accettato i cookie.
 
 VALORE
