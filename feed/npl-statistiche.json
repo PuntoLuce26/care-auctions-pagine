@@ -3,44 +3,44 @@
   "canary": "care-canary-d2c32afaa5d5",
   "canaryNota": "valore di riconoscimento della copia dei dati",
   "titolo": "NPL's — crediti in sofferenza e crediti in procedura (dati veri dal PVP)",
-  "generatoIl": "2026-12-23T11:39:36.173Z",
-  "aggiornato": "2026-12-23",
+  "generatoIl": "2026-12-24T11:43:39.303Z",
+  "aggiornato": "2026-12-24",
   "fonte": "PVP — Portale delle Vendite Pubbliche, Ministero della Giustizia (pvp.giustizia.it)",
   "query": "tipoLotto=VALORI-CREDITI",
   "licenza": "Dati pubblici del PVP (Portale delle Vendite Pubbliche, Ministero della Giustizia). Riuso consentito per finalità informative con citazione della fonte; nessun dato personale oltre a quanto già pubblico nel bando.",
   "metodo": "Classificazione conservativa dal testo pubblico del bando: NPL/sofferenza solo se dichiarati; crediti fiscali e titoli/quote esclusi (classi diverse, non NPL). Valore nominale solo se scritto nel bando.",
-  "totale": 254,
-  "dichiaratoPVP": 1077,
+  "totale": 255,
+  "dichiaratoPVP": 1080,
   "esclusi": {
-   "credito-fiscale": 381,
+   "credito-fiscale": 383,
    "titoli-e-quote": 423,
    "non-credito": 19
   },
   "copertura": {
    "importo": {
     "con": 46,
-    "su": 254,
-    "pct": 18.1
+    "su": 255,
+    "pct": 18
    },
    "regione": {
-    "con": 189,
-    "su": 254,
-    "pct": 74.4
+    "con": 190,
+    "su": 255,
+    "pct": 74.5
    },
    "tribunale": {
-    "con": 252,
-    "su": 254,
+    "con": 253,
+    "su": 255,
     "pct": 99.2
    }
   },
   "perTipo": {
-   "credito": 249,
+   "credito": 250,
    "NPL": 5
   },
   "perStato": {
    "conclusa-esito-non-pubblicato": 223,
    "deserta": 18,
-   "in-programma": 8,
+   "in-programma": 9,
    "aggiudicata": 5
   },
   "fasceImportoNominale": {
@@ -51,7 +51,7 @@
    "50k-250k": 6
   },
   "fascePrezzoBase": {
-   "10k-50k": 79,
+   "10k-50k": 80,
    "fino-10k": 67,
    "50k-250k": 35,
    "250k-1M": 29,
@@ -59,16 +59,16 @@
   },
   "regioni": 16,
   "province": 41,
-  "sommaPrezzoBase": 377615221,
+  "sommaPrezzoBase": 377645221,
   "freschezza": {
-   "ultimaRaccolta": "2026-12-23",
-   "dataLottoPiuRecente": "2027-02-25",
+   "ultimaRaccolta": "2026-12-24",
+   "dataLottoPiuRecente": "2027-03-09",
    "dataLottoPiuVecchio": "2024-01-12"
   },
   "nota": "Nessun numero inventato: i campi mancanti restano null e non vanno mostrati. Prezzo base = base d'asta del bando, NON il valore nominale del credito."
  },
  "perRegione": {
-  "Lazio": 54,
+  "Lazio": 55,
   "Sicilia": 32,
   "Toscana": 27,
   "Lombardia": 16,
@@ -86,7 +86,7 @@
   "Abruzzo": 1
  },
  "perProvincia": {
-  "Roma": 54,
+  "Roma": 55,
   "Palermo": 29,
   "Pistoia": 16,
   "Milano": 11,
