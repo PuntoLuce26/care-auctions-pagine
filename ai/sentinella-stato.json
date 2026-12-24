@@ -1,8 +1,8 @@
 {
-  "ok": false,
-  "aggiornato": "2026-12-24T10:44:51.013Z",
+  "ok": true,
+  "aggiornato": "2026-12-24T10:49:49.561Z",
   "base": "https://careauctions.co",
-  "run": "51568165562",
+  "run": "51569075772",
   "checks": [
     {
       "id": "icare_success_fee",
@@ -21,8 +21,8 @@
     },
     {
       "id": "cervello_json",
-      "ok": false,
-      "det": "HTTP 404 · età 999.0g"
+      "ok": true,
+      "det": "HTTP 200 · età 0.0g"
     },
     {
       "id": "ai_knowledge",
@@ -31,8 +31,8 @@
     },
     {
       "id": "ai_education_stato",
-      "ok": false,
-      "det": "HTTP 404"
+      "ok": true,
+      "det": "HTTP 200"
     },
     {
       "id": "llms_txt",
@@ -52,7 +52,7 @@
     {
       "id": "mail_stato",
       "ok": true,
-      "det": "R2 · età 0.3h"
+      "det": "R2 · età 0.4h"
     },
     {
       "id": "perf_stato",
@@ -90,16 +90,5 @@
       "det": "HTTP 200 · success"
     }
   ],
-  "anomalie": [
-    {
-      "componente": "ai",
-      "gravita": "high",
-      "oggetto": "cervello_json: HTTP 404 · età 999.0g"
-    },
-    {
-      "componente": "ai",
-      "gravita": "high",
-      "oggetto": "ai_education_stato: HTTP 404"
-    }
-  ]
+  "anomalie": []
 }
