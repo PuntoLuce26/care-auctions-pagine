@@ -1,11 +1,11 @@
 {
- "generato": "2026-12-25T13:01:41.119Z",
+ "generato": "2026-12-25T15:12:46.778Z",
  "semaforo": "rosso",
  "conteggi": {
-  "ok": 17,
+  "ok": 16,
   "giallo": 2,
   "rosso": 5,
-  "non_verificabile": 0
+  "non_verificabile": 1
  },
  "voci": [
   {
@@ -89,14 +89,14 @@
    "sezione": "feed",
    "nome": "statistiche",
    "stato": "ok",
-   "valore": "6 min",
-   "dettaglio": "318923 lotti"
+   "valore": "2 min",
+   "dettaglio": "318924 lotti"
   },
   {
    "sezione": "feed",
    "nome": "world",
    "stato": "rosso",
-   "valore": "61418 min",
+   "valore": "61549 min",
    "dettaglio": "33 paesi"
   },
   {
@@ -110,7 +110,7 @@
    "sezione": "feed",
    "nome": "san-pasquale-foto",
    "stato": "rosso",
-   "valore": "61655 min",
+   "valore": "61786 min",
    "dettaglio": "37 foto"
   },
   {
@@ -158,15 +158,15 @@
   {
    "sezione": "mail",
    "nome": "allarmi",
-   "stato": "ok",
-   "valore": "0",
-   "dettaglio": "2026-12-25T12:41:36.950Z"
+   "stato": "giallo",
+   "valore": "3",
+   "dettaglio": "2026-12-25T15:11:38.702Z"
   },
   {
    "sezione": "sentinella",
-   "nome": "ok",
-   "stato": "giallo",
-   "valore": "1 anomalie vere",
+   "nome": "ai/sentinella-stato.json",
+   "stato": "non_verificabile",
+   "valore": "503",
    "dettaglio": ""
   },
   {
