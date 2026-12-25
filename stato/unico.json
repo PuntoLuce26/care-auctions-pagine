@@ -1,11 +1,11 @@
 {
- "generato": "2026-12-25T15:12:46.778Z",
+ "generato": "2026-12-25T17:56:11.194Z",
  "semaforo": "rosso",
  "conteggi": {
-  "ok": 16,
-  "giallo": 2,
+  "ok": 18,
+  "giallo": 1,
   "rosso": 5,
-  "non_verificabile": 1
+  "non_verificabile": 0
  },
  "voci": [
   {
@@ -89,14 +89,14 @@
    "sezione": "feed",
    "nome": "statistiche",
    "stato": "ok",
-   "valore": "2 min",
+   "valore": "7 min",
    "dettaglio": "318924 lotti"
   },
   {
    "sezione": "feed",
    "nome": "world",
    "stato": "rosso",
-   "valore": "61549 min",
+   "valore": "61712 min",
    "dettaglio": "33 paesi"
   },
   {
@@ -110,7 +110,7 @@
    "sezione": "feed",
    "nome": "san-pasquale-foto",
    "stato": "rosso",
-   "valore": "61786 min",
+   "valore": "61950 min",
    "dettaglio": "37 foto"
   },
   {
@@ -123,9 +123,9 @@
   {
    "sezione": "prerender",
    "nome": "snapshot vs vivo",
-   "stato": "giallo",
-   "valore": "snapshot non letto",
-   "dettaglio": "drift: i crawler ricevono un bundle vecchio"
+   "stato": "ok",
+   "valore": "main.4314ef6a.js / main.4314ef6a.js",
+   "dettaglio": ""
   },
   {
    "sezione": "prerender",
@@ -159,14 +159,14 @@
    "sezione": "mail",
    "nome": "allarmi",
    "stato": "giallo",
-   "valore": "3",
-   "dettaglio": "2026-12-25T15:11:38.702Z"
+   "valore": "6",
+   "dettaglio": "2026-12-25T17:46:13.202Z"
   },
   {
    "sezione": "sentinella",
-   "nome": "ai/sentinella-stato.json",
-   "stato": "non_verificabile",
-   "valore": "503",
+   "nome": "ok",
+   "stato": "ok",
+   "valore": "nessuna anomalia vera",
    "dettaglio": ""
   },
   {
