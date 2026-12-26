@@ -3,65 +3,65 @@
   "canary": "care-canary-d2c32afaa5d5",
   "canaryNota": "valore di riconoscimento della copia dei dati",
   "titolo": "NPL's — crediti in sofferenza e crediti in procedura (dati veri dal PVP)",
-  "generatoIl": "2026-12-25T11:39:39.524Z",
-  "aggiornato": "2026-12-25",
+  "generatoIl": "2026-12-26T18:19:15.048Z",
+  "aggiornato": "2026-12-26",
   "fonte": "PVP — Portale delle Vendite Pubbliche, Ministero della Giustizia (pvp.giustizia.it)",
   "query": "tipoLotto=VALORI-CREDITI",
   "licenza": "Dati pubblici del PVP (Portale delle Vendite Pubbliche, Ministero della Giustizia). Riuso consentito per finalità informative con citazione della fonte; nessun dato personale oltre a quanto già pubblico nel bando.",
   "metodo": "Classificazione conservativa dal testo pubblico del bando: NPL/sofferenza solo se dichiarati; crediti fiscali e titoli/quote esclusi (classi diverse, non NPL). Valore nominale solo se scritto nel bando.",
-  "totale": 254,
-  "dichiaratoPVP": 1079,
+  "totale": 252,
+  "dichiaratoPVP": 1076,
   "esclusi": {
    "credito-fiscale": 383,
-   "titoli-e-quote": 423,
+   "titoli-e-quote": 422,
    "non-credito": 19
   },
   "copertura": {
    "importo": {
-    "con": 46,
-    "su": 254,
-    "pct": 18.1
+    "con": 45,
+    "su": 252,
+    "pct": 17.9
    },
    "regione": {
-    "con": 190,
-    "su": 254,
-    "pct": 74.8
+    "con": 188,
+    "su": 252,
+    "pct": 74.6
    },
    "tribunale": {
-    "con": 252,
-    "su": 254,
+    "con": 250,
+    "su": 252,
     "pct": 99.2
    }
   },
   "perTipo": {
-   "credito": 249,
+   "credito": 247,
    "NPL": 5
   },
   "perStato": {
    "conclusa-esito-non-pubblicato": 223,
-   "deserta": 18,
+   "deserta": 17,
    "in-programma": 9,
-   "aggiudicata": 4
+   "aggiudicata": 3
   },
   "fasceImportoNominale": {
-   "fino-10k": 12,
+   "fino-10k": 11,
    "10k-50k": 10,
    "oltre-1M": 9,
    "250k-1M": 9,
    "50k-250k": 6
   },
   "fascePrezzoBase": {
-   "10k-50k": 80,
-   "fino-10k": 66,
+   "10k-50k": 79,
+   "fino-10k": 65,
    "50k-250k": 35,
    "250k-1M": 29,
    "oltre-1M": 23
   },
   "regioni": 16,
-  "province": 41,
-  "sommaPrezzoBase": 377643221,
+  "province": 39,
+  "sommaPrezzoBase": 377601923,
   "freschezza": {
-   "ultimaRaccolta": "2026-12-25",
+   "ultimaRaccolta": "2026-12-26",
    "dataLottoPiuRecente": "2027-03-09",
    "dataLottoPiuVecchio": "2024-01-12"
   },
@@ -74,9 +74,9 @@
   "Lombardia": 16,
   "Calabria": 13,
   "Emilia-Romagna": 12,
-  "Piemonte": 8,
   "Veneto": 7,
-  "Sardegna": 6,
+  "Piemonte": 7,
+  "Sardegna": 5,
   "Marche": 3,
   "Campania": 2,
   "Liguria": 2,
@@ -111,13 +111,11 @@
   "Salerno": 1,
   "L'Aquila": 1,
   "Padova": 1,
-  "Alessandria": 1,
   "Como": 1,
   "Modena": 1,
   "Caserta": 1,
   "Cagliari": 1,
   "Brescia": 1,
-  "Nuoro": 1,
   "Vicenza": 1,
   "Varese": 1,
   "Pisa": 1,
