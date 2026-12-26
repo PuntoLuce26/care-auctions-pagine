@@ -20,7 +20,11 @@ jobs:
           node-version: "22"
       - name: raccolta NPL's dal PVP
         run: |
-          node scripts/npl-raccogli.js || echo "NPL raccolta non riuscita (dataset intatto)"
+          set -euo pipefail
+          if ! node scripts/npl-raccogli.js; then
+            echo "::error::Raccolta NPL/crediti fiscali non riuscita (PVP: dettagli dei tentativi sopra). Nessun dataset scritto; le soglie di qualità restano invariate."
+            exit 1
+          fi
       - name: controllo qualità
         run: |
           node - <<'NODE'
