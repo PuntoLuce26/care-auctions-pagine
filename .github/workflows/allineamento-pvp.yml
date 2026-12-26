@@ -18,10 +18,37 @@ jobs:
         id: c
         run: |
           set -u
-          PVP=$(curl -s -m 40 -X POST "https://pvp.giustizia.it/ric-496b258c-986a1b71/ric-ms/ricerca/vendite?page=0&size=1&language=it&sort=dataOraVendita%2Cdesc" -H 'content-type: application/json' -H 'User-Agent: Mozilla/5.0 (Macintosh) Chrome/120' -d '{}' | python3 -c "import json,sys;print(json.load(sys.stdin).get('body',{}).get('totalElements',''))")
-          NOSTRO=$(python3 -c "import json;print(json.load(open('feed/indice.json')).get('totali',0))")
+          PVP=""
+          CODE="000"
+          SIZE="0"
+          CORPO=""
+          for tentativo in 1 2 3 4 5; do
+            TMP="$(mktemp)"
+            CODE=$(curl -sS -m 40 -o "$TMP" -w '%{http_code}' -X POST "https://pvp.giustizia.it/ric-496b258c-986a1b71/ric-ms/ricerca/vendite?page=0&size=1&language=it&sort=dataOraVendita%2Cdesc" -H 'content-type: application/json' -H 'User-Agent: Mozilla/5.0 (Macintosh) Chrome/120' -d '{}' 2>/dev/null || true)
+            [ -n "$CODE" ] || CODE=000
+            SIZE=$(wc -c < "$TMP" | tr -d ' ')
+            PVP=$(python3 -c "import json; print(json.load(open('$TMP')).get('body',{}).get('totalElements',''))" 2>/dev/null || true)
+            if [ -n "$PVP" ] && [ "$PVP" -gt 0 ] 2>/dev/null; then
+              rm -f "$TMP"
+              break
+            fi
+            CORPO=$(head -c 120 "$TMP" | tr '\n' ' ')
+            echo "tentativo $tentativo/5: PVP non valido — HTTP $CODE, $SIZE B, totalElements='${PVP:-}' · ${CORPO:-corpo vuoto}"
+            rm -f "$TMP"
+            PVP=""
+            if [ "$tentativo" -lt 5 ]; then sleep $((tentativo * 10)); fi
+          done
+          if [ -z "$PVP" ]; then
+            echo "::error::PVP non ha risposto con JSON valido dopo 5 tentativi (ultimo HTTP $CODE, $SIZE B). Giro annullato: feed/allineamento.json non viene toccato e feed-sync non viene lanciato."
+            exit 1
+          fi
+          NOSTRO=$(python3 -c "import json;print(json.load(open('feed/indice.json')).get('totali',0))" 2>/dev/null || true)
+          if [ -z "$NOSTRO" ]; then
+            echo "::error::feed/indice.json illeggibile: impossibile calcolare il delta. Giro annullato."
+            exit 1
+          fi
           echo "PVP=$PVP nostro=$NOSTRO"
-          DELTA=$(( ${PVP:-0} - ${NOSTRO:-0} ))
+          DELTA=$(( PVP - NOSTRO ))
           python3 - "$PVP" "$NOSTRO" "$DELTA" <<'PY2'
           import json,sys,datetime
           pvp=int(sys.argv[1] or 0); nostro=int(sys.argv[2] or 0); delta=int(sys.argv[3] or 0)
