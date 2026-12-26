@@ -1,6 +1,6 @@
 # Stato CAReAuctions — ROSSO
 
-> 2026-12-26T12:16:06.167Z · 18 ok · 1 gialli · 5 rossi · 0 non verificabili
+> 2026-12-26T13:53:28.863Z · 17 ok · 2 gialli · 5 rossi · 0 non verificabili
 
 ## rotte
 
@@ -18,19 +18,19 @@
 
 ## feed
 
-- · **statistiche** — 20 min · 318440 lotti
-- X **world** — 62812 min · 33 paesi
+- · **statistiche** — 34 min · 318440 lotti
+- X **world** — 62909 min · 33 paesi
 - X **ricevute** — 410
-- X **san-pasquale-foto** — 63050 min · 37 foto
+- X **san-pasquale-foto** — 63147 min · 37 foto
 
 ## build
 
-- · **sito vs origine** — main.4314ef6a.js / main.4314ef6a.js
+- · **sito vs origine** — main.0982513b.js / main.0982513b.js
 
 ## prerender
 
 - · **snapshot vs vivo** — main.4314ef6a.js / main.4314ef6a.js
-- · **bot allineato** — main.4314ef6a.js
+- ! **bot allineato** — main.4314ef6a.js
 
 ## worker
 
@@ -39,15 +39,15 @@
 
 ## qa
 
-- · **critici** — 0 · 4 controlli
+- · **critici** — 0 · 8 controlli
 
 ## mail
 
-- ! **allarmi** — 3 · 2026-12-26T12:06:05.914Z
+- ! **allarmi** — 2 · 2026-12-26T13:35:57.457Z
 
 ## sentinella
 
-- · **ok** — nessuna anomalia vera
+- · **ok** — nessuna anomalia vera · 1 note dichiarate, ignorate
 
 ## perf
 
@@ -55,7 +55,7 @@
 
 ## github
 
-- · **run rossi (2h)** — 0 isolati
+- · **run rossi (2h)** — 1 isolati · verifica-playwright (una volta sola: race nota)
 
 
 _Generato da scripts/stato-unico.mjs. Un solo stato, un solo posto: se una sonda non risponde la dichiara non verificabile, mai rotta._

@@ -1,9 +1,9 @@
 {
- "generato": "2026-12-26T12:16:06.167Z",
+ "generato": "2026-12-26T13:53:28.863Z",
  "semaforo": "rosso",
  "conteggi": {
-  "ok": 18,
-  "giallo": 1,
+  "ok": 17,
+  "giallo": 2,
   "rosso": 5,
   "non_verificabile": 0
  },
@@ -89,14 +89,14 @@
    "sezione": "feed",
    "nome": "statistiche",
    "stato": "ok",
-   "valore": "20 min",
+   "valore": "34 min",
    "dettaglio": "318440 lotti"
   },
   {
    "sezione": "feed",
    "nome": "world",
    "stato": "rosso",
-   "valore": "62812 min",
+   "valore": "62909 min",
    "dettaglio": "33 paesi"
   },
   {
@@ -110,14 +110,14 @@
    "sezione": "feed",
    "nome": "san-pasquale-foto",
    "stato": "rosso",
-   "valore": "63050 min",
+   "valore": "63147 min",
    "dettaglio": "37 foto"
   },
   {
    "sezione": "build",
    "nome": "sito vs origine",
    "stato": "ok",
-   "valore": "main.4314ef6a.js / main.4314ef6a.js",
+   "valore": "main.0982513b.js / main.0982513b.js",
    "dettaglio": ""
   },
   {
@@ -130,7 +130,7 @@
   {
    "sezione": "prerender",
    "nome": "bot allineato",
-   "stato": "ok",
+   "stato": "giallo",
    "valore": "main.4314ef6a.js",
    "dettaglio": ""
   },
@@ -153,21 +153,21 @@
    "nome": "critici",
    "stato": "ok",
    "valore": "0",
-   "dettaglio": "4 controlli"
+   "dettaglio": "8 controlli"
   },
   {
    "sezione": "mail",
    "nome": "allarmi",
    "stato": "giallo",
-   "valore": "3",
-   "dettaglio": "2026-12-26T12:06:05.914Z"
+   "valore": "2",
+   "dettaglio": "2026-12-26T13:35:57.457Z"
   },
   {
    "sezione": "sentinella",
    "nome": "ok",
    "stato": "ok",
    "valore": "nessuna anomalia vera",
-   "dettaglio": ""
+   "dettaglio": "1 note dichiarate, ignorate"
   },
   {
    "sezione": "perf",
@@ -180,8 +180,8 @@
    "sezione": "github",
    "nome": "run rossi (2h)",
    "stato": "ok",
-   "valore": "0 isolati",
-   "dettaglio": ""
+   "valore": "1 isolati",
+   "dettaglio": "verifica-playwright (una volta sola: race nota)"
   }
  ]
 }
