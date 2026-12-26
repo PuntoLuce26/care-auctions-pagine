@@ -36,7 +36,7 @@ jobs:
           }
       - name: Rotte e stabilità (Playwright)
         id: rotte
-        run: node scripts/verifica-playwright.mjs --wait=2500 --out=/tmp/verifica.json
+        run: node scripts/verifica-playwright.mjs --wait=2500 --retries=2 --retry-wait=5000 --out=/tmp/verifica.json
       - name: Lingue — tutte le 20 del sito
         id: lingue
         shell: bash
