@@ -49,6 +49,8 @@ const MAX_PAGINE = 12;          // VALORI-CREDITI sul PVP: 1116 lotti = 12 pagin
 const DELAY_MS = 400;
 const TIMEOUT_MS = 30000;
 const UA = 'Mozilla/5.0 (compatible; puntoluce-npl/1.0; +https://careauctions.co)';
+const PVP_TENTATIVI = 5;          // tentativi per pagina contro risposte vuote/HTML/timeout
+const PVP_ATTESE = [2000, 5000, 10000, 15000]; // attesa crescente tra un tentativo e l'altro
 
 const LICENZA_PVP =
   'Dati pubblici del PVP (Portale delle Vendite Pubbliche, Ministero della Giustizia). ' +
@@ -104,6 +106,24 @@ function get(host, percorso) {
   });
 }
 const dormi = ms => new Promise(s => setTimeout(s, ms));
+async function paginaPVP(prefisso, p) {
+  let ultimo = { s: 0, t: 'nessun tentativo' };
+  for (let tentativo = 1; tentativo <= PVP_TENTATIVI; tentativo++) {
+    const r = await post('pvp.giustizia.it', '/' + prefisso + '/ric-ms/ricerca/vendite?page=' + p + '&size=' + SIZE + '&language=it&sort=dataOraVendita%2Cdesc', { tipoLotto: 'VALORI-CREDITI' });
+    ultimo = r;
+    if (r.s === 200) {
+      let j = null;
+      try { j = JSON.parse(r.t); } catch (e) {}
+      if (j && j.body && Array.isArray(j.body.content)) return { ok: true, j };
+      console.log('  pagina ' + p + ': tentativo ' + tentativo + '/' + PVP_TENTATIVI + ' — HTTP 200 ma JSON non leggibile: ' + String(r.t || '').slice(0, 100).replace(/\s+/g, ' '));
+    } else {
+      console.log('  pagina ' + p + ': tentativo ' + tentativo + '/' + PVP_TENTATIVI + ' — HTTP ' + r.s + ' · ' + String(r.t || '').slice(0, 120).replace(/\s+/g, ' '));
+    }
+    if (tentativo < PVP_TENTATIVI) await dormi(PVP_ATTESE[tentativo - 1] || 15000);
+  }
+  return { ok: false, ultimo };
+}
+
 
 async function scopriPrefisso() {
   for (const n of PREFISSI_NOTI) {
@@ -278,17 +298,31 @@ function conta(arr, f) {
   } else {
     const prefisso = await scopriPrefisso();
     console.log('prefisso PVP: ' + prefisso);
+    console.log('PVP: ' + PVP_TENTATIVI + ' tentativi per pagina, attese ' + PVP_ATTESE.join('/') + ' ms');
     raw = []; const visti = new Set(); let dichiarato = 0;
+    let errorePVP = null;
     for (let p = 0; p < maxPagine; p++) {
-      const r = await post('pvp.giustizia.it', '/' + prefisso + '/ric-ms/ricerca/vendite?page=' + p + '&size=' + SIZE + '&language=it&sort=dataOraVendita%2Cdesc', { tipoLotto: 'VALORI-CREDITI' });
-      if (r.s !== 200) { console.log('pagina ' + p + ': stato ' + r.s + ' — stop'); break; }
-      let j; try { j = JSON.parse(r.t); } catch (e) { console.log('pagina ' + p + ': JSON non leggibile — stop'); break; }
-      dichiarato = j.body.totalElements || 0;
+      const esito = await paginaPVP(prefisso, p);
+      if (!esito.ok) {
+        const u = esito.ultimo || {};
+        errorePVP = 'pagina ' + p + ' non disponibile dopo ' + PVP_TENTATIVI + ' tentativi (ultimo stato ' + u.s + ' · ' + String(u.t || '').slice(0, 120).replace(/\s+/g, ' ') + ')';
+        break;
+      }
+      const j = esito.j;
+      dichiarato = Number(j.body.totalElements || 0);
       const c = (j.body.content || []);
+      if (p === 0 && (dichiarato <= 0 || c.length === 0)) {
+        errorePVP = 'pagina 0 valida ma senza lotti (totalElements=' + dichiarato + ', content=' + c.length + ')';
+        break;
+      }
       for (const x of c) if (x && x.id != null && !visti.has(String(x.id))) { visti.add(String(x.id)); raw.push(x); }
       console.log('  pagina ' + p + ' · cumulato ' + raw.length + '/' + dichiarato);
       if (c.length < SIZE) break;
       await dormi(DELAY_MS);
+    }
+    if (errorePVP) {
+      console.error('ERRORE PVP: ' + errorePVP + ' — nessun dataset scritto, i file esistenti restano intatti');
+      process.exit(1);
     }
     fs.mkdirSync(path.join(OUT_DIR, 'grezzi'), { recursive: true });
     fs.writeFileSync(path.join('/tmp', 'pvp-valori-crediti-' + oggi + '.json'),
