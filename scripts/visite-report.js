@@ -21,46 +21,23 @@
  *  Cloudflare RUM e' una nota secondaria CAMPIONATA, senza totale cumulato.
  *
  *  «DATI FERMI» nell'oggetto SOLO se l'ultima riga D1 (la piu' recente dei due siti) e' piu' vecchia
- *  di 2 ore. Scrive visite/stato.json + visite/QUADRO.md e manda l'email.
+ *  di 2 ore. Scrive lo stato su R2 care-stato (privato, mai nel repo pubblico) e manda l'email interna a Gianluca.
  */
-const fs = require('fs');
-const path = require('path');
 const K = process.env.REGIA_KEY || '';
 const WORKER = 'https://icare-ai.misty-mode-1cbc.workers.dev';
 const STATS = 'https://careauctions.co/statistiche';
 const PH_KEY = process.env.POSTHOG_API_KEY || '';
 const PH_PROJECT = process.env.POSTHOG_PROJECT_ID || '330135';
 const PH_HOSTS = [process.env.POSTHOG_HOST || 'https://eu.posthog.com', 'https://us.posthog.com'];
-const DIR = path.join(process.cwd(), 'visite');
-const STATO = path.join(DIR, 'stato.json');
-const QUADRO = path.join(DIR, 'QUADRO.md');
+// Stato PRIVATO su R2 care-stato (mai nel repo pubblico).
+const R2_PREFISSO = process.env.R2_PREFIX || 'stato/visite/';
+const CF_ACCOUNT = process.env.CF_ACCOUNT_ID || 'd5d20864ee7f83c32c9eeb5fcbda6edb';
+const CF_BUCKET = 'care-stato';
+const CF_TOKEN = process.env.CLOUDFLARE_API_TOKEN || '';
 const FILTRO_DAL = '2026-12-27';
 const SOGLIA_FERMO_MIN = 120;
 
-// ---- parametri del valore (si toccano qui, non nel codice sparso) ----
-const VAL = {
-  ricostruzione: { ore: 1400, tariffa: 45, software: 63000, dati: 12000, brand: 6000, totale: 81000 },
-  debiti: { finanziamentoSoci: 1000, klarna: 50.31, totale: 1050.31 },
-  prezzi: { icare: 179, ishop: 129, ipartner: 799, successFeeMedia: 3000 },
-  scenari: {
-    prudente: { icare: 200, ishop: 40, ipartner: 4, pratiche: 12, multiplo: 3 },
-    base: { icare: 500, ishop: 150, ipartner: 10, pratiche: 36, multiplo: 3 },
-    ottimista: { icare: 1200, ishop: 400, ipartner: 25, pratiche: 72, multiplo: 4 },
-  },
-};
-// ---- avanzamento dei lavori (percentuali dichiarate, aggiornate a mano quando si chiude un blocco) ----
-const LAVORI = [
-  ['Piattaforma CAReAuctions (aste, iCARe, iDati)', 92],
-  ['Feed dati (321k lotti, 22 software cloud)', 95],
-  ['SEO Italia (A chiuso, B in corso)', 55],
-  ['SEO mondo (8 lingue, C avviata)', 20],
-  ['iShop (struttura Emergent, dati e link nostri)', 35],
-  ['Affiliazioni (programmi, /vai, click)', 40],
-  ['Pagamenti e abbonamenti', 55],
-  ['Automazioni e QA (cloud, 2 report/giorno)', 85],
-  ['Secondo Cervello e memoria', 90],
-  ['Marchi e affidabilita legale', 60],
-];
+// ---- i parametri economici (VAL e LAVORI) vivono su R2 privato: stato/visite/economia.json ----
 
 const nf = (n) => Number(n || 0).toLocaleString('it-IT');
 const oraLocale = () => new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
@@ -168,10 +145,28 @@ async function posthog() {
   return { errore: ultimoErrore || 'PostHog non raggiungibile' };
 }
 
-function leggiStato() { try { return JSON.parse(fs.readFileSync(STATO, 'utf8')); } catch (e) { return null; } }
+async function r2get(chiave) {
+  if (!CF_TOKEN) return { errore: 'CLOUDFLARE_API_TOKEN assente' };
+  try {
+    const r = await fetch('https://api.cloudflare.com/client/v4/accounts/' + CF_ACCOUNT + '/r2/buckets/' + CF_BUCKET + '/objects/' + chiave, { headers: { Authorization: 'Bearer ' + CF_TOKEN }, signal: AbortSignal.timeout(45000) });
+    if (r.status === 404) return { ok: true, testo: null };
+    if (!r.ok) return { errore: 'R2 HTTP ' + r.status };
+    return { ok: true, testo: await r.text() };
+  } catch (e) { return { errore: (e && e.message) || 'rete' }; }
+}
 
-function valutazione() {
-  const v = VAL;
+async function r2put(chiave, testo) {
+  if (!CF_TOKEN) return { ok: false, errore: 'CLOUDFLARE_API_TOKEN assente' };
+  try {
+    const r = await fetch('https://api.cloudflare.com/client/v4/accounts/' + CF_ACCOUNT + '/r2/buckets/' + CF_BUCKET + '/objects/' + chiave, { method: 'PUT', headers: { Authorization: 'Bearer ' + CF_TOKEN, 'Content-Type': 'text/plain; charset=utf-8' }, body: testo, signal: AbortSignal.timeout(45000) });
+    const j = await r.json().catch(() => ({}));
+    return { ok: r.ok && j.success === true, errore: (j && j.errors && j.errors[0] && j.errors[0].message) || null };
+  } catch (e) { return { ok: false, errore: (e && e.message) || 'rete' }; }
+}
+
+function valutazione(eco) {
+  if (!eco || !eco.val) return null;
+  const v = eco.val;
   const costo = v.ricostruzione.totale;
   const societa = Math.round((costo - v.debiti.totale) * 100) / 100;
   const scen = {};
@@ -200,7 +195,12 @@ function periodo(nome, p) {
   if (D.errore) fermi.push('D1 non disponibile');
   else if (D.ultimaRiga && D.ultimaRiga.oltreDueOre) fermi.push('D1 fermo all\'ultima riga del ' + (D.ultimaRiga.roma || 'n/d'));
 
-  const prec = leggiStato();
+  const stR2 = await r2get(R2_PREFISSO + 'stato.json');
+  let prec = null;
+  if (stR2.ok && stR2.testo) { try { prec = JSON.parse(stR2.testo); } catch (e) { prec = null; } }
+  const ecR2 = await r2get(R2_PREFISSO + 'economia.json');
+  let eco = null;
+  if (ecR2.ok && ecR2.testo) { try { eco = JSON.parse(ecR2.testo); } catch (e) { eco = null; } }
   const reportPrec = prec && prec.ultimoReport ? prec.ultimoReport : null;
   const phOut = ph.errore ? { giorno: null, persone: 0, pv: 0, sessioni: 0, personeIeri: 0, settimana: { persone: 0, pv: 0, sessioni: 0 }, serie7: [], ultimoConDati: null, giorniMisurati: 0, errore: ph.errore }
     : { giorno: ph.giorno, persone: ph.personeOggi, pv: ph.pvOggi, sessioni: ph.sessioniOggi, personeIeri: ph.personeIeri, pvIeri: ph.pvIeri, settimana: ph.settimana, serie7: ph.serie7, ultimoConDati: ph.ultimoConDati, giorniMisurati: ph.giorniMisurati, errore: null };
@@ -214,13 +214,11 @@ function periodo(nome, p) {
     cloudflare: { campionata: true, giorno: cf.giorno || null, pv: cf.pv || 0, visite: cf.visite || 0, giorniMisurati: cf.giorniMisurati || 0, errore: cf.errore || null },
     fontiFerme: fermi,
     limite: 'Le fonti non si sommano. D1 e\' il conteggio del nostro edge; PostHog conta chi accetta i cookie; Cloudflare RUM e\' campionato.',
-    valutazione: valutazione(),
-    lavori: LAVORI,
+    valutazione: valutazione(eco),
+    lavori: eco && Array.isArray(eco.lavori) ? eco.lavori : null,
   };
   const storico = ((prec && prec.report) || []).concat([report]).slice(-60);
   const nuovo = { aggiornato: new Date().toISOString(), ultimoReport: report, report: storico };
-  fs.mkdirSync(DIR, { recursive: true });
-  fs.writeFileSync(STATO, JSON.stringify(nuovo, null, 1));
 
   const V = report.valutazione;
   const righe = [];
@@ -280,19 +278,30 @@ function periodo(nome, p) {
   }
   righe.push('');
   righe.push('VALORE');
-  righe.push('- Costruito (costo di ricostruzione): ' + nf(V.costoRicostruzione) + ' EUR');
-  righe.push('- Societa oggi (patrimoniale, debiti ' + nf(V.debiti) + '): ' + nf(V.valoreSocietaOggi) + ' EUR');
-  for (const [k, s] of Object.entries(V.scenari5Anni)) righe.push('- 5 anni · ' + k + ': ricavo anno 5 ' + nf(s.ricavoAnno5) + ' EUR · valore ' + nf(s.valore) + ' EUR (x' + s.multiplo + ')');
+  if (!V) {
+    righe.push('- configurazione economica non disponibile (R2 ' + R2_PREFISSO + 'economia.json)');
+  } else {
+    righe.push('- Costruito (costo di ricostruzione): ' + nf(V.costoRicostruzione) + ' EUR');
+    righe.push('- Societa oggi (patrimoniale, debiti ' + nf(V.debiti) + '): ' + nf(V.valoreSocietaOggi) + ' EUR');
+    for (const [k, s] of Object.entries(V.scenari5Anni)) righe.push('- 5 anni · ' + k + ': ricavo anno 5 ' + nf(s.ricavoAnno5) + ' EUR · valore ' + nf(s.valore) + ' EUR (x' + s.multiplo + ')');
+  }
   righe.push('');
   righe.push('AVANZAMENTO');
-  for (const [n, p] of LAVORI) righe.push('- ' + n + ': ' + p + '%');
-  const mediaLav = Math.round(LAVORI.reduce((s, x) => s + x[1], 0) / LAVORI.length * 10) / 10;
-  righe.push('- Media complessiva: ' + mediaLav + '%');
+  const LAV = Array.isArray(report.lavori) ? report.lavori : null;
+  if (!LAV) {
+    righe.push('- configurazione non disponibile');
+  } else {
+    for (const [n, p] of LAV) righe.push('- ' + n + ': ' + p + '%');
+    const mediaLav = Math.round(LAV.reduce((s, x) => s + x[1], 0) / LAV.length * 10) / 10;
+    righe.push('- Media complessiva: ' + mediaLav + '%');
+  }
   righe.push('');
   righe.push('— rapporto automatico CARe (cloud, due volte al giorno)');
   const body = righe.join('\n');
-  fs.writeFileSync(QUADRO, body + '\n');
-  console.log(body);
+  const wStato = await r2put(R2_PREFISSO + 'stato.json', JSON.stringify(nuovo, null, 1));
+  const wQuadro = await r2put(R2_PREFISSO + 'QUADRO.md', body + '\n');
+  const salvataggioOk = !!(wStato.ok && wQuadro.ok);
+  if (!salvataggioOk) console.error('stato R2 NON salvato:', ((wStato.errore || '') + ' ' + (wQuadro.errore || '')).trim());
 
   // ---- oggetto: DATI FERMI solo se l'ultima riga D1 e' piu' vecchia di 2 ore ----
   let subject;
@@ -320,8 +329,9 @@ function periodo(nome, p) {
       'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit', '', body].join('\r\n');
     const raw = Buffer.from(mime, 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const s = await (await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify({ raw }) })).json();
-    console.log(s.id ? 'EMAIL INVIATA · id ' + s.id + ' · oggetto: ' + subject : 'invio fallito: ' + JSON.stringify(s));
+    console.log(s.id ? 'EMAIL INVIATA · id ' + s.id : 'invio fallito: ' + JSON.stringify(s).slice(0, 200));
   } else {
-    console.log('(secret Gmail assenti: rapporto scritto in visite/QUADRO.md)');
+    console.log('(secret Gmail assenti: rapporto salvato su R2)');
   }
+  if (!salvataggioOk) process.exitCode = 1;
 })().catch((e) => { console.error('errore:', e && e.message); process.exit(1); });
