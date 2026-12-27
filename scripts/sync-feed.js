@@ -63,11 +63,14 @@ function mappa(x){
   const prov=(x.indirizzo&&x.indirizzo.provincia)||''; const citta=(x.indirizzo&&x.indirizzo.citta)||'';
   const base=Number(x.prezzoBaseAsta)||0; const minima=Number(x.offertaMinima)||0;
   let scartoBaseMinima=base>0?Math.round((1-minima/base)*100):0; if(scartoBaseMinima<0)scartoBaseMinima=0; if(scartoBaseMinima>99)scartoBaseMinima=99;
-  const disp=Array.isArray(x.disponibilita)?x.disponibilita.join(','):String(x.disponibilita||'');
+  const dispU=[...new Set((Array.isArray(x.disponibilita)?x.disponibilita:[x.disponibilita]).flatMap(v=>v==null?[]:String(v).split(/[|,]/).map(s=>s.trim().toUpperCase())).filter(Boolean))];
+  let occ='UNKNOWN';
+  if(dispU.some(c=>c==='OCCUP'||c==='OCCST')) occ='OCCUPATO';
+  else if(dispU.length && dispU.every(c=>c==='LIBER')) occ='LIBERO';
   const o = { id:String(x.id), tipo:String(x.tipoLotto||'').indexOf('IMMOBIL')>=0?'IMMOBILIARE':'MOBILIARE',
     pubblicazione:x.dataPubblicazione||'', titolo:((x.categoriaBene&&x.categoriaBene[0])||String(x.categoriaLotto||''))+' · '+citta+' ('+prov+')',
     prezzoBase:base, minima, scontoPct:scartoBaseMinima, scartoBaseMinimaPct:scartoBaseMinima, dataAsta:x.dataVendita||'', regione:regioneDi(prov), citta,
-    tribunale:x.tribunale||'', occupazione:/OCCUP/.test(disp)?'OCCUPATO':'LIBERO',
+    tribunale:x.tribunale||'', occupazione:occ,
     link:'https://pvp.giustizia.it/pvp/it/detail_annuncio.page?idAnnuncio='+x.id, foto:x.immagineCover||x.immagine||'',
     documenti:[{tipo:'pagina ufficiale',url:'https://pvp.giustizia.it/pvp/it/detail_annuncio.page?idAnnuncio='+x.id}],
     descrizione:String(x.descLotto||'').slice(0,500) };
@@ -82,7 +85,6 @@ function mappa(x){
   // rialzo: rialzo minimo d'asta in euro, come lo pubblica il PVP
   const ri=Number(x.rialzoMinimo); if(x.rialzoMinimo!=null&&x.rialzoMinimo!==''&&isFinite(ri)) o.rialzo=ri;
   // disp: disponibilità (stato di occupazione) senza i doppioni che il PVP ripete — es. "LIBER" / "OCCUP"
-  const dispU=[...new Set((Array.isArray(x.disponibilita)?x.disponibilita:[x.disponibilita]).filter(v=>v!=null&&v!=='').map(String))];
   if(dispU.length) o.disp=dispU.join('|');
   // ora: orario di vendita HH:MM (serve alla distribuzione per ora)
   if(x.orarioVendita) o.ora=String(x.orarioVendita).slice(0,5);
