@@ -1,51 +1,554 @@
 {
- "aggiornato": "2026-12-26T23:25:11.022Z",
+ "aggiornato": "2026-12-27T08:40:53.214Z",
  "ultimoReport": {
-  "quando": "2026-12-26T23:25:11.022Z",
-  "fontiSeparate": true,
-  "limite": "le due fonti non si sommano: PostHog conta le persone che accettano i cookie, Cloudflare conta tutte le richieste (bot e prerender compresi)",
-  "cloudflare": {
-   "giorno": "2026-12-23",
-   "etaGiorni": 4,
-   "pv": 430,
-   "visite": 430,
-   "pvIeri": 380,
-   "visiteIeri": 380,
-   "media7": 4567,
-   "totalePv": 104410,
-   "totaleVisite": 103510,
-   "giorniMisurati": 68,
-   "errore": null,
-   "vsGiornoPrima": {
-    "pv": 13.2,
-    "visite": 13.2
+  "quando": "2026-12-27T08:40:53.214Z",
+  "fontePrimaria": "D1 care-aste/stats_eventi (rotta protetta /statistiche del worker careauctions-edge)",
+  "filtroDal": "2026-12-27",
+  "d1": {
+   "ultimaRiga": {
+    "ts": 1798360845,
+    "iso": "2026-12-27T08:40:45.000Z",
+    "roma": "27/12/2026 09:40:45",
+    "etaMinuti": 0,
+    "oltreDueOre": false
    },
-   "vsReportPrecedente": {
-    "pv": 0,
-    "visite": 0
+   "siti": {
+    "careauctions": {
+     "sito": "careauctions",
+     "etichetta": "CAReAuctions™ (careauctions.co)",
+     "ultima": {
+      "ts": 1798360845,
+      "iso": "2026-12-27T08:40:45.000Z",
+      "roma": "27/12/2026 09:40:45",
+      "etaMinuti": 0,
+      "oltreDueOre": false
+     },
+     "oggi": {
+      "pv": 7204,
+      "vis": 6936,
+      "bot": 22496,
+      "arrivi": 3,
+      "interno": 268,
+      "diretto": 6933
+     },
+     "ieri": {
+      "pv": 13053,
+      "vis": 12775,
+      "bot": 67522,
+      "arrivi": 11,
+      "interno": 278,
+      "diretto": 12764
+     },
+     "sette": {
+      "pv": 60650,
+      "vis": 58817,
+      "bot": 219655,
+      "arrivi": 35,
+      "interno": 1833,
+      "diretto": 58782
+     },
+     "ventotto": {
+      "pv": 60650,
+      "vis": 58817,
+      "bot": 219655,
+      "arrivi": 35,
+      "interno": 1833,
+      "diretto": 58782
+     },
+     "pagine": [
+      {
+       "k": "/",
+       "n": 9070
+      },
+      {
+       "k": "/idati",
+       "n": 630
+      },
+      {
+       "k": "/osservatorio",
+       "n": 588
+      },
+      {
+       "k": "/aggiudicazioni",
+       "n": 530
+      },
+      {
+       "k": "/buynow",
+       "n": 330
+      },
+      {
+       "k": "/buynow/san-pasquale",
+       "n": 282
+      },
+      {
+       "k": "/ilive",
+       "n": 259
+      },
+      {
+       "k": "/aste",
+       "n": 238
+      },
+      {
+       "k": "/ishop",
+       "n": 175
+      },
+      {
+       "k": "/piani",
+       "n": 159
+      },
+      {
+       "k": "/members",
+       "n": 141
+      },
+      {
+       "k": "/pubblica",
+       "n": 140
+      }
+     ],
+     "paesi": [
+      {
+       "k": "US",
+       "n": 37360
+      },
+      {
+       "k": "BR",
+       "n": 6068
+      },
+      {
+       "k": "AR",
+       "n": 1882
+      },
+      {
+       "k": "PK",
+       "n": 1441
+      },
+      {
+       "k": "BD",
+       "n": 926
+      },
+      {
+       "k": "VN",
+       "n": 816
+      },
+      {
+       "k": "GB",
+       "n": 785
+      },
+      {
+       "k": "CO",
+       "n": 773
+      },
+      {
+       "k": "ZA",
+       "n": 738
+      },
+      {
+       "k": "NL",
+       "n": 687
+      },
+      {
+       "k": "MA",
+       "n": 547
+      },
+      {
+       "k": "MX",
+       "n": 517
+      }
+     ],
+     "lingue": [
+      {
+       "k": "it",
+       "n": 47861
+      },
+      {
+       "k": "en",
+       "n": 378
+      },
+      {
+       "k": "es",
+       "n": 263
+      },
+      {
+       "k": "de",
+       "n": 243
+      },
+      {
+       "k": "fr",
+       "n": 235
+      },
+      {
+       "k": "ne",
+       "n": 204
+      },
+      {
+       "k": "ur",
+       "n": 203
+      },
+      {
+       "k": "id",
+       "n": 190
+      },
+      {
+       "k": "sr",
+       "n": 188
+      },
+      {
+       "k": "kk",
+       "n": 187
+      },
+      {
+       "k": "vi",
+       "n": 182
+      },
+      {
+       "k": "az",
+       "n": 180
+      }
+     ],
+     "provenienze": [
+      {
+       "k": "diretto",
+       "n": 58537
+      },
+      {
+       "k": "interno",
+       "n": 2078
+      },
+      {
+       "k": "m.baidu.com",
+       "n": 9
+      },
+      {
+       "k": "google.com",
+       "n": 9
+      },
+      {
+       "k": "business.facebook.com",
+       "n": 6
+      },
+      {
+       "k": "m.facebook.com",
+       "n": 2
+      },
+      {
+       "k": "facebook.com",
+       "n": 2
+      },
+      {
+       "k": "backend.domainlions.com",
+       "n": 2
+      },
+      {
+       "k": "yandex.co",
+       "n": 1
+      },
+      {
+       "k": "qwant.com",
+       "n": 1
+      },
+      {
+       "k": "it.search.yahoo.com",
+       "n": 1
+      },
+      {
+       "k": "duckduckgo.com",
+       "n": 1
+      }
+     ],
+     "tocchi": null
+    },
+    "anyta": {
+     "sito": "anyta",
+     "etichetta": "Anyta (anytaofficial.co)",
+     "ultima": {
+      "ts": 1798360822,
+      "iso": "2026-12-27T08:40:22.000Z",
+      "roma": "27/12/2026 09:40:22",
+      "etaMinuti": 1,
+      "oltreDueOre": false
+     },
+     "oggi": {
+      "pv": 89,
+      "vis": 3,
+      "bot": 74,
+      "arrivi": 0,
+      "interno": 86,
+      "diretto": 3
+     },
+     "ieri": {
+      "pv": 91,
+      "vis": 60,
+      "bot": 158,
+      "arrivi": 9,
+      "interno": 31,
+      "diretto": 51
+     },
+     "sette": {
+      "pv": 1432,
+      "vis": 393,
+      "bot": 7282,
+      "arrivi": 15,
+      "interno": 1039,
+      "diretto": 378
+     },
+     "ventotto": {
+      "pv": 1432,
+      "vis": 393,
+      "bot": 7282,
+      "arrivi": 15,
+      "interno": 1039,
+      "diretto": 378
+     },
+     "pagine": [
+      {
+       "k": "/it/",
+       "n": 104
+      },
+      {
+       "k": "/",
+       "n": 92
+      },
+      {
+       "k": "/en/",
+       "n": 55
+      },
+      {
+       "k": "/it/musica",
+       "n": 36
+      },
+      {
+       "k": "/podcast/",
+       "n": 28
+      },
+      {
+       "k": "/it/idream",
+       "n": 27
+      },
+      {
+       "k": "/it/stampa",
+       "n": 25
+      },
+      {
+       "k": "/fr/",
+       "n": 24
+      },
+      {
+       "k": "/es/",
+       "n": 24
+      },
+      {
+       "k": "/de/",
+       "n": 24
+      },
+      {
+       "k": "/ja/",
+       "n": 21
+      },
+      {
+       "k": "/pt/",
+       "n": 20
+      }
+     ],
+     "paesi": [
+      {
+       "k": "NL",
+       "n": 1161
+      },
+      {
+       "k": "JP",
+       "n": 68
+      },
+      {
+       "k": "US",
+       "n": 67
+      },
+      {
+       "k": "SG",
+       "n": 30
+      },
+      {
+       "k": "PL",
+       "n": 27
+      },
+      {
+       "k": "GB",
+       "n": 24
+      },
+      {
+       "k": "IT",
+       "n": 17
+      },
+      {
+       "k": "FR",
+       "n": 10
+      },
+      {
+       "k": "DE",
+       "n": 9
+      },
+      {
+       "k": "IE",
+       "n": 7
+      },
+      {
+       "k": "CH",
+       "n": 6
+      },
+      {
+       "k": "PH",
+       "n": 2
+      }
+     ],
+     "lingue": [
+      {
+       "k": "it",
+       "n": 558
+      },
+      {
+       "k": "en",
+       "n": 187
+      },
+      {
+       "k": "es",
+       "n": 99
+      },
+      {
+       "k": "fr",
+       "n": 87
+      },
+      {
+       "k": "de",
+       "n": 86
+      },
+      {
+       "k": "ja",
+       "n": 83
+      },
+      {
+       "k": "pt",
+       "n": 81
+      },
+      {
+       "k": "ko",
+       "n": 81
+      },
+      {
+       "k": "zh",
+       "n": 79
+      },
+      {
+       "k": "ru",
+       "n": 79
+      },
+      {
+       "k": "ar",
+       "n": 12
+      }
+     ],
+     "provenienze": [
+      {
+       "k": "interno",
+       "n": 1055
+      },
+      {
+       "k": "diretto",
+       "n": 362
+      },
+      {
+       "k": "google.com",
+       "n": 12
+      },
+      {
+       "k": "artists.spotify.com",
+       "n": 2
+      },
+      {
+       "k": "checkout.stripe.com",
+       "n": 1
+      }
+     ],
+     "tocchi": {
+      "promo": 26,
+      "idream": 12,
+      "ascolta": 11,
+      "stampa": 5,
+      "podcast": 1
+     }
+    }
    }
   },
   "posthog": {
-   "giorno": "2026-12-24",
-   "etaGiorni": 3,
+   "giorno": "2026-12-27",
    "persone": 1,
-   "pv": 8,
+   "pv": 1,
    "sessioni": 1,
-   "personeIeri": 1,
+   "personeIeri": 0,
+   "pvIeri": 0,
    "settimana": {
-    "persone": 15,
-    "pv": 25,
-    "sessioni": 15
+    "persone": 3,
+    "pv": 10,
+    "sessioni": 3
    },
-   "giorniMisurati": 20,
+   "serie7": [
+    {
+     "giorno": "2026-12-21",
+     "persone": 0,
+     "pv": 0,
+     "sessioni": 0
+    },
+    {
+     "giorno": "2026-12-22",
+     "persone": 1,
+     "pv": 1,
+     "sessioni": 1
+    },
+    {
+     "giorno": "2026-12-23",
+     "persone": 0,
+     "pv": 0,
+     "sessioni": 0
+    },
+    {
+     "giorno": "2026-12-24",
+     "persone": 1,
+     "pv": 8,
+     "sessioni": 1
+    },
+    {
+     "giorno": "2026-12-25",
+     "persone": 0,
+     "pv": 0,
+     "sessioni": 0
+    },
+    {
+     "giorno": "2026-12-26",
+     "persone": 0,
+     "pv": 0,
+     "sessioni": 0
+    },
+    {
+     "giorno": "2026-12-27",
+     "persone": 1,
+     "pv": 1,
+     "sessioni": 1
+    }
+   ],
+   "ultimoConDati": "2026-12-27",
+   "giorniMisurati": 21,
    "errore": null
   },
-  "fontiFerme": [
-   "Cloudflare fermo al 2026-12-23",
-   "PostHog fermo al 2026-12-24"
-  ],
+  "cloudflare": {
+   "campionata": true,
+   "giorno": "2026-12-26",
+   "pv": 1000,
+   "visite": 1000,
+   "giorniMisurati": 69,
+   "errore": null
+  },
+  "fontiFerme": [],
+  "limite": "Le fonti non si sommano. D1 e' il conteggio del nostro edge; PostHog conta chi accetta i cookie; Cloudflare RUM e' campionato.",
   "valutazione": {
-   "metodo": "costo di ricostruzione per il costruito; scenari di ricavo ×3-4 per la proiezione a 5 anni (assunzioni dichiarate, non promesse)",
+   "metodo": "costo di ricostruzione per il costruito; scenari di ricavo x3-4 per la proiezione a 5 anni (assunzioni dichiarate, non promesse)",
    "costoRicostruzione": 81000,
    "debiti": 1050.31,
    "valoreSocietaOggi": 79949.69,
@@ -105,98 +608,12 @@
     90
    ],
    [
-    "Marchi e affidabilità legale",
+    "Marchi e affidabilita legale",
     60
    ]
   ]
  },
  "report": [
-  {
-   "quando": "2026-11-22T00:07:57.542Z",
-   "giorno": "2026-11-20",
-   "pv": 280,
-   "visite": 280,
-   "totalePv": 18180,
-   "totaleVisite": 17570,
-   "giorniMisurati": 35,
-   "pvIeri": 480,
-   "visiteIeri": 480,
-   "vsGiornoPrima": {
-    "pv": -41.7,
-    "visite": -41.7
-   },
-   "vsReportPrecedente": {
-    "pv": 0,
-    "visite": 0
-   },
-   "media7": 1446,
-   "valutazione": {
-    "metodo": "costo di ricostruzione per il costruito; scenari di ricavo ×3-4 per la proiezione a 5 anni (assunzioni dichiarate, non promesse)",
-    "costoRicostruzione": 81000,
-    "debiti": 1050.31,
-    "valoreSocietaOggi": 79949.69,
-    "scenari5Anni": {
-     "prudente": {
-      "ricavoAnno5": 80156,
-      "multiplo": 3,
-      "valore": 240468
-     },
-     "base": {
-      "ricavoAnno5": 224840,
-      "multiplo": 3,
-      "valore": 674520
-     },
-     "ottimista": {
-      "ricavoAnno5": 502375,
-      "multiplo": 4,
-      "valore": 2009500
-     }
-    }
-   },
-   "lavori": [
-    [
-     "Piattaforma CAReAuctions (aste, iCARe, iDati)",
-     92
-    ],
-    [
-     "Feed dati (321k lotti, 22 software cloud)",
-     95
-    ],
-    [
-     "SEO Italia (A chiuso, B in corso)",
-     55
-    ],
-    [
-     "SEO mondo (8 lingue, C avviata)",
-     20
-    ],
-    [
-     "iShop (struttura Emergent, dati e link nostri)",
-     35
-    ],
-    [
-     "Affiliazioni (programmi, /vai, click)",
-     40
-    ],
-    [
-     "Pagamenti e abbonamenti",
-     55
-    ],
-    [
-     "Automazioni e QA (cloud, 2 report/giorno)",
-     85
-    ],
-    [
-     "Secondo Cervello e memoria",
-     90
-    ],
-    [
-     "Marchi e affidabilità legale",
-     60
-    ]
-   ],
-   "fonte": "Cloudflare Web Analytics (RUM)"
-  },
   {
    "quando": "2026-11-22T15:58:26.070Z",
    "giorno": "2026-11-20",
@@ -5707,6 +6124,619 @@
     ],
     [
      "Marchi e affidabilità legale",
+     60
+    ]
+   ]
+  },
+  {
+   "quando": "2026-12-27T08:40:53.214Z",
+   "fontePrimaria": "D1 care-aste/stats_eventi (rotta protetta /statistiche del worker careauctions-edge)",
+   "filtroDal": "2026-12-27",
+   "d1": {
+    "ultimaRiga": {
+     "ts": 1798360845,
+     "iso": "2026-12-27T08:40:45.000Z",
+     "roma": "27/12/2026 09:40:45",
+     "etaMinuti": 0,
+     "oltreDueOre": false
+    },
+    "siti": {
+     "careauctions": {
+      "sito": "careauctions",
+      "etichetta": "CAReAuctions™ (careauctions.co)",
+      "ultima": {
+       "ts": 1798360845,
+       "iso": "2026-12-27T08:40:45.000Z",
+       "roma": "27/12/2026 09:40:45",
+       "etaMinuti": 0,
+       "oltreDueOre": false
+      },
+      "oggi": {
+       "pv": 7204,
+       "vis": 6936,
+       "bot": 22496,
+       "arrivi": 3,
+       "interno": 268,
+       "diretto": 6933
+      },
+      "ieri": {
+       "pv": 13053,
+       "vis": 12775,
+       "bot": 67522,
+       "arrivi": 11,
+       "interno": 278,
+       "diretto": 12764
+      },
+      "sette": {
+       "pv": 60650,
+       "vis": 58817,
+       "bot": 219655,
+       "arrivi": 35,
+       "interno": 1833,
+       "diretto": 58782
+      },
+      "ventotto": {
+       "pv": 60650,
+       "vis": 58817,
+       "bot": 219655,
+       "arrivi": 35,
+       "interno": 1833,
+       "diretto": 58782
+      },
+      "pagine": [
+       {
+        "k": "/",
+        "n": 9070
+       },
+       {
+        "k": "/idati",
+        "n": 630
+       },
+       {
+        "k": "/osservatorio",
+        "n": 588
+       },
+       {
+        "k": "/aggiudicazioni",
+        "n": 530
+       },
+       {
+        "k": "/buynow",
+        "n": 330
+       },
+       {
+        "k": "/buynow/san-pasquale",
+        "n": 282
+       },
+       {
+        "k": "/ilive",
+        "n": 259
+       },
+       {
+        "k": "/aste",
+        "n": 238
+       },
+       {
+        "k": "/ishop",
+        "n": 175
+       },
+       {
+        "k": "/piani",
+        "n": 159
+       },
+       {
+        "k": "/members",
+        "n": 141
+       },
+       {
+        "k": "/pubblica",
+        "n": 140
+       }
+      ],
+      "paesi": [
+       {
+        "k": "US",
+        "n": 37360
+       },
+       {
+        "k": "BR",
+        "n": 6068
+       },
+       {
+        "k": "AR",
+        "n": 1882
+       },
+       {
+        "k": "PK",
+        "n": 1441
+       },
+       {
+        "k": "BD",
+        "n": 926
+       },
+       {
+        "k": "VN",
+        "n": 816
+       },
+       {
+        "k": "GB",
+        "n": 785
+       },
+       {
+        "k": "CO",
+        "n": 773
+       },
+       {
+        "k": "ZA",
+        "n": 738
+       },
+       {
+        "k": "NL",
+        "n": 687
+       },
+       {
+        "k": "MA",
+        "n": 547
+       },
+       {
+        "k": "MX",
+        "n": 517
+       }
+      ],
+      "lingue": [
+       {
+        "k": "it",
+        "n": 47861
+       },
+       {
+        "k": "en",
+        "n": 378
+       },
+       {
+        "k": "es",
+        "n": 263
+       },
+       {
+        "k": "de",
+        "n": 243
+       },
+       {
+        "k": "fr",
+        "n": 235
+       },
+       {
+        "k": "ne",
+        "n": 204
+       },
+       {
+        "k": "ur",
+        "n": 203
+       },
+       {
+        "k": "id",
+        "n": 190
+       },
+       {
+        "k": "sr",
+        "n": 188
+       },
+       {
+        "k": "kk",
+        "n": 187
+       },
+       {
+        "k": "vi",
+        "n": 182
+       },
+       {
+        "k": "az",
+        "n": 180
+       }
+      ],
+      "provenienze": [
+       {
+        "k": "diretto",
+        "n": 58537
+       },
+       {
+        "k": "interno",
+        "n": 2078
+       },
+       {
+        "k": "m.baidu.com",
+        "n": 9
+       },
+       {
+        "k": "google.com",
+        "n": 9
+       },
+       {
+        "k": "business.facebook.com",
+        "n": 6
+       },
+       {
+        "k": "m.facebook.com",
+        "n": 2
+       },
+       {
+        "k": "facebook.com",
+        "n": 2
+       },
+       {
+        "k": "backend.domainlions.com",
+        "n": 2
+       },
+       {
+        "k": "yandex.co",
+        "n": 1
+       },
+       {
+        "k": "qwant.com",
+        "n": 1
+       },
+       {
+        "k": "it.search.yahoo.com",
+        "n": 1
+       },
+       {
+        "k": "duckduckgo.com",
+        "n": 1
+       }
+      ],
+      "tocchi": null
+     },
+     "anyta": {
+      "sito": "anyta",
+      "etichetta": "Anyta (anytaofficial.co)",
+      "ultima": {
+       "ts": 1798360822,
+       "iso": "2026-12-27T08:40:22.000Z",
+       "roma": "27/12/2026 09:40:22",
+       "etaMinuti": 1,
+       "oltreDueOre": false
+      },
+      "oggi": {
+       "pv": 89,
+       "vis": 3,
+       "bot": 74,
+       "arrivi": 0,
+       "interno": 86,
+       "diretto": 3
+      },
+      "ieri": {
+       "pv": 91,
+       "vis": 60,
+       "bot": 158,
+       "arrivi": 9,
+       "interno": 31,
+       "diretto": 51
+      },
+      "sette": {
+       "pv": 1432,
+       "vis": 393,
+       "bot": 7282,
+       "arrivi": 15,
+       "interno": 1039,
+       "diretto": 378
+      },
+      "ventotto": {
+       "pv": 1432,
+       "vis": 393,
+       "bot": 7282,
+       "arrivi": 15,
+       "interno": 1039,
+       "diretto": 378
+      },
+      "pagine": [
+       {
+        "k": "/it/",
+        "n": 104
+       },
+       {
+        "k": "/",
+        "n": 92
+       },
+       {
+        "k": "/en/",
+        "n": 55
+       },
+       {
+        "k": "/it/musica",
+        "n": 36
+       },
+       {
+        "k": "/podcast/",
+        "n": 28
+       },
+       {
+        "k": "/it/idream",
+        "n": 27
+       },
+       {
+        "k": "/it/stampa",
+        "n": 25
+       },
+       {
+        "k": "/fr/",
+        "n": 24
+       },
+       {
+        "k": "/es/",
+        "n": 24
+       },
+       {
+        "k": "/de/",
+        "n": 24
+       },
+       {
+        "k": "/ja/",
+        "n": 21
+       },
+       {
+        "k": "/pt/",
+        "n": 20
+       }
+      ],
+      "paesi": [
+       {
+        "k": "NL",
+        "n": 1161
+       },
+       {
+        "k": "JP",
+        "n": 68
+       },
+       {
+        "k": "US",
+        "n": 67
+       },
+       {
+        "k": "SG",
+        "n": 30
+       },
+       {
+        "k": "PL",
+        "n": 27
+       },
+       {
+        "k": "GB",
+        "n": 24
+       },
+       {
+        "k": "IT",
+        "n": 17
+       },
+       {
+        "k": "FR",
+        "n": 10
+       },
+       {
+        "k": "DE",
+        "n": 9
+       },
+       {
+        "k": "IE",
+        "n": 7
+       },
+       {
+        "k": "CH",
+        "n": 6
+       },
+       {
+        "k": "PH",
+        "n": 2
+       }
+      ],
+      "lingue": [
+       {
+        "k": "it",
+        "n": 558
+       },
+       {
+        "k": "en",
+        "n": 187
+       },
+       {
+        "k": "es",
+        "n": 99
+       },
+       {
+        "k": "fr",
+        "n": 87
+       },
+       {
+        "k": "de",
+        "n": 86
+       },
+       {
+        "k": "ja",
+        "n": 83
+       },
+       {
+        "k": "pt",
+        "n": 81
+       },
+       {
+        "k": "ko",
+        "n": 81
+       },
+       {
+        "k": "zh",
+        "n": 79
+       },
+       {
+        "k": "ru",
+        "n": 79
+       },
+       {
+        "k": "ar",
+        "n": 12
+       }
+      ],
+      "provenienze": [
+       {
+        "k": "interno",
+        "n": 1055
+       },
+       {
+        "k": "diretto",
+        "n": 362
+       },
+       {
+        "k": "google.com",
+        "n": 12
+       },
+       {
+        "k": "artists.spotify.com",
+        "n": 2
+       },
+       {
+        "k": "checkout.stripe.com",
+        "n": 1
+       }
+      ],
+      "tocchi": {
+       "promo": 26,
+       "idream": 12,
+       "ascolta": 11,
+       "stampa": 5,
+       "podcast": 1
+      }
+     }
+    }
+   },
+   "posthog": {
+    "giorno": "2026-12-27",
+    "persone": 1,
+    "pv": 1,
+    "sessioni": 1,
+    "personeIeri": 0,
+    "pvIeri": 0,
+    "settimana": {
+     "persone": 3,
+     "pv": 10,
+     "sessioni": 3
+    },
+    "serie7": [
+     {
+      "giorno": "2026-12-21",
+      "persone": 0,
+      "pv": 0,
+      "sessioni": 0
+     },
+     {
+      "giorno": "2026-12-22",
+      "persone": 1,
+      "pv": 1,
+      "sessioni": 1
+     },
+     {
+      "giorno": "2026-12-23",
+      "persone": 0,
+      "pv": 0,
+      "sessioni": 0
+     },
+     {
+      "giorno": "2026-12-24",
+      "persone": 1,
+      "pv": 8,
+      "sessioni": 1
+     },
+     {
+      "giorno": "2026-12-25",
+      "persone": 0,
+      "pv": 0,
+      "sessioni": 0
+     },
+     {
+      "giorno": "2026-12-26",
+      "persone": 0,
+      "pv": 0,
+      "sessioni": 0
+     },
+     {
+      "giorno": "2026-12-27",
+      "persone": 1,
+      "pv": 1,
+      "sessioni": 1
+     }
+    ],
+    "ultimoConDati": "2026-12-27",
+    "giorniMisurati": 21,
+    "errore": null
+   },
+   "cloudflare": {
+    "campionata": true,
+    "giorno": "2026-12-26",
+    "pv": 1000,
+    "visite": 1000,
+    "giorniMisurati": 69,
+    "errore": null
+   },
+   "fontiFerme": [],
+   "limite": "Le fonti non si sommano. D1 e' il conteggio del nostro edge; PostHog conta chi accetta i cookie; Cloudflare RUM e' campionato.",
+   "valutazione": {
+    "metodo": "costo di ricostruzione per il costruito; scenari di ricavo x3-4 per la proiezione a 5 anni (assunzioni dichiarate, non promesse)",
+    "costoRicostruzione": 81000,
+    "debiti": 1050.31,
+    "valoreSocietaOggi": 79949.69,
+    "scenari5Anni": {
+     "prudente": {
+      "ricavoAnno5": 80156,
+      "multiplo": 3,
+      "valore": 240468
+     },
+     "base": {
+      "ricavoAnno5": 224840,
+      "multiplo": 3,
+      "valore": 674520
+     },
+     "ottimista": {
+      "ricavoAnno5": 502375,
+      "multiplo": 4,
+      "valore": 2009500
+     }
+    }
+   },
+   "lavori": [
+    [
+     "Piattaforma CAReAuctions (aste, iCARe, iDati)",
+     92
+    ],
+    [
+     "Feed dati (321k lotti, 22 software cloud)",
+     95
+    ],
+    [
+     "SEO Italia (A chiuso, B in corso)",
+     55
+    ],
+    [
+     "SEO mondo (8 lingue, C avviata)",
+     20
+    ],
+    [
+     "iShop (struttura Emergent, dati e link nostri)",
+     35
+    ],
+    [
+     "Affiliazioni (programmi, /vai, click)",
+     40
+    ],
+    [
+     "Pagamenti e abbonamenti",
+     55
+    ],
+    [
+     "Automazioni e QA (cloud, 2 report/giorno)",
+     85
+    ],
+    [
+     "Secondo Cervello e memoria",
+     90
+    ],
+    [
+     "Marchi e affidabilita legale",
      60
     ]
    ]
