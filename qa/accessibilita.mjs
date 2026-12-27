@@ -35,7 +35,7 @@ const PAGINE = [
 ];
 
 const browser = await chromium.launch();
-const contesto = await browser.newContext({ viewport: { width: 1366, height: 900 }, locale: 'it-IT', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
+const contesto = await browser.newContext({ viewport: { width: 1366, height: 900 }, locale: 'it-IT', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', extraHTTPHeaders: { 'x-care-check': '1' } });
 
 const risultati = [];
 for (const [nome, path] of PAGINE) {
