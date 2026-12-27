@@ -1,12 +1,12 @@
 {
- "generato": "2026-12-27T06:19:44.797Z",
- "esito": "GIALLO",
- "build": "main.0982513b.js",
+ "generato": "2026-12-27T13:50:52.236Z",
+ "esito": "VERDE",
+ "build": "main.9c248d0b.js",
  "controlli": [
   {
    "nome": "build sito = origine",
    "ok": true,
-   "dettaglio": "tutte su main.0982513b.js"
+   "dettaglio": "tutte su main.9c248d0b.js"
   },
   {
    "nome": "testi /termini",
@@ -40,8 +40,8 @@
   },
   {
    "nome": "immagini iShop identiche al manifest",
-   "ok": false,
-   "dettaglio": "19/24 KO: casa-arredo.webp 200/134988, illuminazione.webp 200/219854, bagno.webp 200/219846"
+   "ok": true,
+   "dettaglio": "24/24"
   },
   {
    "nome": "rotte chiave 200",
@@ -51,15 +51,13 @@
   {
    "nome": "feed statistiche fresco (< 90 min)",
    "ok": true,
-   "dettaglio": "14 min · 318451 lotti · aggiornato 2026-12-27T06:05:50.770Z"
+   "dettaglio": "14 min · 317657 lotti · aggiornato 2026-12-27T13:36:56.259Z"
   },
   {
    "nome": "prerender allineato alla build servita",
    "ok": true,
-   "dettaglio": "main.0982513b.js vs main.0982513b.js"
+   "dettaglio": "main.9c248d0b.js vs main.9c248d0b.js"
   }
  ],
- "guasti": [
-  "immagini iShop identiche al manifest"
- ]
+ "guasti": []
 }
