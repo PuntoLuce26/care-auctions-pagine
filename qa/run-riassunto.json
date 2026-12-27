@@ -1,31 +1,67 @@
 {
- "generato": "2026-12-27T02:21:15.819Z",
+ "generato": "2026-12-27T02:25:04.464Z",
  "repos": {
   "care-auctions-pagine": {
    "runs": [
     {
+     "workflow": "qa-orchestra",
+     "id": 52044013927,
+     "quando": "2026-12-27T02:24:08Z",
+     "esito": "in_progress"
+    },
+    {
+     "workflow": "Iscritti - solo numeri (redatto)",
+     "id": 52044013885,
+     "quando": "2026-12-27T02:24:08Z",
+     "esito": "in_progress"
+    },
+    {
+     "workflow": "Run GitHub - riassunto redatto",
+     "id": 52044013853,
+     "quando": "2026-12-27T02:24:08Z",
+     "esito": "in_progress"
+    },
+    {
+     "workflow": "pages build and deployment",
+     "id": 52043732446,
+     "quando": "2026-12-27T02:21:28Z",
+     "esito": "success"
+    },
+    {
+     "workflow": "pages build and deployment",
+     "id": 52043724667,
+     "quando": "2026-12-27T02:21:24Z",
+     "esito": "cancelled"
+    },
+    {
+     "workflow": "pages build and deployment",
+     "id": 52043718449,
+     "quando": "2026-12-27T02:21:21Z",
+     "esito": "cancelled"
+    },
+    {
      "workflow": "qa",
      "id": 52043701377,
      "quando": "2026-12-27T02:21:12Z",
-     "esito": "queued"
+     "esito": "success"
     },
     {
      "workflow": "Iscritti - solo numeri (redatto)",
      "id": 52043632562,
      "quando": "2026-12-27T02:20:33Z",
-     "esito": "in_progress"
+     "esito": "success"
     },
     {
      "workflow": "qa-orchestra",
      "id": 52043632533,
      "quando": "2026-12-27T02:20:33Z",
-     "esito": "in_progress"
+     "esito": "success"
     },
     {
      "workflow": "Run GitHub - riassunto redatto",
      "id": 52043632507,
      "quando": "2026-12-27T02:20:33Z",
-     "esito": "in_progress"
+     "esito": "success"
     },
     {
      "workflow": "mail-qa",
@@ -37,7 +73,7 @@
      "workflow": "qa",
      "id": 52043593116,
      "quando": "2026-12-27T02:20:12Z",
-     "esito": "in_progress"
+     "esito": "success"
     },
     {
      "workflow": "pages build and deployment",
@@ -116,47 +152,17 @@
      "id": 52042228068,
      "quando": "2026-12-27T02:07:32Z",
      "esito": "cancelled"
-    },
-    {
-     "workflow": "pages build and deployment",
-     "id": 52042206195,
-     "quando": "2026-12-27T02:07:20Z",
-     "esito": "cancelled"
-    },
-    {
-     "workflow": "canarino-api",
-     "id": 52042127664,
-     "quando": "2026-12-27T02:06:36Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "residenziale-comune-mattina",
-     "id": 52042127617,
-     "quando": "2026-12-27T02:06:36Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "ai-sentinel",
-     "id": 52042127587,
-     "quando": "2026-12-27T02:06:36Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "iCARe brain",
-     "id": 52042127540,
-     "quando": "2026-12-27T02:06:36Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "pages build and deployment",
-     "id": 52042121577,
-     "quando": "2026-12-27T02:06:33Z",
-     "esito": "cancelled"
     }
    ]
   },
   "green": {
    "runs": [
+    {
+     "workflow": "green-azione",
+     "id": 52043745652,
+     "quando": "2026-12-27T02:21:36Z",
+     "esito": "success"
+    },
     {
      "workflow": "Posta SAM bidirezionale",
      "id": 52040046507,
@@ -299,12 +305,6 @@
      "workflow": "green",
      "id": 51858624216,
      "quando": "2026-12-25T22:38:09Z",
-     "esito": "success"
-    },
-    {
-     "workflow": "green-azione",
-     "id": 51846271062,
-     "quando": "2026-12-25T20:51:21Z",
      "esito": "success"
     }
    ]
@@ -555,7 +555,7 @@
  "numeri": {
   "url": "https://careauctions.co/numeri.json",
   "stato": 200,
-  "generato": "2026-12-27T02:21:18.766Z",
+  "generato": "2026-12-27T02:25:07.408Z",
   "aggiornato": "2026-12-27T02:06:16.517Z",
   "lotti": 318451,
   "asteOggi": 0,
