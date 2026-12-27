@@ -1,26 +1,41 @@
 #!/usr/bin/env node
 /** visite-report.js — il software che guarda il sito e ne parla due volte al giorno.
  *
- *  DUE FONTI, MAI SOMMATE (decisione di Gianluca, 13/12/2026 12:24):
- *   (1) VISITE UMANE da PostHog (progetto 330135) — solo chi accetta i cookie;
- *   (2) RICHIESTE TOTALI da Cloudflare Web Analytics (via worker icare-ai, azione visite-rum).
+ *  27/12/2026 — FONTE PRIMARIA: D1 care-aste / stats_eventi, letta dalla rotta PROTETTA del worker
+ *  careauctions-edge (GET /statistiche?formato=json + header x-regia-chiave; senza chiave: 404).
+ *  Il token del workflow non ha il permesso D1 (errore 7403): si usa la rotta protetta che esiste,
+ *  nessuna rotta pubblica nuova.
  *
- *  Regola meccanica: se una fonte ha l'ultimo giorno più vecchio di 2 giorni, l'OGGETTO della mail
- *  dice «DATI FERMI dal GG/MM» invece dei numeri, e il corpo dichiara quale fonte è ferma.
+ *  Due siti SEPARATI: CAReAuctions (careauctions.co) e Anyta (anytaofficial.co).
+ *  Per ciascuno: oggi, ieri, ultimi 7 giorni, ultima riga, paesi, pagine, lingue, fonti di arrivo.
+ *  Per Anyta anche i tocchi: promo, idream, ascolta, stampa.
  *
- *  Scrive visite/stato.json + visite/QUADRO.md e manda l'email. Nessuna fonte disponibile non è un
- *  errore: il rapporto esce lo stesso, dichiarando cosa manca. */
+ *  NUMERI ONESTI: bot=0 non significa umano. Tre righe distinte —
+ *   · arrivi riconosciuti  (referrer esterno: motori di ricerca, social, altri siti)
+ *   · pagine aperte navigando dentro il sito (navigazione interna)
+ *   · accessi diretti da verificare (senza referrer: persona o automazione)
+ *  Dal 27/12/2026 i nostri runner (user-agent o header x-care-check) e le pagine di scansione
+ *  (/wp-includes, /wordpress, *.js) sono marcati automatici. Le righe precedenti NON sono riscritte.
+ *
+ *  PostHog 330135 resta come riga «chi ha accettato i cookie»; uno zero si scrive come zero.
+ *  Cloudflare RUM e' una nota secondaria CAMPIONATA, senza totale cumulato.
+ *
+ *  «DATI FERMI» nell'oggetto SOLO se l'ultima riga D1 (la piu' recente dei due siti) e' piu' vecchia
+ *  di 2 ore. Scrive visite/stato.json + visite/QUADRO.md e manda l'email.
+ */
 const fs = require('fs');
 const path = require('path');
 const K = process.env.REGIA_KEY || '';
 const WORKER = 'https://icare-ai.misty-mode-1cbc.workers.dev';
+const STATS = 'https://careauctions.co/statistiche';
 const PH_KEY = process.env.POSTHOG_API_KEY || '';
 const PH_PROJECT = process.env.POSTHOG_PROJECT_ID || '330135';
 const PH_HOSTS = [process.env.POSTHOG_HOST || 'https://eu.posthog.com', 'https://us.posthog.com'];
 const DIR = path.join(process.cwd(), 'visite');
 const STATO = path.join(DIR, 'stato.json');
 const QUADRO = path.join(DIR, 'QUADRO.md');
-const SOGLIA_FERMO_GIORNI = 2;
+const FILTRO_DAL = '2026-12-27';
+const SOGLIA_FERMO_MIN = 120;
 
 // ---- parametri del valore (si toccano qui, non nel codice sparso) ----
 const VAL = {
@@ -44,54 +59,72 @@ const LAVORI = [
   ['Pagamenti e abbonamenti', 55],
   ['Automazioni e QA (cloud, 2 report/giorno)', 85],
   ['Secondo Cervello e memoria', 90],
-  ['Marchi e affidabilità legale', 60],
+  ['Marchi e affidabilita legale', 60],
 ];
 
-const pct = (a, b) => (b ? Math.round((a - b) / b * 1000) / 10 : null);
 const nf = (n) => Number(n || 0).toLocaleString('it-IT');
-const pctTxt = (v) => (v === null ? 'n/d' : (v > 0 ? '+' : '') + v.toLocaleString('it-IT') + '%');
 const oraLocale = () => new Date().toLocaleString('it-IT', { timeZone: 'Europe/Rome' });
-const oggiRoma = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }); // AAAA-MM-GG
+const oggiRoma = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
 
-/** età in giorni fra una data AAAA-MM-GG e oggi (Roma) */
-function etaGiorni(data) {
-  if (!data) return null;
-  const a = Date.parse(data + 'T12:00:00Z'), b = Date.parse(oggiRoma() + 'T12:00:00Z');
-  if (!isFinite(a) || !isFinite(b)) return null;
-  return Math.max(0, Math.round((b - a) / 86400000));
+function liste(rows, max) {
+  if (!rows || !rows.length) return 'nessun dato';
+  return rows.slice(0, max || 8).map((r) => r.k + ' ' + nf(r.n)).join(' · ');
 }
 
-// ---- fonte 1: richieste totali (Cloudflare RUM via worker) ----
-async function rum() {
-  if (!K) return { fonte: 'Cloudflare Web Analytics (RUM)', errore: 'REGIA_KEY assente' };
+// ---- fonte primaria: D1 stats_eventi (rotta protetta del worker edge) ----
+async function d1() {
+  if (!K) return { errore: 'REGIA_KEY assente' };
   try {
-    const r = await fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ azione: 'visite-rum', chiave: K }), signal: AbortSignal.timeout(45000) });
+    const r = await fetch(STATS + '?formato=json', {
+      headers: { 'x-regia-chiave': K, 'user-agent': 'CARe-visite-report/1.0' },
+      signal: AbortSignal.timeout(45000),
+    });
+    if (!r.ok) return { errore: 'HTTP ' + r.status };
     const j = await r.json();
-    if (!j || !j.dati || !j.dati.giorni) return { fonte: 'Cloudflare Web Analytics (RUM)', errore: (j && (j.errore || j.stato)) || 'dati assenti' };
-    const g = j.dati.giorni || {};
-    const chiavi = Object.keys(g).sort();
-    const pv = chiavi.map((k) => Number(g[k].pv || 0));
-    return {
-      fonte: 'Cloudflare Web Analytics (RUM)', giorno: chiavi[chiavi.length - 1] || null,
-      pvOggi: pv.length ? pv[pv.length - 1] : 0,
-      visiteOggi: chiavi.length ? Number(g[chiavi[chiavi.length - 1]].visite || 0) : 0,
-      pvIeri: pv.length > 1 ? pv[pv.length - 2] : 0,
-      visiteIeri: chiavi.length > 1 ? Number(g[chiavi[chiavi.length - 2]].visite || 0) : 0,
-      ultimi7: chiavi.slice(-7).map((k) => Number(g[k].pv || 0)),
-      giorniMisurati: chiavi.length,
-      totalePv: j.dati.totale ? j.dati.totale.pv : null,
-      totaleVisite: j.dati.totale ? j.dati.totale.visite : null,
-      errore: null,
-    };
+    if (!j || j.ok !== true || !j.siti) return { errore: 'risposta senza i due siti' };
+    return j;
   } catch (e) {
-    return { fonte: 'Cloudflare Web Analytics (RUM)', errore: (e && e.message) || 'rete' };
+    return { errore: (e && e.message) || 'rete' };
   }
 }
 
-// ---- fonte 2: visite umane (PostHog 330135) ----
+// ---- Cloudflare RUM: solo nota secondaria CAMPIONATA, mai totale cumulato ----
+async function rum() {
+  if (!K) return { errore: 'REGIA_KEY assente' };
+  try {
+    const r = await fetch(WORKER, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ azione: 'visite-rum', chiave: K }),
+      signal: AbortSignal.timeout(45000),
+    });
+    const j = await r.json();
+    if (!j || !j.dati || !j.dati.giorni) return { errore: (j && (j.errore || j.stato)) || 'dati assenti' };
+    const g = j.dati.giorni || {};
+    const chiavi = Object.keys(g).sort();
+    const ultima = chiavi[chiavi.length - 1] || null;
+    return {
+      campionata: true,
+      giorno: ultima,
+      pv: ultima ? Number(g[ultima].pv || 0) : 0,
+      visite: ultima ? Number(g[ultima].visite || 0) : 0,
+      giorniMisurati: chiavi.length,
+      errore: null,
+    };
+  } catch (e) {
+    return { errore: (e && e.message) || 'rete' };
+  }
+}
+
+// ---- PostHog 330135: chi ha accettato i cookie (uno zero e' uno zero) ----
 const PH_QUERY = "SELECT toDate(timestamp) AS d, count() AS pv, uniq(distinct_id) AS persone, uniq(properties.$session_id) AS sessioni FROM events WHERE event = '$pageview' AND timestamp >= now() - INTERVAL 30 DAY GROUP BY d ORDER BY d";
+function ultimi7Date() {
+  const out = [];
+  const ora = Date.now();
+  for (let i = 6; i >= 0; i--) out.push(new Date(ora - i * 86400000).toISOString().slice(0, 10));
+  return out;
+}
 async function posthog() {
-  if (!PH_KEY) return { fonte: 'PostHog 330135 (visite umane)', errore: 'POSTHOG_API_KEY assente' };
+  if (!PH_KEY) return { errore: 'POSTHOG_API_KEY assente' };
   let ultimoErrore = null;
   for (const host of PH_HOSTS) {
     try {
@@ -104,25 +137,35 @@ async function posthog() {
       const j = await r.json();
       if (!r.ok) { ultimoErrore = 'HTTP ' + r.status + ' ' + JSON.stringify(j).slice(0, 200); continue; }
       const rows = (j && j.results) || [];
-      if (!rows.length) return { fonte: 'PostHog 330135 (visite umane)', errore: 'nessuna riga' };
       const giorni = {};
       for (const row of rows) {
         const d = String(row[0] || '').slice(0, 10);
         if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
         giorni[d] = { pv: Number(row[1] || 0), persone: Number(row[2] || 0), sessioni: Number(row[3] || 0) };
       }
-      const chiavi = Object.keys(giorni).sort();
-      const u = chiavi[chiavi.length - 1] || null, i = chiavi[chiavi.length - 2] || null;
+      const serie7 = ultimi7Date().map((d) => ({
+        giorno: d,
+        persone: giorni[d] ? giorni[d].persone : 0,
+        pv: giorni[d] ? giorni[d].pv : 0,
+        sessioni: giorni[d] ? giorni[d].sessioni : 0,
+      }));
+      const oggi = serie7[6];
+      const ieri = serie7[5];
+      const settimana = serie7.reduce((s, x) => ({ persone: s.persone + x.persone, pv: s.pv + x.pv, sessioni: s.sessioni + x.sessioni }), { persone: 0, pv: 0, sessioni: 0 });
+      const conDati = Object.keys(giorni).sort();
       return {
-        fonte: 'PostHog 330135 (visite umane, solo chi accetta i cookie)', host,
-        giorno: u, personeOggi: u ? giorni[u].persone : 0, pvOggi: u ? giorni[u].pv : 0, sessioniOggi: u ? giorni[u].sessioni : 0,
-        personeIeri: i ? giorni[i].persone : 0, pvIeri: i ? giorni[i].pv : 0,
-        settimana: chiavi.slice(-7).reduce((s, k) => ({ persone: s.persone + giorni[k].persone, pv: s.pv + giorni[k].pv, sessioni: s.sessioni + giorni[k].sessioni }), { persone: 0, pv: 0, sessioni: 0 }),
-        giorniMisurati: chiavi.length, errore: null,
+        host,
+        giorno: oggi.giorno,
+        personeOggi: oggi.persone, pvOggi: oggi.pv, sessioniOggi: oggi.sessioni,
+        personeIeri: ieri.persone, pvIeri: ieri.pv,
+        settimana, serie7,
+        ultimoConDati: conDati.length ? conDati[conDati.length - 1] : null,
+        giorniMisurati: conDati.length,
+        errore: null,
       };
     } catch (e) { ultimoErrore = (e && e.message) || 'rete'; }
   }
-  return { fonte: 'PostHog 330135 (visite umane)', errore: ultimoErrore };
+  return { errore: ultimoErrore || 'PostHog non raggiungibile' };
 }
 
 function leggiStato() { try { return JSON.parse(fs.readFileSync(STATO, 'utf8')); } catch (e) { return null; } }
@@ -136,28 +179,41 @@ function valutazione() {
     const ricavo = s.icare * v.prezzi.icare + s.ishop * v.prezzi.ishop + s.ipartner * v.prezzi.ipartner + s.pratiche * v.prezzi.successFeeMedia;
     scen[nome] = { ricavoAnno5: ricavo, multiplo: s.multiplo, valore: ricavo * s.multiplo };
   }
-  return { metodo: 'costo di ricostruzione per il costruito; scenari di ricavo ×3-4 per la proiezione a 5 anni (assunzioni dichiarate, non promesse)', costoRicostruzione: costo, debiti: v.debiti.totale, valoreSocietaOggi: societa, scenari5Anni: scen };
+  return { metodo: 'costo di ricostruzione per il costruito; scenari di ricavo x3-4 per la proiezione a 5 anni (assunzioni dichiarate, non promesse)', costoRicostruzione: costo, debiti: v.debiti.totale, valoreSocietaOggi: societa, scenari5Anni: scen };
+}
+
+const TITOLI = { careauctions: 'CAReAuctions\u2122 — careauctions.co', anyta: 'Anyta — anytaofficial.co' };
+
+function periodo(nome, p) {
+  return '- ' + nome + ': arrivi riconosciuti ' + nf(p.arrivi)
+    + ' · pagine aperte navigando dentro il sito ' + nf(p.interno)
+    + ' · accessi diretti da verificare ' + nf(p.diretto)
+    + ' · totale non-bot ' + nf(p.pv) + ' · bot ' + nf(p.bot);
 }
 
 (async () => {
+  const D = await d1();
   const cf = await rum();
   const ph = await posthog();
-  const etaCf = etaGiorni(cf.giorno);
-  const etaPh = etaGiorni(ph.giorno);
+
   const fermi = [];
-  if (etaCf === null) fermi.push('Cloudflare (nessun giorno)'); else if (etaCf > SOGLIA_FERMO_GIORNI) fermi.push('Cloudflare fermo al ' + cf.giorno);
-  if (etaPh === null) fermi.push('PostHog (non disponibile)'); else if (etaPh > SOGLIA_FERMO_GIORNI) fermi.push('PostHog fermo al ' + ph.giorno);
+  if (D.errore) fermi.push('D1 non disponibile');
+  else if (D.ultimaRiga && D.ultimaRiga.oltreDueOre) fermi.push('D1 fermo all\'ultima riga del ' + (D.ultimaRiga.roma || 'n/d'));
 
   const prec = leggiStato();
   const reportPrec = prec && prec.ultimoReport ? prec.ultimoReport : null;
-  const media7 = cf.ultimi7 && cf.ultimi7.length ? Math.round(cf.ultimi7.reduce((a, b) => a + b, 0) / cf.ultimi7.length) : 0;
+  const phOut = ph.errore ? { giorno: null, persone: 0, pv: 0, sessioni: 0, personeIeri: 0, settimana: { persone: 0, pv: 0, sessioni: 0 }, serie7: [], ultimoConDati: null, giorniMisurati: 0, errore: ph.errore }
+    : { giorno: ph.giorno, persone: ph.personeOggi, pv: ph.pvOggi, sessioni: ph.sessioniOggi, personeIeri: ph.personeIeri, pvIeri: ph.pvIeri, settimana: ph.settimana, serie7: ph.serie7, ultimoConDati: ph.ultimoConDati, giorniMisurati: ph.giorniMisurati, errore: null };
+
   const report = {
     quando: new Date().toISOString(),
-    fontiSeparate: true,
-    limite: 'le due fonti non si sommano: PostHog conta le persone che accettano i cookie, Cloudflare conta tutte le richieste (bot e prerender compresi)',
-    cloudflare: { giorno: cf.giorno, etaGiorni: etaCf, pv: cf.pvOggi, visite: cf.visiteOggi, pvIeri: cf.pvIeri, visiteIeri: cf.visiteIeri, media7, totalePv: cf.totalePv, totaleVisite: cf.totaleVisite, giorniMisurati: cf.giorniMisurati, errore: cf.errore, vsGiornoPrima: { pv: pct(cf.pvOggi, cf.pvIeri), visite: pct(cf.visiteOggi, cf.visiteIeri) }, vsReportPrecedente: reportPrec && reportPrec.cloudflare ? { pv: pct(cf.pvOggi, reportPrec.cloudflare.pv), visite: pct(cf.visiteOggi, reportPrec.cloudflare.visite) } : { pv: null, visite: null } },
-    posthog: { giorno: ph.giorno, etaGiorni: etaPh, persone: ph.personeOggi, pv: ph.pvOggi, sessioni: ph.sessioniOggi, personeIeri: ph.personeIeri, settimana: ph.settimana, giorniMisurati: ph.giorniMisurati, errore: ph.errore },
+    fontePrimaria: 'D1 care-aste/stats_eventi (rotta protetta /statistiche del worker careauctions-edge)',
+    filtroDal: D.filtroDal || FILTRO_DAL,
+    d1: D.errore ? { errore: D.errore } : { ultimaRiga: D.ultimaRiga, siti: { careauctions: D.siti.careauctions, anyta: D.siti.anyta } },
+    posthog: phOut,
+    cloudflare: { campionata: true, giorno: cf.giorno || null, pv: cf.pv || 0, visite: cf.visite || 0, giorniMisurati: cf.giorniMisurati || 0, errore: cf.errore || null },
     fontiFerme: fermi,
+    limite: 'Le fonti non si sommano. D1 e\' il conteggio del nostro edge; PostHog conta chi accetta i cookie; Cloudflare RUM e\' campionato.',
     valutazione: valutazione(),
     lavori: LAVORI,
   };
@@ -170,32 +226,63 @@ function valutazione() {
   const righe = [];
   righe.push('CARe — rapporto visite · ' + oraLocale());
   righe.push('');
-  righe.push('VISITE UMANE — PostHog 330135 (solo chi accetta i cookie)');
-  if (ph.errore) {
-    righe.push('- NON DISPONIBILE: ' + ph.errore);
-    righe.push('- per attivarla serve la chiave PostHog (secret POSTHOG_API_KEY, progetto 330135)');
+  righe.push('FONTE PRIMARIA — D1 care-aste / stats_eventi (conteggio del nostro edge: senza cookie, senza IP)');
+  if (D.errore) {
+    righe.push('- NON DISPONIBILE: ' + D.errore);
   } else {
-    righe.push('- Ultimo giorno (' + ph.giorno + (etaPh ? ', ' + etaPh + ' giorni fa' : '') + '): ' + nf(ph.personeOggi) + ' persone · ' + nf(ph.pvOggi) + ' pagine viste · ' + nf(ph.sessioniOggi) + ' sessioni');
-    righe.push('- Ieri: ' + nf(ph.personeIeri) + ' persone');
-    righe.push('- Ultimi 7 giorni: ' + nf(ph.settimana.persone) + ' persone · ' + nf(ph.settimana.pv) + ' pagine viste · ' + nf(ph.settimana.sessioni) + ' sessioni');
+    righe.push('- Ultima riga D1: ' + (D.ultimaRiga && D.ultimaRiga.roma ? D.ultimaRiga.roma : 'nessuna') + (D.ultimaRiga && D.ultimaRiga.etaMinuti != null ? ' (' + D.ultimaRiga.etaMinuti + ' min fa)' : '') + (D.ultimaRiga && D.ultimaRiga.oltreDueOre ? ' · NESSUN EVENTO da oltre 2 ore' : ' · dati in tempo reale'));
+    righe.push('- Filtro automatico in vigore dal ' + (D.filtroDal || FILTRO_DAL) + ': i nostri runner (user-agent o header x-care-check) e le pagine di scansione (/wp-includes, /wordpress, *.js) sono marcati bot. Le righe precedenti NON sono riscritte.');
+    righe.push('- bot=0 non significa umano. Tre righe distinte per ciascun sito:');
+    righe.push('   · arrivi riconosciuti = referrer esterno (motori di ricerca, social, altri siti)');
+    righe.push('   · pagine aperte navigando dentro il sito = navigazione interna');
+    righe.push('   · accessi diretti da verificare = ingresso senza referrer (persona che scrive l\'indirizzo, oppure automazione)');
+    righe.push('');
+    for (const chiave of ['careauctions', 'anyta']) {
+      const s = D.siti[chiave];
+      if (!s) { righe.push('== ' + TITOLI[chiave] + ' =='); righe.push('- dati assenti'); righe.push(''); continue; }
+      righe.push('== ' + TITOLI[chiave] + ' ==');
+      righe.push('- Ultima riga: ' + (s.ultima.roma || 'nessuna') + (s.ultima.etaMinuti != null ? ' (' + s.ultima.etaMinuti + ' min fa)' : '') + (s.ultima.oltreDueOre ? ' · NESSUN EVENTO da oltre 2 ore' : ' · dati in tempo reale'));
+      righe.push(periodo('Oggi (' + oggiRoma() + ')', s.oggi));
+      righe.push(periodo('Ieri', s.ieri));
+      righe.push(periodo('Ultimi 7 giorni', s.sette));
+      righe.push('- Paesi (7 gg): ' + liste(s.paesi));
+      righe.push('- Pagine (7 gg): ' + liste(s.pagine));
+      righe.push('- Lingue (7 gg): ' + liste(s.lingue));
+      righe.push('- Fonti di arrivo (7 gg): ' + liste(s.provenienze));
+      if (chiave === 'anyta') {
+        const t = s.tocchi || {};
+        const quattro = ['promo', 'idream', 'ascolta', 'stampa'].map((k) => k + ' ' + nf(t[k])).join(' · ');
+        const altri = Object.keys(t).filter((k) => !['promo', 'idream', 'ascolta', 'stampa'].includes(k)).map((k) => k + ' ' + nf(t[k]));
+        righe.push('- Tocchi (7 gg): ' + quattro + (altri.length ? ' · altri: ' + altri.join(' · ') : ''));
+      }
+      righe.push('');
+    }
+  }
+  righe.push('FONTI SEPARATE (non si sommano a D1)');
+  righe.push('');
+  righe.push('PostHog 330135 — chi ha accettato i cookie (uno zero e\' uno zero)');
+  if (phOut.errore) {
+    righe.push('- NON DISPONIBILE: ' + phOut.errore);
+  } else {
+    righe.push('- Oggi (' + phOut.giorno + '): ' + nf(phOut.persone) + ' persone · ' + nf(phOut.pv) + ' pagine viste · ' + nf(phOut.sessioni) + ' sessioni');
+    righe.push('- Ieri: ' + nf(phOut.personeIeri) + ' persone');
+    righe.push('- Ultimi 7 giorni: ' + nf(phOut.settimana.persone) + ' persone · ' + nf(phOut.settimana.pv) + ' pagine viste · ' + nf(phOut.settimana.sessioni) + ' sessioni');
+    righe.push('- Serie 7 giorni (persone): ' + phOut.serie7.map((x) => x.giorno.split('-').reverse().join('/') + ' ' + x.persone).join(' · '));
+    righe.push('- Ultimo giorno con dati: ' + (phOut.ultimoConDati || 'nessuno') + ' · giorni con eventi negli ultimi 30: ' + nf(phOut.giorniMisurati));
   }
   righe.push('');
-  righe.push('RICHIESTE TOTALI — Cloudflare Web Analytics (bot, prerender e monitor compresi)');
+  righe.push('Cloudflare RUM — CAMPIONATA (nota secondaria, nessun totale cumulato)');
   if (cf.errore) {
     righe.push('- NON DISPONIBILE: ' + cf.errore);
   } else {
-    righe.push('- Ultimo giorno (' + cf.giorno + (etaCf ? ', ' + etaCf + ' giorni fa' : '') + '): ' + nf(cf.pvOggi) + ' pagine viste · ' + nf(cf.visiteOggi) + ' visite');
-    righe.push('- Doppia percentuale: vs giorno prima ' + pctTxt(report.cloudflare.vsGiornoPrima.pv) + ' · vs report precedente ' + pctTxt(report.cloudflare.vsReportPrecedente.pv));
-    righe.push('- Totale cumulato: ' + nf(cf.totalePv) + ' pagine viste · ' + nf(cf.totaleVisite) + ' visite');
-    righe.push('- Media ultimi 7 giorni: ' + nf(media7) + ' pagine viste/giorno');
+    righe.push('- Ultimo giorno (' + (cf.giorno || 'n/d') + '): ' + nf(cf.pv) + ' pagine viste · ' + nf(cf.visite) + ' visite');
+    righe.push('- Dato campionato: non si usa il cumulato e non si somma al conteggio edge. Il feed e\' giornaliero.');
   }
-  righe.push('- NOTA: le due fonti NON si sommano. Cloudflare conta le richieste, PostHog le persone che hanno accettato i cookie.');
-  if (fermi.length) { righe.push(''); righe.push('ATTENZIONE — FONTI FERME: ' + fermi.join(' · ')); }
   righe.push('');
   righe.push('VALORE');
   righe.push('- Costruito (costo di ricostruzione): ' + nf(V.costoRicostruzione) + ' EUR');
-  righe.push('- Società oggi (patrimoniale, debiti ' + nf(V.debiti) + '): ' + nf(V.valoreSocietaOggi) + ' EUR');
-  for (const [k, s] of Object.entries(V.scenari5Anni)) righe.push('- 5 anni · ' + k + ': ricavo anno 5 ' + nf(s.ricavoAnno5) + ' EUR · valore ' + nf(s.valore) + ' EUR (×' + s.multiplo + ')');
+  righe.push('- Societa oggi (patrimoniale, debiti ' + nf(V.debiti) + '): ' + nf(V.valoreSocietaOggi) + ' EUR');
+  for (const [k, s] of Object.entries(V.scenari5Anni)) righe.push('- 5 anni · ' + k + ': ricavo anno 5 ' + nf(s.ricavoAnno5) + ' EUR · valore ' + nf(s.valore) + ' EUR (x' + s.multiplo + ')');
   righe.push('');
   righe.push('AVANZAMENTO');
   for (const [n, p] of LAVORI) righe.push('- ' + n + ': ' + p + '%');
@@ -207,13 +294,18 @@ function valutazione() {
   fs.writeFileSync(QUADRO, body + '\n');
   console.log(body);
 
-  // ---- oggetto: se una fonte è ferma, l'oggetto NON mostra numeri che sembrano di oggi ----
+  // ---- oggetto: DATI FERMI solo se l'ultima riga D1 e' piu' vecchia di 2 ore ----
   let subject;
-  if (fermi.length) {
-    const dataFermo = [cf.giorno, ph.giorno].filter(Boolean).sort().pop() || 'n/d';
-    subject = 'CARe — rapporto visite · DATI FERMI dal ' + dataFermo.split('-').reverse().join('/');
+  if (D.errore) {
+    subject = 'CARe — rapporto visite · D1 non disponibile';
+  } else if (D.ultimaRiga && D.ultimaRiga.oltreDueOre) {
+    const dataFermo = String(D.ultimaRiga.roma || '').slice(0, 10) || 'n/d';
+    subject = 'CARe — rapporto visite · DATI FERMI dal ' + dataFermo;
   } else {
-    subject = 'CARe — visite umane ' + nf(ph.personeOggi) + ' persone (ultimo giorno) · richieste Cloudflare ' + nf(cf.pvOggi) + ' pv';
+    const c = D.siti.careauctions, a = D.siti.anyta;
+    const totC = c ? c.oggi.pv : 0;
+    const totA = a ? a.oggi.pv : 0;
+    subject = 'CARe — visite · CAReAuctions oggi ' + nf(totC) + ' non-bot · Anyta oggi ' + nf(totA) + ' non-bot';
   }
 
   const CID = process.env.GMAIL_CLIENT_ID, CSEC = process.env.GMAIL_CLIENT_SECRET, RT = process.env.GMAIL_REFRESH_TOKEN;
