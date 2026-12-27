@@ -54,6 +54,7 @@ const MOBILE = {
   isMobile: true,
   hasTouch: true,
   userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+  extraHTTPHeaders: { 'x-care-check': '1' },
 };
 
 if (SCREENS) mkdirSync(SCREENS, { recursive: true });
@@ -120,7 +121,7 @@ async function giro(label, opts, routes) {
   return out;
 }
 
-const risultato = { quando: new Date().toISOString(), base: BASE, desktop: await giro('desktop', { viewport: { width: 1280, height: 900 } }, ROUTES) };
+const risultato = { quando: new Date().toISOString(), base: BASE, desktop: await giro('desktop', { viewport: { width: 1280, height: 900 }, extraHTTPHeaders: { 'x-care-check': '1' } }, ROUTES) };
 if (args.mobile) risultato.mobile = await giro('mobile', MOBILE, ROUTES);
 
 await browser.close();
