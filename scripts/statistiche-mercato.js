@@ -65,7 +65,7 @@ const ore = new Array(24).fill(0);
 let oreTot = 0;
 const categorie = new Map(); // categoria primaria -> n. lotti
 let catDaTitolo = 0;
-let occupati = 0, liberi = 0;
+let occupati = 0, liberi = 0, nonDichiarati = 0;
 
 // campi che ci aspettiamo nel feed (i 15 storici + i nuovi di mercato)
 const CAMPI = ['id', 'tipo', 'pubblicazione', 'prezzoBase', 'minima', 'dataAsta', 'regione', 'citta',
@@ -165,7 +165,7 @@ for (const f of fileFeed) {
 
     // --- occupazione ---
     const occ = String(x.occupazione || '');
-    if (occ === 'OCCUPATO') occupati++; else if (occ === 'LIBERO') liberi++;
+    if (occ === 'OCCUPATO') occupati++; else if (occ === 'LIBERO') liberi++; else if (occ === 'UNKNOWN') nonDichiarati++;
   }
 }
 
@@ -298,8 +298,9 @@ const out = {
   },
 
   occupazione: {
-    occupati, liberi,
-    quotaOccupati: pct(occupati, occupati + liberi)
+    occupati, liberi, nonDichiarati,
+    quotaOccupati: pct(occupati, occupati + liberi + nonDichiarati),
+    quotaOccupatiDichiarati: pct(occupati, occupati + liberi)
   },
 
   copertura: {
