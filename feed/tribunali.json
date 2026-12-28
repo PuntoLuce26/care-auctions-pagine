@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "aggiornato": "2026-12-28T14:28:51.261Z",
- "copertura": "149 tribunali · 149 con almeno un lotto aperto · 16169 lotti aperti (lotti immobiliari con asta non ancora svolta)",
+ "aggiornato": "2026-12-28T14:45:44.922Z",
+ "copertura": "149 tribunali · 149 con almeno un lotto aperto · 16334 lotti aperti (lotti immobiliari con asta non ancora svolta)",
  "tribunali": [
   {
    "tribunale": "ROMA",
@@ -10,27 +10,27 @@
    "regione": "Lazio"
   },
   {
-   "tribunale": "COSENZA",
-   "slug": "cosenza",
-   "lottiAperti": 422,
-   "regione": "Calabria"
-  },
-  {
    "tribunale": "MACERATA",
    "slug": "macerata",
-   "lottiAperti": 416,
+   "lottiAperti": 435,
    "regione": "Marche"
+  },
+  {
+   "tribunale": "COSENZA",
+   "slug": "cosenza",
+   "lottiAperti": 424,
+   "regione": "Calabria"
   },
   {
    "tribunale": "CATANIA",
    "slug": "catania",
-   "lottiAperti": 335,
+   "lottiAperti": 336,
    "regione": "Sicilia"
   },
   {
    "tribunale": "FERMO",
    "slug": "fermo",
-   "lottiAperti": 309,
+   "lottiAperti": 312,
    "regione": "Marche"
   },
   {
@@ -42,14 +42,26 @@
   {
    "tribunale": "BARI",
    "slug": "bari",
-   "lottiAperti": 280,
+   "lottiAperti": 284,
    "regione": "Puglia"
   },
   {
    "tribunale": "CAGLIARI",
    "slug": "cagliari",
-   "lottiAperti": 277,
+   "lottiAperti": 281,
    "regione": "Sardegna"
+  },
+  {
+   "tribunale": "FIRENZE",
+   "slug": "firenze",
+   "lottiAperti": 249,
+   "regione": "Toscana"
+  },
+  {
+   "tribunale": "SIRACUSA",
+   "slug": "siracusa",
+   "lottiAperti": 247,
+   "regione": "Sicilia"
   },
   {
    "tribunale": "MILANO",
@@ -58,52 +70,40 @@
    "regione": "Lombardia"
   },
   {
-   "tribunale": "SIRACUSA",
-   "slug": "siracusa",
-   "lottiAperti": 246,
-   "regione": "Sicilia"
-  },
-  {
-   "tribunale": "FIRENZE",
-   "slug": "firenze",
-   "lottiAperti": 244,
-   "regione": "Toscana"
-  },
-  {
    "tribunale": "TORINO",
    "slug": "torino",
-   "lottiAperti": 242,
+   "lottiAperti": 243,
    "regione": "Piemonte"
   },
   {
    "tribunale": "LECCE",
    "slug": "lecce",
+   "lottiAperti": 242,
+   "regione": "Puglia"
+  },
+  {
+   "tribunale": "TARANTO",
+   "slug": "taranto",
    "lottiAperti": 241,
    "regione": "Puglia"
   },
   {
    "tribunale": "NAPOLI",
    "slug": "napoli",
-   "lottiAperti": 238,
+   "lottiAperti": 239,
    "regione": "Campania"
-  },
-  {
-   "tribunale": "TARANTO",
-   "slug": "taranto",
-   "lottiAperti": 233,
-   "regione": "Puglia"
-  },
-  {
-   "tribunale": "AGRIGENTO",
-   "slug": "agrigento",
-   "lottiAperti": 230,
-   "regione": "Sicilia"
   },
   {
    "tribunale": "ALESSANDRIA",
    "slug": "alessandria",
-   "lottiAperti": 230,
+   "lottiAperti": 232,
    "regione": "Piemonte"
+  },
+  {
+   "tribunale": "AGRIGENTO",
+   "slug": "agrigento",
+   "lottiAperti": 229,
+   "regione": "Sicilia"
   },
   {
    "tribunale": "TIVOLI",
@@ -114,8 +114,14 @@
   {
    "tribunale": "ANCONA",
    "slug": "ancona",
-   "lottiAperti": 210,
+   "lottiAperti": 211,
    "regione": "Marche"
+  },
+  {
+   "tribunale": "TEMPIO PAUSANIA",
+   "slug": "tempio-pausania",
+   "lottiAperti": 211,
+   "regione": "Sardegna"
   },
   {
    "tribunale": "FOGGIA",
@@ -124,21 +130,15 @@
    "regione": "Puglia"
   },
   {
-   "tribunale": "TEMPIO PAUSANIA",
-   "slug": "tempio-pausania",
-   "lottiAperti": 209,
-   "regione": "Sardegna"
-  },
-  {
    "tribunale": "VITERBO",
    "slug": "viterbo",
-   "lottiAperti": 196,
+   "lottiAperti": 199,
    "regione": "Lazio"
   },
   {
    "tribunale": "PAVIA",
    "slug": "pavia",
-   "lottiAperti": 194,
+   "lottiAperti": 195,
    "regione": "Lombardia"
   },
   {
@@ -148,21 +148,21 @@
    "regione": "Campania"
   },
   {
+   "tribunale": "RAGUSA",
+   "slug": "ragusa",
+   "lottiAperti": 181,
+   "regione": "Sicilia"
+  },
+  {
    "tribunale": "PISTOIA",
    "slug": "pistoia",
    "lottiAperti": 176,
    "regione": "Toscana"
   },
   {
-   "tribunale": "RAGUSA",
-   "slug": "ragusa",
-   "lottiAperti": 176,
-   "regione": "Sicilia"
-  },
-  {
    "tribunale": "BRESCIA",
    "slug": "brescia",
-   "lottiAperti": 171,
+   "lottiAperti": 172,
    "regione": "Lombardia"
   },
   {
@@ -176,6 +176,12 @@
    "slug": "asti",
    "lottiAperti": 170,
    "regione": "Piemonte"
+  },
+  {
+   "tribunale": "SPOLETO",
+   "slug": "spoleto",
+   "lottiAperti": 170,
+   "regione": "Umbria"
   },
   {
    "tribunale": "ENNA",
@@ -196,22 +202,16 @@
    "regione": "Lombardia"
   },
   {
-   "tribunale": "PESCARA",
-   "slug": "pescara",
-   "lottiAperti": 166,
-   "regione": "Abruzzo"
-  },
-  {
    "tribunale": "CUNEO",
    "slug": "cuneo",
    "lottiAperti": 164,
    "regione": "Piemonte"
   },
   {
-   "tribunale": "SPOLETO",
-   "slug": "spoleto",
+   "tribunale": "IVREA",
+   "slug": "ivrea",
    "lottiAperti": 160,
-   "regione": "Umbria"
+   "regione": "Piemonte"
   },
   {
    "tribunale": "VELLETRI",
@@ -220,10 +220,16 @@
    "regione": "Lazio"
   },
   {
-   "tribunale": "IVREA",
-   "slug": "ivrea",
-   "lottiAperti": 154,
-   "regione": "Piemonte"
+   "tribunale": "PESCARA",
+   "slug": "pescara",
+   "lottiAperti": 157,
+   "regione": "Abruzzo"
+  },
+  {
+   "tribunale": "LATINA",
+   "slug": "latina",
+   "lottiAperti": 149,
+   "regione": "Lazio"
   },
   {
    "tribunale": "VERBANIA",
@@ -240,19 +246,13 @@
   {
    "tribunale": "SIENA",
    "slug": "siena",
-   "lottiAperti": 145,
+   "lottiAperti": 146,
    "regione": "Toscana"
-  },
-  {
-   "tribunale": "LATINA",
-   "slug": "latina",
-   "lottiAperti": 142,
-   "regione": "Lazio"
   },
   {
    "tribunale": "PALERMO",
    "slug": "palermo",
-   "lottiAperti": 142,
+   "lottiAperti": 144,
    "regione": "Sicilia"
   },
   {
@@ -264,7 +264,7 @@
   {
    "tribunale": "BENEVENTO",
    "slug": "benevento",
-   "lottiAperti": 134,
+   "lottiAperti": 135,
    "regione": "Campania"
   },
   {
@@ -276,13 +276,19 @@
   {
    "tribunale": "SALERNO",
    "slug": "salerno",
-   "lottiAperti": 130,
+   "lottiAperti": 132,
    "regione": "Campania"
+  },
+  {
+   "tribunale": "BUSTO ARSIZIO",
+   "slug": "busto-arsizio",
+   "lottiAperti": 129,
+   "regione": "Lombardia"
   },
   {
    "tribunale": "MESSINA",
    "slug": "messina",
-   "lottiAperti": 126,
+   "lottiAperti": 127,
    "regione": "Sicilia"
   },
   {
@@ -292,15 +298,9 @@
    "regione": "Lazio"
   },
   {
-   "tribunale": "BUSTO ARSIZIO",
-   "slug": "busto-arsizio",
-   "lottiAperti": 122,
-   "regione": "Lombardia"
-  },
-  {
    "tribunale": "VENEZIA",
    "slug": "venezia",
-   "lottiAperti": 122,
+   "lottiAperti": 123,
    "regione": "Veneto"
   },
   {
@@ -318,14 +318,20 @@
   {
    "tribunale": "NOCERA INFERIORE",
    "slug": "nocera-inferiore",
-   "lottiAperti": 115,
+   "lottiAperti": 118,
    "regione": "Campania"
   },
   {
    "tribunale": "TERMINI IMERESE",
    "slug": "termini-imerese",
-   "lottiAperti": 112,
+   "lottiAperti": 117,
    "regione": "Sicilia"
+  },
+  {
+   "tribunale": "GENOVA",
+   "slug": "genova",
+   "lottiAperti": 111,
+   "regione": "Liguria"
   },
   {
    "tribunale": "FORLI'",
@@ -334,10 +340,10 @@
    "regione": "Emilia-Romagna"
   },
   {
-   "tribunale": "GENOVA",
-   "slug": "genova",
-   "lottiAperti": 110,
-   "regione": "Liguria"
+   "tribunale": "PESARO",
+   "slug": "pesaro",
+   "lottiAperti": 108,
+   "regione": "Marche"
   },
   {
    "tribunale": "TERAMO",
@@ -350,12 +356,6 @@
    "slug": "caltagirone",
    "lottiAperti": 107,
    "regione": "Sicilia"
-  },
-  {
-   "tribunale": "PESARO",
-   "slug": "pesaro",
-   "lottiAperti": 106,
-   "regione": "Marche"
   },
   {
    "tribunale": "TREVISO",
@@ -388,9 +388,15 @@
    "regione": "Piemonte"
   },
   {
+   "tribunale": "MODENA",
+   "slug": "modena",
+   "lottiAperti": 99,
+   "regione": "Emilia-Romagna"
+  },
+  {
    "tribunale": "ROVIGO",
    "slug": "rovigo",
-   "lottiAperti": 98,
+   "lottiAperti": 99,
    "regione": "Veneto"
   },
   {
@@ -406,34 +412,34 @@
    "regione": "Sicilia"
   },
   {
+   "tribunale": "CHIETI",
+   "slug": "chieti",
+   "lottiAperti": 94,
+   "regione": "Abruzzo"
+  },
+  {
+   "tribunale": "PADOVA",
+   "slug": "padova",
+   "lottiAperti": 93,
+   "regione": "Veneto"
+  },
+  {
    "tribunale": "URBINO",
    "slug": "urbino",
    "lottiAperti": 93,
    "regione": "Marche"
   },
   {
-   "tribunale": "CHIETI",
-   "slug": "chieti",
-   "lottiAperti": 91,
-   "regione": "Abruzzo"
-  },
-  {
-   "tribunale": "MODENA",
-   "slug": "modena",
-   "lottiAperti": 91,
-   "regione": "Emilia-Romagna"
-  },
-  {
-   "tribunale": "PADOVA",
-   "slug": "padova",
-   "lottiAperti": 91,
-   "regione": "Veneto"
-  },
-  {
    "tribunale": "GELA",
    "slug": "gela",
-   "lottiAperti": 89,
+   "lottiAperti": 91,
    "regione": "Sicilia"
+  },
+  {
+   "tribunale": "MANTOVA",
+   "slug": "mantova",
+   "lottiAperti": 89,
+   "regione": "Lombardia"
   },
   {
    "tribunale": "TRANI",
@@ -446,12 +452,6 @@
    "slug": "vercelli",
    "lottiAperti": 88,
    "regione": "Piemonte"
-  },
-  {
-   "tribunale": "MANTOVA",
-   "slug": "mantova",
-   "lottiAperti": 87,
-   "regione": "Lombardia"
   },
   {
    "tribunale": "PORDENONE",
@@ -468,14 +468,20 @@
   {
    "tribunale": "BOLOGNA",
    "slug": "bologna",
-   "lottiAperti": 84,
+   "lottiAperti": 85,
    "regione": "Emilia-Romagna"
   },
   {
    "tribunale": "RAVENNA",
    "slug": "ravenna",
-   "lottiAperti": 81,
+   "lottiAperti": 83,
    "regione": "Emilia-Romagna"
+  },
+  {
+   "tribunale": "AVEZZANO",
+   "slug": "avezzano",
+   "lottiAperti": 80,
+   "regione": "Abruzzo"
   },
   {
    "tribunale": "COMO",
@@ -484,16 +490,16 @@
    "regione": "Lombardia"
   },
   {
-   "tribunale": "AVEZZANO",
-   "slug": "avezzano",
-   "lottiAperti": 79,
-   "regione": "Abruzzo"
-  },
-  {
    "tribunale": "PALMI",
    "slug": "palmi",
    "lottiAperti": 79,
    "regione": "Calabria"
+  },
+  {
+   "tribunale": "ASCOLI PICENO",
+   "slug": "ascoli-piceno",
+   "lottiAperti": 78,
+   "regione": "Marche"
   },
   {
    "tribunale": "SANTA MARIA CAPUA VETERE",
@@ -506,6 +512,12 @@
    "slug": "cremona",
    "lottiAperti": 74,
    "regione": "Lombardia"
+  },
+  {
+   "tribunale": "IMPERIA",
+   "slug": "imperia",
+   "lottiAperti": 74,
+   "regione": "Liguria"
   },
   {
    "tribunale": "BRINDISI",
@@ -526,34 +538,22 @@
    "regione": "Emilia-Romagna"
   },
   {
-   "tribunale": "IMPERIA",
-   "slug": "imperia",
-   "lottiAperti": 67,
-   "regione": "Liguria"
-  },
-  {
    "tribunale": "UDINE",
    "slug": "udine",
-   "lottiAperti": 67,
+   "lottiAperti": 68,
    "regione": "Friuli-Venezia Giulia"
   },
   {
    "tribunale": "ISERNIA",
    "slug": "isernia",
-   "lottiAperti": 64,
+   "lottiAperti": 66,
    "regione": "Molise"
   },
   {
-   "tribunale": "ASCOLI PICENO",
-   "slug": "ascoli-piceno",
-   "lottiAperti": 63,
-   "regione": "Marche"
-  },
-  {
-   "tribunale": "REGGIO EMILIA",
-   "slug": "reggio-emilia",
-   "lottiAperti": 63,
-   "regione": "Emilia-Romagna"
+   "tribunale": "LIVORNO",
+   "slug": "livorno",
+   "lottiAperti": 64,
+   "regione": "Toscana"
   },
   {
    "tribunale": "VERONA",
@@ -568,6 +568,18 @@
    "regione": "Toscana"
   },
   {
+   "tribunale": "BIELLA",
+   "slug": "biella",
+   "lottiAperti": 61,
+   "regione": "Piemonte"
+  },
+  {
+   "tribunale": "CASTROVILLARI",
+   "slug": "castrovillari",
+   "lottiAperti": 61,
+   "regione": "Calabria"
+  },
+  {
    "tribunale": "NOLA",
    "slug": "nola",
    "lottiAperti": 61,
@@ -578,18 +590,6 @@
    "slug": "sciacca",
    "lottiAperti": 61,
    "regione": "Sicilia"
-  },
-  {
-   "tribunale": "BIELLA",
-   "slug": "biella",
-   "lottiAperti": 60,
-   "regione": "Piemonte"
-  },
-  {
-   "tribunale": "LIVORNO",
-   "slug": "livorno",
-   "lottiAperti": 60,
-   "regione": "Toscana"
   },
   {
    "tribunale": "TERNI",
@@ -610,10 +610,10 @@
    "regione": "Calabria"
   },
   {
-   "tribunale": "CASTROVILLARI",
-   "slug": "castrovillari",
-   "lottiAperti": 57,
-   "regione": "Calabria"
+   "tribunale": "REGGIO EMILIA",
+   "slug": "reggio-emilia",
+   "lottiAperti": 59,
+   "regione": "Emilia-Romagna"
   },
   {
    "tribunale": "FERRARA",
@@ -622,16 +622,16 @@
    "regione": "Emilia-Romagna"
   },
   {
-   "tribunale": "SAVONA",
-   "slug": "savona",
-   "lottiAperti": 54,
-   "regione": "Liguria"
-  },
-  {
    "tribunale": "VASTO",
    "slug": "vasto",
-   "lottiAperti": 54,
+   "lottiAperti": 56,
    "regione": "Abruzzo"
+  },
+  {
+   "tribunale": "SAVONA",
+   "slug": "savona",
+   "lottiAperti": 55,
+   "regione": "Liguria"
   },
   {
    "tribunale": "LANCIANO",
@@ -646,16 +646,16 @@
    "regione": "Valle d'Aosta"
   },
   {
+   "tribunale": "SASSARI",
+   "slug": "sassari",
+   "lottiAperti": 50,
+   "regione": "Sardegna"
+  },
+  {
    "tribunale": "LAMEZIA TERME",
    "slug": "lamezia-terme",
    "lottiAperti": 49,
    "regione": "Calabria"
-  },
-  {
-   "tribunale": "SASSARI",
-   "slug": "sassari",
-   "lottiAperti": 49,
-   "regione": "Sardegna"
   },
   {
    "tribunale": "BARCELLONA POZZO DI GOTTO",
@@ -682,16 +682,16 @@
    "regione": "Emilia-Romagna"
   },
   {
+   "tribunale": "LAGONEGRO",
+   "slug": "lagonegro",
+   "lottiAperti": 46,
+   "regione": "Basilicata"
+  },
+  {
    "tribunale": "CAMPOBASSO",
    "slug": "campobasso",
    "lottiAperti": 45,
    "regione": "Molise"
-  },
-  {
-   "tribunale": "LAGONEGRO",
-   "slug": "lagonegro",
-   "lottiAperti": 45,
-   "regione": "Basilicata"
   },
   {
    "tribunale": "PRATO",
@@ -738,7 +738,7 @@
   {
    "tribunale": "PAOLA",
    "slug": "paola",
-   "lottiAperti": 39,
+   "lottiAperti": 40,
    "regione": "Calabria"
   },
   {
@@ -754,16 +754,16 @@
    "regione": "Emilia-Romagna"
   },
   {
+   "tribunale": "TRENTO",
+   "slug": "trento",
+   "lottiAperti": 35,
+   "regione": "Trentino-Alto Adige"
+  },
+  {
    "tribunale": "TORRE ANNUNZIATA",
    "slug": "torre-annunziata",
    "lottiAperti": 34,
    "regione": "Campania"
-  },
-  {
-   "tribunale": "TRENTO",
-   "slug": "trento",
-   "lottiAperti": 32,
-   "regione": "Trentino-Alto Adige"
   },
   {
    "tribunale": "L'AQUILA",
