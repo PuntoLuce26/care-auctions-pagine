@@ -1,6 +1,6 @@
 {
- "generato": "2026-12-28T13:45:53.740Z",
- "esito": "ok",
+ "generato": "2026-12-28T13:48:17.450Z",
+ "esito": "guasto",
  "fallimentiConsecutivi": 0,
  "rollback": false,
  "rotte": [
@@ -10,39 +10,39 @@
    "atteso": 200,
    "codice": 200,
    "ok": true,
-   "corpo": "<!doctype html><html lang=\"it\"><head><script id=\"care-api-fast\">(function(){try{"
+   "corpo": "<!DOCTYPE html>\n<html lang=\"it\" dir=\"ltr\" class=\"pr\" data-pr=\"it\"><head><script "
   },
   {
    "rotta": "/api/battito",
    "metodo": "GET",
    "atteso": 200,
-   "codice": 200,
-   "ok": true,
-   "corpo": "{\"messaggi\":[{\"id\":\"feed-icare-20261228-0915\",\"nome\":\"iCARe\",\"nazione\":\"\",\"citta"
+   "codice": 429,
+   "ok": false,
+   "corpo": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta htt"
   },
   {
    "rotta": "/api/aste/item/1822566",
    "metodo": "GET",
    "atteso": 200,
-   "codice": 200,
-   "ok": true,
-   "corpo": "{\"id\":\"1822566\",\"titolo\":\"Abitazione Tipo Sign · Itri (Latina)\",\"prezzoBase\":108"
+   "codice": 429,
+   "ok": false,
+   "corpo": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta htt"
   },
   {
    "rotta": "/api/payments/config",
    "metodo": "GET",
    "atteso": 200,
-   "codice": 200,
-   "ok": true,
+   "codice": 429,
+   "ok": false,
    "corpo": "[corpo non conservato]"
   },
   {
    "rotta": "/api/pulse/w",
    "metodo": "POST",
    "atteso": 400,
-   "codice": 400,
-   "ok": true,
-   "corpo": "{\"errore\":\"azione non consentita\"}"
+   "codice": 429,
+   "ok": false,
+   "corpo": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta htt"
   }
  ]
 }
