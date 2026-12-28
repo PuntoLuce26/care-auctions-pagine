@@ -1,9 +1,9 @@
 {
- "generato": "2026-12-28T19:46:05.972Z",
+ "generato": "2026-12-28T22:31:06.913Z",
  "semaforo": "rosso",
  "conteggi": {
-  "ok": 17,
-  "giallo": 1,
+  "ok": 16,
+  "giallo": 2,
   "rosso": 6,
   "non_verificabile": 0
  },
@@ -89,14 +89,14 @@
    "sezione": "feed",
    "nome": "statistiche",
    "stato": "ok",
-   "valore": "21 min",
-   "dettaglio": "317312 lotti"
+   "valore": "28 min",
+   "dettaglio": "317313 lotti"
   },
   {
    "sezione": "feed",
    "nome": "world",
    "stato": "rosso",
-   "valore": "66142 min",
+   "valore": "66307 min",
    "dettaglio": "33 paesi"
   },
   {
@@ -110,7 +110,7 @@
    "sezione": "feed",
    "nome": "san-pasquale-foto",
    "stato": "rosso",
-   "valore": "66380 min",
+   "valore": "66545 min",
    "dettaglio": "37 foto"
   },
   {
@@ -159,14 +159,14 @@
    "sezione": "mail",
    "nome": "allarmi",
    "stato": "giallo",
-   "valore": "4",
-   "dettaglio": "2026-12-28T19:21:01.701Z"
+   "valore": "8",
+   "dettaglio": "2026-12-28T22:26:24.384Z"
   },
   {
    "sezione": "sentinella",
    "nome": "ok",
-   "stato": "ok",
-   "valore": "nessuna anomalia vera",
+   "stato": "giallo",
+   "valore": "1 anomalie vere",
    "dettaglio": "1 note dichiarate, ignorate"
   },
   {
@@ -180,8 +180,8 @@
    "sezione": "github",
    "nome": "run rossi (2h)",
    "stato": "ok",
-   "valore": "0 isolati",
-   "dettaglio": ""
+   "valore": "1 isolati",
+   "dettaglio": "qa-orchestra (una volta sola: race nota)"
   }
  ]
 }
