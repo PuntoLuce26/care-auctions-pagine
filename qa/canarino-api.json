@@ -1,6 +1,6 @@
 {
- "generato": "2026-12-28T13:48:17.450Z",
- "esito": "guasto",
+ "generato": "2026-12-28T13:51:49.443Z",
+ "esito": "ok",
  "fallimentiConsecutivi": 0,
  "rollback": false,
  "rotte": [
@@ -10,39 +10,39 @@
    "atteso": 200,
    "codice": 200,
    "ok": true,
-   "corpo": "<!DOCTYPE html>\n<html lang=\"it\" dir=\"ltr\" class=\"pr\" data-pr=\"it\"><head><script "
+   "corpo": "<!doctype html><html lang=\"it\"><head><script id=\"care-api-fast\">(function(){try{"
   },
   {
    "rotta": "/api/battito",
    "metodo": "GET",
    "atteso": 200,
-   "codice": 429,
-   "ok": false,
-   "corpo": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta htt"
+   "codice": 200,
+   "ok": true,
+   "corpo": "{\"messaggi\":[{\"id\":\"feed-icare-20261228-0915\",\"nome\":\"iCARe\",\"nazione\":\"\",\"citta"
   },
   {
    "rotta": "/api/aste/item/1822566",
    "metodo": "GET",
    "atteso": 200,
-   "codice": 429,
-   "ok": false,
-   "corpo": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta htt"
+   "codice": 200,
+   "ok": true,
+   "corpo": "{\"id\":\"1822566\",\"titolo\":\"Abitazione Tipo Sign · Itri (Latina)\",\"prezzoBase\":108"
   },
   {
    "rotta": "/api/payments/config",
    "metodo": "GET",
    "atteso": 200,
-   "codice": 429,
-   "ok": false,
+   "codice": 200,
+   "ok": true,
    "corpo": "[corpo non conservato]"
   },
   {
    "rotta": "/api/pulse/w",
    "metodo": "POST",
    "atteso": 400,
-   "codice": 429,
-   "ok": false,
-   "corpo": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta htt"
+   "codice": 400,
+   "ok": true,
+   "corpo": "{\"errore\":\"azione non consentita\"}"
   }
  ]
 }
