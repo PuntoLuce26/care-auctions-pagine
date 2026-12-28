@@ -1,0 +1,42 @@
+name: gianlucagenco-indexnow
+
+# Tiene gianlucagenco.co nel giro IndexNow: ogni giorno legge la sitemap e la invia.
+# Chiave IndexNow pubblica (serve a api.indexnow.org); il file della chiave e' servito
+# da gianluca-edge su /1c5117ad6b7fc6037985990fca93f4f9.txt.
+on:
+  schedule:
+    - cron: '40 6 * * *'
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Invia la sitemap di gianlucagenco.co a IndexNow
+        run: |
+          node -e '
+          const KEY = "1c5117ad6b7fc6037985990fca93f4f9";
+          (async () => {
+            const r = await fetch("https://gianlucagenco.co/sitemap.xml");
+            if (!r.ok) throw new Error("sitemap HTTP " + r.status);
+            const t = await r.text();
+            const urls = [...t.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+            if (!urls.length) throw new Error("sitemap senza loc");
+            let inviate = 0;
+            for (let i = 0; i < urls.length; i += 10000) {
+              const lotto = urls.slice(i, i + 10000);
+              const rr = await fetch("https://api.indexnow.org/indexnow", {
+                method: "POST",
+                headers: { "Content-Type": "application/json; charset=utf-8" },
+                body: JSON.stringify({ host: "gianlucagenco.co", key: KEY, keyLocation: "https://gianlucagenco.co/" + KEY + ".txt", urlList: lotto })
+              });
+              console.log("IndexNow", rr.status, "lotto", lotto.length);
+              if (rr.status !== 200 && rr.status !== 202) throw new Error("IndexNow HTTP " + rr.status);
+              inviate += lotto.length;
+            }
+            console.log("URL inviate:", inviate);
+          })().catch((e) => { console.error(e.message); process.exit(1); });
+          '
