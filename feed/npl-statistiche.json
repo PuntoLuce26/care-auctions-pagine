@@ -3,14 +3,14 @@
   "canary": "care-canary-d2c32afaa5d5",
   "canaryNota": "valore di riconoscimento della copia dei dati",
   "titolo": "NPL's — crediti in sofferenza e crediti in procedura (dati veri dal PVP)",
-  "generatoIl": "2026-12-28T13:25:08.161Z",
-  "aggiornato": "2026-12-28",
+  "generatoIl": "2026-12-29T12:49:27.169Z",
+  "aggiornato": "2026-12-29",
   "fonte": "PVP — Portale delle Vendite Pubbliche, Ministero della Giustizia (pvp.giustizia.it)",
   "query": "tipoLotto=VALORI-CREDITI",
   "licenza": "Dati pubblici del PVP (Portale delle Vendite Pubbliche, Ministero della Giustizia). Riuso consentito per finalità informative con citazione della fonte; nessun dato personale oltre a quanto già pubblico nel bando.",
   "metodo": "Classificazione conservativa dal testo pubblico del bando: NPL/sofferenza solo se dichiarati; crediti fiscali e titoli/quote esclusi (classi diverse, non NPL). Valore nominale solo se scritto nel bando.",
-  "totale": 248,
-  "dichiaratoPVP": 1072,
+  "totale": 247,
+  "dichiaratoPVP": 1071,
   "esclusi": {
    "titoli-e-quote": 424,
    "credito-fiscale": 381,
@@ -19,27 +19,27 @@
   "copertura": {
    "importo": {
     "con": 45,
-    "su": 248,
-    "pct": 18.1
+    "su": 247,
+    "pct": 18.2
    },
    "regione": {
-    "con": 184,
-    "su": 248,
-    "pct": 74.2
+    "con": 183,
+    "su": 247,
+    "pct": 74.1
    },
    "tribunale": {
-    "con": 246,
-    "su": 248,
+    "con": 245,
+    "su": 247,
     "pct": 99.2
    }
   },
   "perTipo": {
-   "credito": 243,
+   "credito": 242,
    "NPL": 5
   },
   "perStato": {
    "conclusa-esito-non-pubblicato": 220,
-   "deserta": 17,
+   "deserta": 16,
    "in-programma": 8,
    "aggiudicata": 3
   },
@@ -52,16 +52,16 @@
   },
   "fascePrezzoBase": {
    "10k-50k": 79,
-   "fino-10k": 65,
+   "fino-10k": 64,
    "50k-250k": 35,
    "250k-1M": 27,
    "oltre-1M": 21
   },
   "regioni": 16,
   "province": 39,
-  "sommaPrezzoBase": 372870866,
+  "sommaPrezzoBase": 372864116,
   "freschezza": {
-   "ultimaRaccolta": "2026-12-28",
+   "ultimaRaccolta": "2026-12-29",
    "dataLottoPiuRecente": "2027-03-09",
    "dataLottoPiuVecchio": "2024-01-12"
   },
@@ -75,7 +75,7 @@
   "Calabria": 13,
   "Emilia-Romagna": 12,
   "Veneto": 7,
-  "Piemonte": 7,
+  "Piemonte": 6,
   "Sardegna": 5,
   "Marche": 3,
   "Campania": 2,
@@ -92,7 +92,7 @@
   "Milano": 11,
   "Bologna": 10,
   "Cosenza": 6,
-  "Torino": 6,
+  "Torino": 5,
   "Catanzaro": 4,
   "Sassari": 4,
   "Lucca": 4,
