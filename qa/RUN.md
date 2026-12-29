@@ -1,6 +1,6 @@
 # Run GitHub — riassunto redatto
 
-> generato 2026-12-29T12:05:19.876Z · nessun segreto: filtro su token, email, IBAN, hash, percorsi.
+> generato 2026-12-29T15:31:14.695Z · nessun segreto: filtro su token, email, IBAN, hash, percorsi.
 
 ## care-auctions-pagine
 
@@ -8,16 +8,15 @@
 
 ## green
 
-- run nelle ultime 36 h: **22** · falliti: **0**
+- run nelle ultime 36 h: **25** · falliti: **0**
 
 ## care-workers
 
-- run nelle ultime 36 h: **18** · falliti: **0**
+- run nelle ultime 36 h: **17** · falliti: **0**
 
 ## second-brain
 
-- run nelle ultime 36 h: **25** · falliti: **1**
-- **quadro-scribe** (2026-12-29T09:29:47Z) — passi caduti: Verifica il vincolo prima del commit (sotto 80 KB, niente voci perse)
+- run nelle ultime 36 h: **25** · falliti: **0**
 
 ## numeri.json
 
