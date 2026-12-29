@@ -1,10 +1,10 @@
 {
- "generato": "2026-12-28T22:31:06.913Z",
+ "generato": "2026-12-29T01:05:07.106Z",
  "semaforo": "rosso",
  "conteggi": {
-  "ok": 16,
-  "giallo": 2,
-  "rosso": 6,
+  "ok": 18,
+  "giallo": 1,
+  "rosso": 5,
   "non_verificabile": 0
  },
  "voci": [
@@ -89,14 +89,14 @@
    "sezione": "feed",
    "nome": "statistiche",
    "stato": "ok",
-   "valore": "28 min",
-   "dettaglio": "317313 lotti"
+   "valore": "29 min",
+   "dettaglio": "317316 lotti"
   },
   {
    "sezione": "feed",
    "nome": "world",
    "stato": "rosso",
-   "valore": "66307 min",
+   "valore": "66461 min",
    "dettaglio": "33 paesi"
   },
   {
@@ -110,7 +110,7 @@
    "sezione": "feed",
    "nome": "san-pasquale-foto",
    "stato": "rosso",
-   "valore": "66545 min",
+   "valore": "66699 min",
    "dettaglio": "37 foto"
   },
   {
@@ -151,23 +151,23 @@
   {
    "sezione": "qa",
    "nome": "critici",
-   "stato": "rosso",
-   "valore": "3",
-   "dettaglio": "8 controlli"
+   "stato": "ok",
+   "valore": "0",
+   "dettaglio": "5 controlli"
   },
   {
    "sezione": "mail",
    "nome": "allarmi",
    "stato": "giallo",
    "valore": "8",
-   "dettaglio": "2026-12-28T22:26:24.384Z"
+   "dettaglio": "2026-12-29T00:56:06.405Z"
   },
   {
    "sezione": "sentinella",
    "nome": "ok",
-   "stato": "giallo",
-   "valore": "1 anomalie vere",
-   "dettaglio": "1 note dichiarate, ignorate"
+   "stato": "ok",
+   "valore": "nessuna anomalia vera",
+   "dettaglio": ""
   },
   {
    "sezione": "perf",
@@ -180,8 +180,8 @@
    "sezione": "github",
    "nome": "run rossi (2h)",
    "stato": "ok",
-   "valore": "1 isolati",
-   "dettaglio": "qa-orchestra (una volta sola: race nota)"
+   "valore": "0 isolati",
+   "dettaglio": ""
   }
  ]
 }
