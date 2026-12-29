@@ -98,23 +98,40 @@ export async function pubblicaStato(file, opts = {}) {
 
   // 28/11/2026 — UN GIRO SALTATO NON DEVE CANCELLARE IL VERDETTO (misurato: stato/qa/stato.json alle 21:38
   // conteneva skipped:true, motivoSkip «build già verificata», 0 controlli: il giro saltato aveva sovrascritto
-  // l'ultimo esito vero e da quel file non si leggeva più se il sito era sano). Se il JSON dichiara skipped:true
-  // non si pubblica nulla, salvo --forza esplicito. Il verdetto resta quello dell'ultimo giro che ha misurato.
-  try {
-    const j0 = JSON.parse(buf.toString('utf8'));
-    if (j0 && j0.skipped === true && !opts.forza) {
-      console.log(`${file}: giro SALTATO (skipped:true, ${j0.motivoSkip || j0.motivo || 'motivo non dichiarato'}) — non pubblico: il verdetto resta quello dell'ultimo giro vero`);
-      return { ok: true, saltato: true, chiave: opts.chiave || file };
-    }
-  } catch (e) { /* se non è JSON lo valida validaJson sopra */ }
-
+  // l'ultimo esito vero e da quel file non si leggeva più se il sito era sano).
+  // 29/12/2026 — IL GIRO SALTATO PORTA IL BATTITO, NON SI FERMA. Fermarsi a «non pubblico» lasciava indietro
+  // generatedAt: i presidi con soglia 2 ore davano lo stato QA KO per costruzione e qa-orchestra rileggeva i
+  // critici vecchi. Ora, se il JSON dichiara skipped:true, si rilegge l'oggetto su R2 e si pubblica un BATTITO
+  // che CONSERVA il verdetto: generatedAt = ora del giro, skipped/motivoSkip del giro, `ultimaVerifica` = ora
+  // del verdetto vero; summary/issues/routes/build/storico7g restano quelli dell'ultimo giro che ha misurato.
+  // Se su R2 non c'è uno stato precedente leggibile non si inventa un verdetto: non si pubblica.
+  let j0 = null;
+  try { j0 = JSON.parse(buf.toString('utf8')); } catch (e) { /* se non è JSON lo valida validaJson sopra */ }
   const key = opts.chiave ? chiaveDi(opts.chiave, prefisso(opts)) : chiaveDi(file, prefisso(opts));
+  let contenuto = buf;
+  if (j0 && j0.skipped === true && !opts.forza) {
+    const prev = await leggiStato(key);
+    if (!(prev.ok && prev.json)) {
+      console.log(`${file}: giro SALTATO (${j0.motivoSkip || j0.motivo || 'motivo non dichiarato'}) — su R2 non c'è uno stato precedente: non pubblico (nessun verdetto da conservare)`);
+      return { ok: true, saltato: true, chiave: key };
+    }
+    const battito = {
+      ...prev.json,
+      generatedAt: j0.generatedAt || new Date().toISOString(),
+      skipped: true,
+      motivoSkip: j0.motivoSkip || j0.motivo || 'build già verificata',
+      ultimaVerifica: prev.json.ultimaVerifica || prev.json.generatedAt || null,
+      ultimoGiro: { runId: j0.runId || null, runUrl: j0.runUrl || null, quando: j0.generatedAt || null },
+    };
+    contenuto = Buffer.from(JSON.stringify(battito, null, 2) + '\n', 'utf8');
+    console.log(`${file}: giro SALTATO (${battito.motivoSkip}) — battito pubblicato; verdetto conservato: run ${prev.json.runId || '?'}, ultima verifica ${battito.ultimaVerifica || '?'}`);
+  }
   const ct = opts.contentType || (/\.json$/i.test(file) ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8');
 
   const r = await fetch(urlOggetto(opts, key), {
     method: 'PUT',
     headers: { Authorization: `Bearer ${tk}`, 'Content-Type': ct, 'User-Agent': 'care-stato/1.0' },
-    body: buf,
+    body: contenuto,
   });
   const testo = await r.text();
   let j = null;
@@ -122,7 +139,7 @@ export async function pubblicaStato(file, opts = {}) {
   if (!r.ok || !j || j.success !== true) throw new Error(`upload fallito: ${erroreApi(j, r.status)}`);
 
   const res = { ok: true, chiave: key, size: Number(j.result && j.result.size), etag: j.result && j.result.etag, uploaded: j.result && j.result.uploaded };
-  if (opts.verifica) res.verifica = await verificaOggetto(key, { ...opts, sizeAtteso: buf.length });
+  if (opts.verifica) res.verifica = await verificaOggetto(key, { ...opts, sizeAtteso: contenuto.length });
   return res;
 }
 
