@@ -60,7 +60,7 @@ jobs:
                  'Al secondo fallimento grave il workflow fa il rollback da solo.')
           body=json.dumps({'azione':'invia-email','chiave':k,'chiaveTest':k,'a':'info@puntoluce26.com',
                            'oggetto':'CARe attenzione — API dell app non rispondono','testo':testo}).encode()
-          req=urllib.request.Request('https://icare-ai.misty-mode-1cbc.workers.dev',data=body,headers={'Content-Type':'application/json'})
+          req=urllib.request.Request('https://icare-ai.misty-mode-1cbc.workers.dev',data=body,headers={'Content-Type':'application/json','User-Agent':'CARe-canarino/1.0'})
           print(urllib.request.urlopen(req,timeout=30).read().decode()[:200])
           PY2
       - name: Registra lo stato
