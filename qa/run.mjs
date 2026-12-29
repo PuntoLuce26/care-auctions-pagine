@@ -31,7 +31,9 @@ if (process.env.QA_SKIP_DOPPIONI !== '0' && process.env.CLOUDFLARE_API_TOKEN) {
       );
       if (r.ok) {
         const st = await r.json();
-        const etaOre = (Date.now() - Date.parse(st.generatedAt || 0)) / 3600000;
+        // 29/12/2026 — il battito dei giri saltati avanza generatedAt: l'eta' che conta per la
+        // finestra dei 3 h e' quella dell'ULTIMA VERIFICA VERA (ultimaVerifica), non del battito.
+        const etaOre = (Date.now() - Date.parse(st.ultimaVerifica || st.generatedAt || 0)) / 3600000;
         const buildStato = (st.build && st.build.sito) || null;
         if (buildStato === servita && etaOre >= 0 && etaOre < 3) {
           // 18/11/2026 — NON si esce a mani vuote: gli step successivi (status, gate, R2) il report
@@ -49,7 +51,7 @@ if (process.env.QA_SKIP_DOPPIONI !== '0' && process.env.CLOUDFLARE_API_TOKEN) {
             ultimaVerifica: {
               runId: st.runId || null,
               runUrl: st.runUrl || null,
-              generatedAt: st.generatedAt || null,
+              generatedAt: st.ultimaVerifica || st.generatedAt || null,
               etaOre: Number(etaOre.toFixed(2)),
               build: buildStato,
               summary: st.summary || null,
