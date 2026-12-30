@@ -292,11 +292,11 @@ for (const m of provVotes.values()) for (const r of Object.keys(m)) regDaProv.ad
 const righeLoc = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
 const oggiS = new Date().toISOString().slice(0, 10);
 const addU = (u) => { righeLoc.push('<url><loc>https://careauctions.co' + u + '</loc></url>'); };
-for (const cs of Object.keys(cittaOut)) for (const lg of SEO_LANG) addU('/case-asta-' + cs + (lg === 'it' ? '' : '/' + lg));
+for (const cs of Object.keys(cittaOut)) for (const lg of SEO_LANG) addU('/case-asta-' + cs + (lg === 'it' ? '/' : '/' + lg));
 // 18/11/2026 — le province che hanno gia' un hub citta' (/case-asta-<slug>) fanno 301 su /aste-<prov>:
 // non si dichiarano in sitemap (misurato: 98 su 130). Restano solo quelle che rispondono 200.
-for (const ps of provCount.keys()) { if (cityCount.has(ps)) continue; for (const lg of SEO_LANG) addU('/aste-' + ps + (lg === 'it' ? '' : '/' + lg)); }
-for (const rs of regDaProv) if (rs) for (const lg of SEO_LANG) addU('/aste-' + rs + (lg === 'it' ? '' : '/' + lg));
+for (const ps of provCount.keys()) { if (cityCount.has(ps)) continue; for (const lg of SEO_LANG) addU('/aste-' + ps + (lg === 'it' ? '/' : '/' + lg)); }
+for (const rs of regDaProv) if (rs) for (const lg of SEO_LANG) addU('/aste-' + rs + (lg === 'it' ? '/' : '/' + lg));
 righeLoc.push('</urlset>');
 try { fs.writeFileSync(path.join(ROOT, 'sitemap-locali.xml'), righeLoc.join('\n')); } catch (e) { console.log('sitemap-locali: non scritta', e.message); }
 console.log('sitemap-locali.xml:', righeLoc.length - 3, 'URL (citta+province+regioni x', SEO_LANG.length, 'lingue)');
