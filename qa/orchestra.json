@@ -1,43 +1,43 @@
 {
-  "generato": "2026-12-31T10:25:32.094Z",
+  "generato": "2026-12-31T13:52:21.769Z",
   "esito": "TUTTO OK",
   "sintesi": "30 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 1 non verificabili",
   "sito": "main.9c248d0b.js",
   "origine": "main.9c248d0b.js",
-  "qaRun": "52945892786",
+  "qaRun": "52975547933",
   "controlli": [
     {
       "nome": "sito /",
       "ok": true,
-      "dettaglio": "HTTP 200 · 903 ms",
+      "dettaglio": "HTTP 200 · 321 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /idati",
       "ok": true,
-      "dettaglio": "HTTP 200 · 825 ms",
+      "dettaglio": "HTTP 200 · 496 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /osservatorio",
       "ok": true,
-      "dettaglio": "HTTP 200 · 153 ms",
+      "dettaglio": "HTTP 200 · 104 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /aggiudicazioni",
       "ok": true,
-      "dettaglio": "HTTP 200 · 210 ms",
+      "dettaglio": "HTTP 200 · 200 ms",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "sito /ilive",
       "ok": true,
-      "dettaglio": "HTTP 200 · 134 ms",
+      "dettaglio": "HTTP 200 · 113 ms",
       "gravita": "alta",
       "skip": false
     },
@@ -51,14 +51,14 @@
     {
       "nome": "qa/stato.json",
       "ok": true,
-      "dettaglio": "run 52945892786 · 0.1 h fa · 0C/0A",
+      "dettaglio": "run 52975547933 · 0 h fa · 0C/0A",
       "gravita": "alta",
       "skip": false
     },
     {
       "nome": "QA recente (<8 h)",
       "ok": true,
-      "dettaglio": "0.1 h",
+      "dettaglio": "0 h",
       "gravita": "media",
       "skip": false
     },
@@ -72,14 +72,14 @@
     {
       "nome": "registrazione QA (audit interno)",
       "ok": true,
-      "dettaglio": "non verificabile · run 52897457111 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-12-31T02:15:38Z)",
+      "dettaglio": "non verificabile · run 52945892786 · NON VERIFICABILE: nessun qa-sync dopo il run (ultimo 2026-12-31T09:44:07Z)",
       "gravita": "media",
       "skip": true
     },
     {
       "nome": "feed statistiche",
       "ok": true,
-      "dettaglio": "316689 lotti · 0.1 h fa",
+      "dettaglio": "316701 lotti · 0.2 h fa",
       "gravita": "alta",
       "skip": false
     },
@@ -107,21 +107,21 @@
     {
       "nome": "AI/SEO /llms.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 123 ms",
+      "dettaglio": "HTTP 200 · 148 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /robots.txt",
       "ok": true,
-      "dettaglio": "HTTP 200 · 14 ms",
+      "dettaglio": "HTTP 200 · 19 ms",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "AI/SEO /sitemap.xml",
       "ok": true,
-      "dettaglio": "HTTP 200 · 315 ms",
+      "dettaglio": "HTTP 200 · 224 ms",
       "gravita": "media",
       "skip": false
     },
@@ -170,21 +170,21 @@
     {
       "nome": "posta: ultima scansione (<6 h)",
       "ok": true,
-      "dettaglio": "0.2 h · 2 allarmi",
+      "dettaglio": "0.2 h · 0 allarmi",
       "gravita": "media",
       "skip": false
     },
     {
       "nome": "run QA cloud",
       "ok": true,
-      "dettaglio": "success · 2026-12-31T10:12:28Z",
+      "dettaglio": "success · 2026-12-31T13:45:13Z",
       "gravita": "bassa",
       "skip": false
     },
     {
       "nome": "run feed-sync",
       "ok": true,
-      "dettaglio": "success · 2026-12-31T10:23:34Z",
+      "dettaglio": "success · 2026-12-31T13:41:39Z",
       "gravita": "bassa",
       "skip": false
     },
@@ -198,14 +198,14 @@
     {
       "nome": "run AI education",
       "ok": true,
-      "dettaglio": "success · 2026-12-30T11:48:45Z",
+      "dettaglio": "success · 2026-12-31T12:14:09Z",
       "gravita": "bassa",
       "skip": false
     },
     {
       "nome": "run esiti-sync",
       "ok": true,
-      "dettaglio": "success · 2026-12-31T10:06:36Z",
+      "dettaglio": "success · 2026-12-31T12:25:13Z",
       "gravita": "bassa",
       "skip": false
     },
