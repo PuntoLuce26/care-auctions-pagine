@@ -2,44 +2,44 @@
  "versione": "CAReIndex 2026-W53",
  "mese": "2026-12",
  "etichetta": "dicembre 2026",
- "dataRiferimento": "2026-12-28",
- "generato": "2026-12-30T02:53:56.210Z",
+ "dataRiferimento": "2026-12-29",
+ "generato": "2026-12-31T02:12:57.568Z",
  "fonte": "PVP — Portale delle Vendite Pubbliche (Ministero della Giustizia) · Agenzia delle Entrate — OMI",
  "metodo": "Aggiudicazioni: solo vendite aggiudicate con prezzo finale pubblicato, sommate per data di vendita; nessun prezzo ricostruito. Sconto: mediana del ribasso tra prezzo base e offerta minima pubblicati sul medesimo lotto. Esiti: stati dichiarati dal PVP.",
  "stimato": "nulla: ogni numero è un conteggio o un rapporto tra dati pubblicati",
  "copertura": {
-  "esitiNelMese": 2074,
+  "esitiNelMese": 2076,
   "tribunaliNelMese": 93,
-  "giorniConEsiti": 22,
+  "giorniConEsiti": 23,
   "tribunaliTotaliArchivio": 111,
   "coperturaArchivio": {
    "dal": "2026-09-29",
-   "al": "2026-12-28",
-   "giorni": 78
+   "al": "2026-12-29",
+   "giorni": 79
   },
   "esclusi": {
-   "prezzoBase": 805,
+   "prezzoBase": 808,
    "senzaData": 0,
    "senzaPrezzo": 0,
    "altreFonti": 13686
   },
-  "lottiAttivi": 317141,
+  "lottiAttivi": 316719,
   "esitiMercato": {
-   "aggiudicate": 2026,
-   "deserte": 27329,
-   "sospese": 605,
-   "nonPubblicato": 291376
+   "aggiudicate": 1871,
+   "deserte": 27047,
+   "sospese": 621,
+   "nonPubblicato": 291335
   },
   "scartoBaseMinimaNazionale": {
    "medio": 20.2,
    "mediano": 25,
-   "lotti": 297825
+   "lotti": 297425
   }
  },
  "kpi": {
-  "aggiudicazioni": 2074,
-  "incasso": 25608192,
-  "prezzoMedio": 12347,
+  "aggiudicazioni": 2076,
+  "incasso": 25617882,
+  "prezzoMedio": 12340,
   "tribunali": 93
  },
  "settimane": {
@@ -47,14 +47,14 @@
   "2026-W50": 738,
   "2026-W51": 616,
   "2026-W52": 124,
-  "2026-W53": 12
+  "2026-W53": 14
  },
  "topTribunali": [
   {
    "tribunale": "MILANO",
-   "esiti": 156,
-   "incasso": 5655976,
-   "medio": 36256
+   "esiti": 157,
+   "incasso": 5660976,
+   "medio": 36057
   },
   {
    "tribunale": "ROMA",
@@ -199,6 +199,10 @@
   {
    "giorno": "2026-12-28",
    "esiti": 12
+  },
+  {
+   "giorno": "2026-12-29",
+   "esiti": 2
   }
  ]
 }
