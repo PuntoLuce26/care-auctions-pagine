@@ -1,14 +1,14 @@
-# QA Orchestra — 2027-01-01T05:41:46.505Z
+# QA Orchestra — 2027-01-01T05:45:59.439Z
 
-**Esito: TUTTO OK** · 29 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 2 non verificabili
+**Esito: TUTTO OK** · 30 controlli eseguiti · 0 non passati (0 gravi, 0 avvisi) · 1 non verificabili
 
 | Controllo | Esito | Dettaglio |
 |---|---|---|
-| sito / | ok | HTTP 200 · 543 ms |
-| sito /idati | ok | HTTP 200 · 494 ms |
-| sito /osservatorio | ok | HTTP 200 · 155 ms |
-| sito /aggiudicazioni | ok | HTTP 200 · 131 ms |
-| sito /ilive | ok | HTTP 200 · 135 ms |
+| sito / | ok | HTTP 200 · 357 ms |
+| sito /idati | ok | HTTP 200 · 438 ms |
+| sito /osservatorio | ok | HTTP 200 · 156 ms |
+| sito /aggiudicazioni | ok | HTTP 200 · 34 ms |
+| sito /ilive | ok | HTTP 200 · 174 ms |
 | build sito = origine | ok | main.9c248d0b.js / main.9c248d0b.js |
 | qa/stato.json | ok | run 53090780316 · 0.3 h fa · 0C/0A |
 | QA recente (<8 h) | ok | 0.3 h |
@@ -18,18 +18,18 @@
 | feed aggiudicazioni | ok | 22915 record |
 | esiti prezzi | ok | 8472 prezzi · [object Object] |
 | AI education | ok | 18 controlli · 18 ok |
-| AI/SEO /llms.txt | ok | HTTP 200 · 82 ms |
-| AI/SEO /robots.txt | ok | HTTP 200 · 13 ms |
-| AI/SEO /sitemap.xml | ok | HTTP 200 · 194 ms |
+| AI/SEO /llms.txt | ok | HTTP 200 · 78 ms |
+| AI/SEO /robots.txt | ok | HTTP 200 · 83 ms |
+| AI/SEO /sitemap.xml | ok | HTTP 200 · 50 ms |
 | traduzioni stato | ok | lingue 89 · 2026-12-31T09:41:56.111Z |
 | i18n fr | ok | 4223 chiavi |
 | PVP documenti | ok | 2 allegati |
 | iCARe chat | ok | HTTP 200 · 729 caratteri · listino 7.300 |
 | iCAReWall | ok | HTTP 200 · 11 messaggi |
 | voce TTS | ok | HTTP 200 |
-| posta: ultima scansione (<6 h) | ok | 0.3 h · 1 allarmi |
+| posta: ultima scansione (<6 h) | ok | 0.4 h · 1 allarmi |
 | run QA cloud | ok | success · 2027-01-01T05:21:12Z |
-| run feed-sync | n/v | in corso · 2027-01-01T05:33:36Z |
+| run feed-sync | ok | success · 2027-01-01T05:33:36Z |
 | run traduzioni | ok | success · 2026-12-31T09:40:46Z |
 | run AI education | ok | success · 2026-12-31T12:14:09Z |
 | run esiti-sync | ok | success · 2027-01-01T00:30:16Z |
