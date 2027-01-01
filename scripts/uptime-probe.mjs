@@ -11,9 +11,11 @@ try {
   const r = await fetch(BASE + '/?uptime=' + Date.now(), { headers: { 'User-Agent': 'CARe-uptime/1.0' }, signal: AbortSignal.timeout(15000) });
   status = r.status;
 } catch { status = 0; }
+// 01/01/2027 — /qa/stato.json e' 410 per scelta dal 16/11: qui si legge l'oggetto R2
+// (stato/qa/stato.json), non la rotta pubblica. Prima qaHigh/qaCritical restavano null in silenzio.
 try {
-  const r = await fetch(BASE + '/qa/stato.json?uptime=' + Date.now(), { headers: { 'User-Agent': 'CARe-uptime/1.0' }, signal: AbortSignal.timeout(10000) });
-  if (r.ok) qa = await r.json();
+  const l = await leggiStato('qa/stato.json');
+  if (l.ok && l.json) qa = l.json;
 } catch {}
 const ms = Date.now() - t0;
 const checks = [...(storico.checks || []), { ts: new Date().toISOString(), status, ms, qaHigh: qa?.summary?.high ?? null, qaCritical: qa?.summary?.critical ?? null }]
