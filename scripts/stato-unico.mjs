@@ -28,7 +28,10 @@ async function req(url,{ua=UA,method='GET',body=null,headers={}}={}){
 const hashMain=h=>{const m=String(h||'').match(/main\.[a-f0-9]{8}\.js/);return m?m[0]:null;};
 
 // 1 · ROTTE
-const ROTTE=['/','/idati','/osservatorio','/mercato','/aggiudicazioni','/aste','/buynow/san-pasquale','/ilive','/iworld','/qa/stato.json'];
+// 01/01/2027 — /qa/stato.json NON è più pubblico (410 per scelta dal 16/11): stava qui in ROTTE e
+// faceva rosso questo workflow a ogni giro («1 rotte non rispondono»). Lo stato QA si legge più sotto
+// dall'oggetto R2 qa/stato.json (sezione 6): qui la rotta pubblica non si controlla più.
+const ROTTE=['/','/idati','/osservatorio','/mercato','/aggiudicazioni','/aste','/buynow/san-pasquale','/ilive','/iworld'];
 let rotti=0;
 for(const p of ROTTE){
   const r=await req(SITO+p);
