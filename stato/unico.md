@@ -1,6 +1,6 @@
 # Stato CAReAuctions — ROSSO
 
-> 2027-01-01T08:41:31.910Z · 18 ok · 1 gialli · 5 rossi · 0 non verificabili
+> 2027-01-01T09:24:37.040Z · 19 ok · 1 gialli · 3 rossi · 0 non verificabili
 
 ## rotte
 
@@ -13,15 +13,14 @@
 - · **/buynow/san-pasquale** — 200
 - · **/ilive** — 200
 - undefined **/iworld** — 404 · non ancora pubblicata
-- X **/qa/stato.json** — 410
-- X **rotte non 200** — 1 · 1 rotte non rispondono
+- · **rotte non 200** — 0 · tutte le rotte rispondono
 
 ## feed
 
-- · **statistiche** — 15 min · 316710 lotti
-- X **world** — 71238 min · 33 paesi
+- · **statistiche** — 12 min · 316710 lotti
+- X **world** — 71281 min · 33 paesi
 - X **ricevute** — 410
-- X **san-pasquale-foto** — 71475 min · 37 foto
+- X **san-pasquale-foto** — 71518 min · 37 foto
 
 ## build
 
@@ -43,7 +42,7 @@
 
 ## mail
 
-- ! **allarmi** — 1 · 2027-01-01T08:21:01.530Z
+- ! **allarmi** — 1 · 2027-01-01T09:20:57.417Z
 
 ## sentinella
 

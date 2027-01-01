@@ -1,10 +1,10 @@
 {
- "generato": "2027-01-01T08:41:31.910Z",
+ "generato": "2027-01-01T09:24:37.040Z",
  "semaforo": "rosso",
  "conteggi": {
-  "ok": 18,
+  "ok": 19,
   "giallo": 1,
-  "rosso": 5,
+  "rosso": 3,
   "non_verificabile": 0
  },
  "voci": [
@@ -73,30 +73,23 @@
   },
   {
    "sezione": "rotte",
-   "nome": "/qa/stato.json",
-   "stato": "rosso",
-   "valore": "410",
-   "dettaglio": ""
-  },
-  {
-   "sezione": "rotte",
    "nome": "rotte non 200",
-   "stato": "rosso",
-   "valore": "1",
-   "dettaglio": "1 rotte non rispondono"
+   "stato": "ok",
+   "valore": "0",
+   "dettaglio": "tutte le rotte rispondono"
   },
   {
    "sezione": "feed",
    "nome": "statistiche",
    "stato": "ok",
-   "valore": "15 min",
+   "valore": "12 min",
    "dettaglio": "316710 lotti"
   },
   {
    "sezione": "feed",
    "nome": "world",
    "stato": "rosso",
-   "valore": "71238 min",
+   "valore": "71281 min",
    "dettaglio": "33 paesi"
   },
   {
@@ -110,7 +103,7 @@
    "sezione": "feed",
    "nome": "san-pasquale-foto",
    "stato": "rosso",
-   "valore": "71475 min",
+   "valore": "71518 min",
    "dettaglio": "37 foto"
   },
   {
@@ -160,7 +153,7 @@
    "nome": "allarmi",
    "stato": "giallo",
    "valore": "1",
-   "dettaglio": "2027-01-01T08:21:01.530Z"
+   "dettaglio": "2027-01-01T09:20:57.417Z"
   },
   {
    "sezione": "sentinella",
