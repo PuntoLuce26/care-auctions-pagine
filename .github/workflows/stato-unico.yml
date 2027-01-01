@@ -39,15 +39,23 @@ jobs:
           git config user.name "CARe Stato"
           git config user.email "cloud@careauctions.co"
           [ -f stato/unico.json ] || { echo "::error::stato/unico.json non prodotto"; exit 1; }
-          git add stato/unico.json stato/unico.md
-          if git diff --cached --quiet; then echo "nessuna variazione"; exit 0; fi
-          git commit -m "stato: unico.json + unico.md ($(date -u +%FT%TZ))"
+          # 01/01/2027 — LA CORSA SI RISOLVE TENENDO I NOSTRI FILE, NON IL REBASE.
+          # Misura: 2 fallimenti veri su 272 run (0,7%), entrambi perche' una run sorella partita 34-48 s
+          # prima aveva gia' committato stato/unico.json: `git pull --rebase` andava in CONFLICT a ogni
+          # tentativo e il giro moriva dopo 5. Ora si salva la nostra copia (e' la misura piu' fresca),
+          # si riparte da origin/main e si rimette sopra il nostro stato: nessun conflitto, stessi file.
+          cp stato/unico.json /tmp/nostro-unico.json
+          cp stato/unico.md /tmp/nostro-unico.md
           for i in 1 2 3 4 5; do
-            if git pull -q --rebase origin main; then
-              if git push; then echo "pubblicato"; exit 0; fi
-            else
-              git rebase --abort 2>/dev/null || true
-            fi
+            cp /tmp/nostro-unico.json stato/unico.json
+            cp /tmp/nostro-unico.md stato/unico.md
+            git add stato/unico.json stato/unico.md
+            if git diff --cached --quiet; then echo "nessuna variazione"; exit 0; fi
+            git commit -q -m "stato: unico.json + unico.md ($(date -u +%FT%TZ))"
+            if git push -q; then echo "pubblicato"; exit 0; fi
+            echo "push rifiutato: riallineo a origin/main e riprovo (tentativo $i)"
+            git fetch -q origin main || true
+            git reset -q --hard origin/main || true
             sleep 6
           done
           echo "::error::push dello stato non riuscito dopo 5 tentativi"
