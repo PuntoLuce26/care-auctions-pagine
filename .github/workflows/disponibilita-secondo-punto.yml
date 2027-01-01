@@ -41,10 +41,10 @@ jobs:
             exit 0
           fi
           git commit -m "disponibilita: misura punto 2 $(TZ=Europe/Rome date +%F\ %H:%M)"
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5 6 7 8 9 10; do
             if git push; then exit 0; fi
             git pull --rebase --autostash origin main || true
-            sleep 5
+            if [ "$i" -lt 10 ]; then sleep $((i * 5)); fi
           done
-          echo "::error::push fallito dopo 3 tentativi"
+          echo "::error::push fallito dopo 10 tentativi"
           exit 1
