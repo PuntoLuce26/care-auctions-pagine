@@ -221,7 +221,11 @@ const LIMITE_MS = Date.now() - 45 * 86400000;
 //   SITEMAP_GIORNI_DOPO_ASTA=30  → finestra di 30 giorni
 //   SITEMAP_GIORNI_DOPO_ASTA=0   → solo lotti con dataAsta >= oggi (le aste di oggi restano dentro)
 // Gli hub città (citta-top.json) hanno la LORO finestra (LIMITE_MS, 45 giorni) e non si toccano da qui.
-const GIORNI_DOPO_ASTA_SITEMAP = Number(process.env.SITEMAP_GIORNI_DOPO_ASTA ?? 45);
+// 01/01/2027 — ORDINE DELLA REGIA (Claude, misura di Iris 08:30): le scadute escono dalla sitemap.
+// Misura: 10.469 dei 27.770 id in sitemap avevano dataAsta gia' passata (25 su 60 nel campione).
+// SUPERA la finestra di 45 giorni del 18/11 (era stata scelta per non perdere i lotti appena aggiudicati):
+// ora la sitemap aste contiene SOLO lotti con dataAsta >= oggi, ordinati dal piu' vicino nel tempo.
+const GIORNI_DOPO_ASTA_SITEMAP = Number(process.env.SITEMAP_GIORNI_DOPO_ASTA ?? 0);
 // IL CONFINE È LA MEZZANOTTE DI OGGI, non l'istante di esecuzione: con Date.now() un lotto che si
 // vende OGGI verrebbe escluso (la sua data è mezzanotte, che è < adesso). "dataAsta >= oggi" deve
 // tenere dentro le aste di oggi, che sono le più vive di tutte.
@@ -261,7 +265,13 @@ for (const id of live.keys()) {
   } else nSenzaData++;
   if (ok) ids.push(id); else nScaduti++;
 }
-ids.sort((a, b) => Number(a) - Number(b));
+// 01/01/2027 — le FUTURE prime: ordina per data dell'asta crescente (la piu' vicina per prima), poi per id.
+// Prima si ordinava per id: la sitemap era un mappazzone cronologico senza rapporto con la data dell'asta.
+ids.sort((a, b) => {
+  const da = (info.get(a) || {}).d || '9999-12-31';
+  const db = (info.get(b) || {}).d || '9999-12-31';
+  return da < db ? -1 : da > db ? 1 : Number(a) - Number(b);
+});
 console.log('sitemap: finestra lotti conclusi', GIORNI_DOPO_ASTA_SITEMAP, 'gg | lotti in sitemap', ids.length, '| scaduti esclusi', nScaduti, '| mobili esclusi', nMobili, '| assenti dall indice app', nAssenti, '| filtro indice', presenti ? 'attivo' : 'spento', '| senza data (tenuti)', nSenzaData);
 const CH = 10000, nCh = Math.max(1, Math.ceil(ids.length / CH));
 
@@ -273,7 +283,9 @@ for (const [cs, arr] of cityLots) {
   const attivi = arr.filter((x) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(x.d)) return true;
     const t = Date.parse(x.d + 'T00:00:00Z');
-    return isNaN(t) ? true : t >= LIMITE_MS;
+    // 01/01/2027 — i link interni degli hub vanno alle aste FUTURE (prima: 12 lotti conclusi,
+    // 4.128 dei 7.606 link di citta-top erano scaduti: Milano 12/12 scadute). Stessa porta della sitemap.
+    return isNaN(t) ? true : t >= INIZIO_OGGI_MS;
   });
   if (attivi.length < 10) continue;
   attivi.sort((a, b) => String(a.d).localeCompare(String(b.d)));
@@ -302,12 +314,18 @@ try { fs.writeFileSync(path.join(ROOT, 'sitemap-locali.xml'), righeLoc.join('\n'
 console.log('sitemap-locali.xml:', righeLoc.length - 3, 'URL (citta+province+regioni x', SEO_LANG.length, 'lingue)');
 const idsDir = path.join(FEED, 'aste-ids');
 fs.mkdirSync(idsDir, { recursive: true });
+// 01/01/2027 — lastmod VERO per figlio di sitemap: il massimo dei lastmod contenuti nello shard.
+// L'edge lo usa per l'indice delle aste (prima ogni figlio aveva lo stesso lastmod = oggi: inutile per Google).
+const shardLastmod = [];
 for (let i = 0; i < nCh; i++) {
   const part = ids.slice(i * CH, (i + 1) * CH).map((id) => {
     const i2 = info.get(id) || {};
     const lm = String(i2.p || i2.d || '').slice(0, 10);
     return lm ? [Number(id), lm] : Number(id);
   });
+  let mxLm = '';
+  for (const e of part) if (Array.isArray(e) && e[1] && e[1] > mxLm) mxLm = e[1];
+  shardLastmod.push(mxLm);
   fs.writeFileSync(path.join(idsDir, 'shard-' + i + '.json'), JSON.stringify(part));
 }
 for (const f of fs.readdirSync(idsDir)) { const m = /^shard-(\d+)\.json$/.exec(f); if (m && Number(m[1]) >= nCh) fs.unlinkSync(path.join(idsDir, f)); }
@@ -325,6 +343,9 @@ const metaSitemap = {
   lingue: ['it'],
   lingueNote: 'sitemap solo italiano finche le descrizioni dei lotti non sono tradotte; le altre lingue restano vive per gli umani con noindex',
   soloAttivi: true,
+  shards: shardLastmod,
+  ordinamento: 'dataAsta crescente (aste future per prime)',
+  finestraGiorni: GIORNI_DOPO_ASTA_SITEMAP,
   nota: 'URL generati al volo dall\'edge da feed/aste-ids: nessun file di URL nel repo.'
 };
 fs.writeFileSync(path.join(FEED, 'sitemap-meta.json'), JSON.stringify(metaSitemap));
