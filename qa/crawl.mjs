@@ -391,7 +391,6 @@ export async function runCrawl() {
       else add({ severity: 'critical', type: 'pagina_vuota', route: p.route, viewport: p.viewport, message: dettaglio });
     }
     if (p.pageErrors?.length) add({ severity: 'critical', type: 'pageerror', route: p.route, viewport: p.viewport, message: p.pageErrors[0] });
-    if (p.consoleErrors?.length) add({ severity: 'high', type: 'console_error', route: p.route, viewport: p.viewport, message: p.consoleErrors[0] });
     // 18/11/2026 — TRANSIENTI DI PUBLISH, non guasti: se la pagina cita una build DIVERSA da quella
     // servita ora, un 404 sul bundle citato o un 5xx su /api/* sono l'effetto del publish in corso
     // (l'HTML viene dalla cache, il bundle nuovo non c'è ancora o il relay è in riavvio). Diventano
@@ -400,6 +399,13 @@ export async function runCrawl() {
     const ownBad = (p.badResponses || []).filter(b => b.status >= 400 && sameOrigin(b.url, BASE) && !/favicon/.test(b.url));
     const transitori = buildCambiata ? ownBad.filter(b => b.status >= 500 || /main\.[A-Za-z0-9_-]+\.js/.test(b.url)) : [];
     const veri = ownBad.filter(b => !transitori.includes(b));
+    // 01/01/2027 — il 404 del bundle VECCHIO arriva anche come console_error generico
+    // («Failed to load resource … 404»): è la stessa transizione già registrata come
+    // transitorio_publish, non un secondo guasto. Si tiene alto il console_error solo se
+    // la build NON è cambiata, oppure se non riguarda il bundle vecchio.
+    const errConsole = p.consoleErrors || [];
+    const consoleSolo404Bundle = buildCambiata && transitori.some(b => /main\.[A-Za-z0-9_-]+\.js/.test(b.url)) && errConsole.length > 0 && errConsole.every(e => /Failed to load resource: the server responded with a status of 404/.test(e));
+    if (errConsole.length && !consoleSolo404Bundle) add({ severity: 'high', type: 'console_error', route: p.route, viewport: p.viewport, message: errConsole[0] });
     if (veri.length) add({ severity: 'high', type: 'risorsa_4xx', route: p.route, viewport: p.viewport, message: veri.slice(0, 3).map(b => b.status + ' ' + b.url).join(' | ') });
     if (transitori.length) add({ severity: 'low', type: 'transitorio_publish', route: p.route, viewport: p.viewport, message: 'publish in corso (build pagina ' + p.build + ' ≠ build servita ' + p.buildCorrente + '): ' + transitori.slice(0, 3).map(b => b.status + ' ' + b.url).join(' | ') });
     if (p.images?.realBroken?.length) add({ severity: 'high', type: 'immagine_rotta', route: p.route, viewport: p.viewport, message: p.images.realBroken.slice(0, 4).map(i => i.src).join(' | '), suggestion: 'Verificare che i file esistano nel deploy e che il percorso non cambi dopo una pubblicazione.' });
