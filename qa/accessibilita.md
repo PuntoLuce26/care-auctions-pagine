@@ -1,6 +1,6 @@
 # Accessibilità — test automatici (WCAG 2.1 AA, axe-core)
 
-Generato il 2026-12-27 08:42 UTC · 20 pagine · Playwright + axe-core, WCAG 2.1 AA (tag wcag2a, wcag2aa, wcag21a, wcag21aa)
+Generato il 2027-01-01 15:29 UTC · 20 pagine · Playwright + axe-core, WCAG 2.1 AA (tag wcag2a, wcag2aa, wcag21a, wcag21aa)
 
 **Totali**: critical 0 · serious 3 · moderate 0 · minor 0 · violazioni 3
 
