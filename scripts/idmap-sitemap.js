@@ -280,16 +280,24 @@ const CH = 10000, nCh = Math.max(1, Math.ceil(ids.length / CH));
 // non scopre le pagine lotto (oggi arrivano solo dalla sitemap) e gli hub restano pagine "porta" vuote.
 const cittaOut = {};
 for (const [cs, arr] of cityLots) {
+  // 01/01/2027 — DUE PORTE DIVERSE. Misura: 655 citta' con >=10 lotti in 45 giorni, di cui 367 con >=10
+  // lotti FUTURI. (1) l'INSIEME delle citta' resta quello di prima (>=10 lotti negli ultimi 45 giorni):
+  // sitemap-locali e sitemap-faq-citta non perdono nessuna porta (erano 655, non 367).
+  // (2) l'ELENCO mostrato negli hub e nelle FAQ e' di aste FUTURE, dalla piu' vicina nel tempo: prima i
+  // 12 lotti erano i piu' vecchi (4.128 link su 7.606 puntavano ad aste concluse; Milano 12/12 scadute).
   const attivi = arr.filter((x) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(x.d)) return true;
     const t = Date.parse(x.d + 'T00:00:00Z');
-    // 01/01/2027 — i link interni degli hub vanno alle aste FUTURE (prima: 12 lotti conclusi,
-    // 4.128 dei 7.606 link di citta-top erano scaduti: Milano 12/12 scadute). Stessa porta della sitemap.
-    return isNaN(t) ? true : t >= INIZIO_OGGI_MS;
+    return isNaN(t) ? true : t >= LIMITE_MS;
   });
   if (attivi.length < 10) continue;
-  attivi.sort((a, b) => String(a.d).localeCompare(String(b.d)));
-  cittaOut[cs] = attivi.slice(0, 12);
+  const future = arr.filter((x) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(x.d)) return true;
+    const t = Date.parse(x.d + 'T00:00:00Z');
+    return isNaN(t) ? true : t >= INIZIO_OGGI_MS;
+  });
+  future.sort((a, b) => String(a.d).localeCompare(String(b.d)));
+  cittaOut[cs] = future.slice(0, 12);
 }
 try { fs.writeFileSync(path.join(FEED, 'citta-top.json'), JSON.stringify({ meta: { canary: 'care-canary-d2c32afaa5d5', canaryNota: 'valore di riconoscimento della copia dei dati' }, generato: new Date().toISOString(), citta: cittaOut })); } catch (e) { console.log('citta-top: non scritto', e.message); }
 console.log('citta-top.json:', Object.keys(cittaOut).length, 'citta con almeno 10 lotti attivi');
