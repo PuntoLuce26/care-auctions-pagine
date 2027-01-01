@@ -1,0 +1,50 @@
+{
+  "periodo": {
+    "da": "2026-12-01",
+    "a": "2026-12-31"
+  },
+  "generato": "2027-01-01T14:10:57.170Z",
+  "fonte1_worker": {
+    "feriali": {
+      "campioni": 31920,
+      "misure": 159600,
+      "ok": 159591,
+      "ko": 9,
+      "giriCompleti": 31911,
+      "disponibilita": 99.9944,
+      "soglia": 99
+    },
+    "festivi": {
+      "campioni": 3420,
+      "misure": 17100,
+      "ok": 17100,
+      "ko": 0,
+      "giriCompleti": 3420,
+      "disponibilita": 100,
+      "soglia": 95
+    },
+    "esito": "conforme"
+  },
+  "fonte2_repo": {
+    "giorni": 30,
+    "feriali": {
+      "campioni": 54,
+      "misure": 270,
+      "ok": 270,
+      "ko": 0,
+      "giriCompleti": 54,
+      "disponibilita": 100,
+      "esito": "conforme"
+    },
+    "festivi": {
+      "campioni": 9,
+      "misure": 45,
+      "ok": 45,
+      "ko": 0,
+      "giriCompleti": 9,
+      "disponibilita": 100,
+      "esito": "conforme"
+    }
+  },
+  "esito": "conforme"
+}
